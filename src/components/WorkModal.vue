@@ -57,8 +57,12 @@
             class="info-line"
             v-if="work.year || work.role"
           >
-            <span v-if="work.year">时间：{{ work.year }}</span>
-            <span v-if="work.role">｜角色：{{ work.role }}</span>
+            <span v-if="work.year">{{ work.year }}</span>
+            <span
+              v-if="work.role"
+              class="work-role"
+              >｜{{ work.role }}</span
+            >
           </div>
           <!-- 描述文字 -->
           <div class="desc">{{ work.desc }}</div>
@@ -135,10 +139,13 @@ const close = () => {
 }
 .work-title {
   margin-top: 16px;
-  font-size: 20px;
   color: var(--text-main);
   margin-bottom: 12px;
   text-align: center;
+  letter-spacing: 0.02em;
+  font-size: clamp(25px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
 }
 .work-detail {
   margin-top: 16px;
@@ -153,17 +160,20 @@ const close = () => {
 .tag {
   padding: 4px 10px;
   background: rgba(255, 255, 255, 0.1);
-  color: var(--text-main);
+  color: var(--accent);
   font-size: 12px;
   border-radius: 999px;
 }
 .info-line {
-  font-size: 14px;
-  color: var(--text-weak);
+  font-size: 12px;
+  color: #ffffffa3;
   margin-bottom: 12px;
 }
+.work-role {
+  color: var(--text-main);
+}
 .desc {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--text-main);
   margin-bottom: 20px;

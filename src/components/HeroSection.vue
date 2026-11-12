@@ -8,7 +8,7 @@
     <div class="hero-media">
       <video
         ref="videoRef"
-        src="/hero-bg-4k.mp4"
+        src="/hero-bg-4k-3.mp4"
         autoplay
         muted
         loop
