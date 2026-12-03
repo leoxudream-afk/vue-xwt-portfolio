@@ -5,7 +5,6 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/vue-xwt-portfolio/', // 👈 加上这一行，注意末尾有斜杠
   plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {

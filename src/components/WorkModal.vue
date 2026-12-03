@@ -1,16 +1,13 @@
 <template>
-  <!-- 黑色遮罩层，visible控制显示/隐藏 -->
   <div
     v-if="visible"
     class="modal-overlay"
     @click="close"
   >
-    <!-- 弹窗盒子，@click.stop：点弹窗里面不会关掉弹窗 -->
     <div
       class="modal-content"
       @click.stop
     >
-      <!-- 关闭按钮 -->
       <button
         class="modal-close"
         @click="close"
@@ -18,16 +15,13 @@
         ×
       </button>
 
-      <!-- 滚动容器！所有内容放这里，在这里上下滑动 -->
       <div class="modal-scroll-wrap">
-        <!-- 封面图 -->
         <img
           v-if="work?.img"
           :src="work.img"
           :alt="work.title"
           class="cover-img"
         />
-        <!-- 标题 -->
         <h3
           v-if="work"
           class="work-title"
@@ -35,15 +29,13 @@
           {{ work.title }}
         </h3>
 
-        <!-- 文字详情区域 -->
         <div
           v-if="work"
           class="work-detail"
         >
-          <!-- 标签 -->
           <div
             class="tag-group"
-            v-if="work.tags.length"
+            v-if="work.tags && work.tags.length"
           >
             <span
               class="tag"
@@ -52,7 +44,6 @@
               >{{ tag }}</span
             >
           </div>
-          <!-- 时间、角色 -->
           <div
             class="info-line"
             v-if="work.year || work.role"
@@ -64,13 +55,11 @@
               >｜{{ work.role }}</span
             >
           </div>
-          <!-- 描述文字 -->
           <div class="desc">{{ work.desc }}</div>
 
-          <!-- 多张详情图，纵向排列 -->
           <div
             class="gallery"
-            v-if="work.gallery.length"
+            v-if="work.gallery && work.gallery.length"
           >
             <p class="gallery-title">项目详情图（上下滑动查看）</p>
             <div class="gallery-list">
@@ -90,12 +79,10 @@
 </template>
 
 <script setup>
-// defineProps：接收【外面页面传给弹窗的数据】
-const props = defineProps({
-  visible: { type: Boolean, default: false }, // 是否打开弹窗 true打开 false关闭
-  work: { type: Object, default: null }, // 当前这个作品的数据
+defineProps({
+  visible: { type: Boolean, default: false },
+  work: { type: Object, default: null },
 })
-// defineEmits：弹窗通知外面页面：我要关闭啦！
 const emit = defineEmits(['close'])
 const close = () => {
   emit('close')
@@ -114,6 +101,9 @@ const close = () => {
   padding: 40px;
   overflow: hidden;
 }
+html.light .modal-overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
 .modal-content {
   position: relative;
   max-width: 900px;
@@ -125,10 +115,13 @@ const close = () => {
   display: flex;
   flex-direction: column;
 }
+html.light .modal-content {
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+}
 .modal-scroll-wrap {
   flex: 1;
   padding: 24px;
-  overflow-y: auto; /* ✅ 核心：这个区域可以上下滚动 */
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 .cover-img {
@@ -159,14 +152,14 @@ const close = () => {
 }
 .tag {
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
   font-size: 12px;
   border-radius: 999px;
 }
 .info-line {
   font-size: 12px;
-  color: #ffffffa3;
+  color: var(--text-sub);
   margin-bottom: 12px;
 }
 .work-role {
@@ -202,11 +195,14 @@ const close = () => {
   background: rgba(255, 255, 255, 0.1);
   border: none;
   border-radius: 50%;
-  color: #fff;
+  color: var(--text-main);
   font-size: 24px;
   cursor: pointer;
   line-height: 1;
   z-index: 2;
+}
+html.light .modal-close {
+  background: rgba(0, 0, 0, 0.08);
 }
 .modal-close:hover {
   background: var(--accent);

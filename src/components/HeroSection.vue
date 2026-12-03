@@ -1,10 +1,8 @@
 <template>
-  <!-- 首屏 -->
   <section
     class="hero-section"
     id="home"
   >
-    <!-- 背景视频 -->
     <div class="hero-media">
       <video
         ref="videoRef"
@@ -17,7 +15,6 @@
     </div>
     <div class="hero-shade"></div>
 
-    <!-- 大标题 -->
     <div class="hero-copy">
       <h1>
         <span>XWT</span>
@@ -26,7 +23,6 @@
       <p>AI 赋能，简于设计，胜于效率。</p>
     </div>
 
-    <!-- 声音开关 -->
     <button
       class="sound-toggle"
       @click="toggleSound"
@@ -35,7 +31,6 @@
       <span>{{ soundOn ? 'SOUND ON' : 'SOUND OFF' }}</span>
     </button>
 
-    <!-- 画廊 -->
     <div
       class="work-gallery"
       ref="galleryRef"
@@ -46,7 +41,6 @@
         class="gallery-track"
         :style="{ transform: `translateX(${offset}px)` }"
       >
-        <!-- 第一组 -->
         <figure
           v-for="work in works"
           :key="'a-' + work.id"
@@ -58,7 +52,6 @@
             :alt="work.title"
           />
         </figure>
-        <!-- 第二组：无缝循环 -->
         <figure
           v-for="work in works"
           :key="'b-' + work.id"
@@ -73,7 +66,6 @@
       </div>
     </div>
 
-    <!-- 弹窗：放在 section 内部 -->
     <WorkModal
       :visible="modalVisible"
       :work="selectedWork"
@@ -81,6 +73,99 @@
     />
   </section>
 </template>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { galleryWorks } from '../data/portfolio.js'
+import WorkModal from './WorkModal.vue'
+
+const works = ref(galleryWorks)
+const offset = ref(0)
+const galleryRef = ref(null)
+
+const videoRef = ref(null)
+const soundOn = ref(false)
+
+const modalVisible = ref(false)
+const selectedWork = ref(null)
+
+let autoTimer = null
+let isHovering = false
+const AUTO_SPEED = 0.5
+
+let isDragging = false
+let startX = 0
+let startOffset = 0
+
+const toggleSound = () => {
+  soundOn.value = !soundOn.value
+  if (videoRef.value) {
+    videoRef.value.muted = !soundOn.value
+  }
+}
+
+const selectWork = (work) => {
+  selectedWork.value = work
+  modalVisible.value = true
+}
+
+const startAutoPlay = () => {
+  if (autoTimer) return
+  autoTimer = setInterval(() => {
+    if (isHovering || isDragging) return
+    offset.value -= AUTO_SPEED
+    const track = galleryRef.value?.querySelector('.gallery-track')
+    if (track) {
+      const groupWidth = track.scrollWidth / 2
+      if (Math.abs(offset.value) >= groupWidth) {
+        offset.value = 0
+      }
+    }
+  }, 16)
+}
+
+const stopAutoPlay = () => {
+  if (autoTimer) {
+    clearInterval(autoTimer)
+    autoTimer = null
+  }
+}
+
+const onMouseDown = (e) => {
+  isDragging = true
+  startX = e.clientX
+  startOffset = offset.value
+}
+const onMouseMove = (e) => {
+  if (!isDragging) return
+  offset.value = startOffset + (e.clientX - startX)
+}
+const onMouseUp = () => {
+  isDragging = false
+}
+
+const onMouseEnter = () => {
+  isHovering = true
+}
+const onMouseLeave = () => {
+  isHovering = false
+}
+
+onMounted(() => {
+  window.addEventListener('mousemove', onMouseMove)
+  window.addEventListener('mouseup', onMouseUp)
+  if (galleryRef.value) {
+    galleryRef.value.addEventListener('mousedown', onMouseDown)
+  }
+  startAutoPlay()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('mousemove', onMouseMove)
+  window.removeEventListener('mouseup', onMouseUp)
+  stopAutoPlay()
+})
+</script>
 
 <style scoped>
 .hero-section {
@@ -100,22 +185,24 @@
   overflow: hidden;
 }
 .hero-media video {
-  /* width: 100%;
-  height: 100%;
-  object-fit: cover; */
   object-fit: cover;
   object-position: center 48%;
-  opacity: 1;
-  filter: none;
   width: 100%;
   height: 100%;
   display: block;
   transform: scale(1.006);
 }
+/* 视频上始终加暗色遮罩，保证白字可读 */
 .hero-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.12) 42%,
+    rgba(0, 0, 0, 0.58)
+  );
 }
 .hero-copy {
   z-index: 2;
@@ -144,6 +231,7 @@
   letter-spacing: -0.018em;
   white-space: nowrap;
   align-items: flex-start;
+  color: #fff;
 }
 .hero-copy p {
   margin-top: 24px;
@@ -194,14 +282,15 @@
   object-fit: cover;
 }
 
+/* 视频上按钮：固定深底白字，任何主题下都清晰 */
 .sound-toggle {
   position: absolute;
   right: max(56px, 50vw - 700px);
   top: 40px;
   z-index: 3;
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
   font-size: 12px;
   letter-spacing: 2px;
@@ -218,6 +307,7 @@
 .sound-toggle:hover {
   background: var(--accent);
   color: #000;
+  border-color: var(--accent);
 }
 
 @media (max-width: 768px) {
@@ -230,108 +320,3 @@
   }
 }
 </style>
-
-<script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { galleryWorks } from '../data/portfolio.js'
-import WorkModal from './WorkModal.vue'
-
-// ===== 数据 =====
-const works = ref(galleryWorks)
-const offset = ref(0)
-const galleryRef = ref(null)
-
-// ===== 视频 =====
-const videoRef = ref(null)
-const soundOn = ref(false)
-
-// ===== 弹窗 =====
-const modalVisible = ref(false)
-const selectedWork = ref(null)
-
-// ===== 自动播放 =====
-let autoTimer = null
-let isHovering = false
-const AUTO_SPEED = 0.5
-
-// ===== 拖动 =====
-let isDragging = false
-let startX = 0
-let startOffset = 0
-
-// 声音开关
-const toggleSound = () => {
-  soundOn.value = !soundOn.value
-  if (videoRef.value) {
-    videoRef.value.muted = !soundOn.value
-  }
-}
-
-// 打开弹窗
-const selectWork = (work) => {
-  selectedWork.value = work
-  modalVisible.value = true
-}
-
-// 自动播放
-const startAutoPlay = () => {
-  if (autoTimer) return
-  autoTimer = setInterval(() => {
-    if (isHovering || isDragging) return
-    offset.value -= AUTO_SPEED
-
-    const track = galleryRef.value?.querySelector('.gallery-track')
-    if (track) {
-      const groupWidth = track.scrollWidth / 2
-      if (Math.abs(offset.value) >= groupWidth) {
-        offset.value = 0
-      }
-    }
-  }, 16)
-}
-
-const stopAutoPlay = () => {
-  if (autoTimer) {
-    clearInterval(autoTimer)
-    autoTimer = null
-  }
-}
-
-// 拖动
-const onMouseDown = (e) => {
-  isDragging = true
-  startX = e.clientX
-  startOffset = offset.value
-}
-const onMouseMove = (e) => {
-  if (!isDragging) return
-  offset.value = startOffset + (e.clientX - startX)
-}
-const onMouseUp = () => {
-  isDragging = false
-}
-
-// 悬停暂停
-const onMouseEnter = () => {
-  isHovering = true
-}
-const onMouseLeave = () => {
-  isHovering = false
-}
-
-// 生命周期
-onMounted(() => {
-  window.addEventListener('mousemove', onMouseMove)
-  window.addEventListener('mouseup', onMouseUp)
-  if (galleryRef.value) {
-    galleryRef.value.addEventListener('mousedown', onMouseDown)
-  }
-  startAutoPlay()
-})
-
-onUnmounted(() => {
-  window.removeEventListener('mousemove', onMouseMove)
-  window.removeEventListener('mouseup', onMouseUp)
-  stopAutoPlay()
-})
-</script>

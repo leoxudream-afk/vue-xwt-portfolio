@@ -1,21 +1,18 @@
 <template>
-  <!-- 工作经历区块，id 用于锚点跳转 -->
   <section
     class="experience-section"
     id="experience"
   >
     <div class="section-inner">
-      <!-- 区块标题 -->
       <header class="section-heading">
         <h2>WORK EXPERIENCE <span>↘</span></h2>
         <p>个人经历</p>
       </header>
 
-      <!-- 个人简介：左图右文 -->
       <div class="profile">
         <figure class="portrait">
           <img
-            src="/experience-ip.png"
+            src="/images/experience-ip.png"
             alt="Hi, I am XWT"
           />
         </figure>
@@ -26,7 +23,6 @@
             8 年政企 UI/UX设计师、 产品设计师、工程师，擅长项目方案、界面设计与标书交付。
           </p>
 
-          <!-- 4 张信息卡片：网格布局 -->
           <div class="highlights">
             <article>
               <span>当前身份</span>
@@ -46,7 +42,6 @@
             </article>
           </div>
 
-          <!-- 3 个数据：v-for 循环 -->
           <div class="stats">
             <article
               v-for="s in stats"
@@ -58,7 +53,7 @@
               <p>{{ s.label }}</p>
             </article>
           </div>
-          <!-- 标签：v-for 循环 -->
+
           <div class="tags">
             <p>个性标签</p>
             <div>
@@ -71,7 +66,7 @@
           </div>
         </div>
       </div>
-      <!-- 工作经历时间线 -->
+
       <div class="career">
         <div class="career-title">
           <p>CAREER PATH</p>
@@ -79,7 +74,6 @@
         </div>
 
         <div class="timeline">
-          <!-- 循环渲染每条经历 -->
           <article
             v-for="(item, i) in careers"
             :key="i"
@@ -101,37 +95,33 @@
 </template>
 
 <script setup>
-// 导入数据
 import { careerList, stats, tags } from '../data/portfolio.js'
-// 赋值给变量，模板里用 careers
 const careers = careerList
 </script>
 
 <style scoped>
 .experience-section {
-  padding: 120px 40px; /* 上下 120，左右 40 */
+  padding: 120px 40px;
 }
 .section-inner {
   max-width: 1480px;
   margin: 0 auto;
 }
 
-/* 区块标题 */
 .section-heading {
   flex-direction: column-reverse;
   align-items: flex-start;
   margin-bottom: 24px;
   display: flex;
 }
-
 .section-heading p {
-  color: #eef5f79e;
+  color: var(--text-sub);
   letter-spacing: 0.12em;
   margin: 7px 0 0;
   font-size: 14px;
 }
 .section-heading h2 {
-  color: #f7fbfc;
+  color: var(--text-main);
   letter-spacing: -0.035em;
   margin: 0;
   font-family:
@@ -144,16 +134,16 @@ const careers = careerList
   line-height: 1;
 }
 .section-heading h2 span {
-  color: var(--accent);
+  color: var(--accent-fg);
   margin-left: 8px;
   font-size: 0.48em;
   display: inline-block;
   transform: translateY(-0.1em);
 }
-/* 个人简介：左图右文，网格布局 */
+
 .profile {
   display: grid;
-  grid-template-columns: 300px 1fr; /* 左列 300px，右列占剩余 */
+  grid-template-columns: 300px 1fr;
   gap: 60px;
 }
 .portrait img {
@@ -164,10 +154,7 @@ const careers = careerList
   height: 100%;
 }
 .eyebrow {
-  /* font-size: 12px;
-  color: var(--accent);
-  letter-spacing: 2px; */
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 0.14em;
   margin: 0 0 8px;
   font-family:
@@ -178,7 +165,6 @@ const careers = careerList
   font-size: 9px;
   font-weight: 800;
 }
-
 .about h3 {
   color: var(--text-main);
   letter-spacing: -0.04em;
@@ -200,35 +186,26 @@ const careers = careerList
   line-height: 1.85;
 }
 
-/* 信息卡片：两列网格 */
 .highlights {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-bottom: 32px;
 }
-.highlights article::nth-child(odd) {
-  padding-right: clamp(18px, 2.4vw, 34px);
-}
 .highlights article {
   border-bottom: 1px solid var(--experience-line);
   min-width: 0;
   padding: 16px 0 14px 0;
 }
-
 .highlights span {
-  /* display: block;
-  font-size: 12px;
-  color: var(--text-sub);
-  margin-bottom: 4px; */
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 0.1em;
   margin-bottom: 8px;
   font-size: 10px;
   display: block;
 }
 .highlights strong {
-  color: #fffffff0;
+  color: var(--text-main);
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -241,12 +218,12 @@ const careers = careerList
   display: block;
   overflow: hidden;
 }
-/* 数据：三列网格 */
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 三列等宽 */
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  border-bottom: 1px solid #cbe0e829;
+  border-bottom: 1px solid var(--experience-line);
   margin-top: 0;
 }
 .stats article {
@@ -269,7 +246,7 @@ const careers = careerList
   display: block;
 }
 .stats strong span {
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 0;
   margin-left: 3px;
   font-size: 0.48em;
@@ -281,7 +258,6 @@ const careers = careerList
   font-size: 10px;
 }
 
-/* 标签 */
 .tags {
   grid-template-columns: 1fr;
   align-items: start;
@@ -290,28 +266,25 @@ const careers = careerList
   display: grid;
 }
 .tags > p {
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 0.08em;
   margin: 0;
   font-size: 10px;
 }
-
 .tags > div {
   flex-wrap: wrap;
   gap: 8px;
   display: flex;
 }
-
 .tags span {
-  color: #eaf3f6b8;
-  background: #ffffff06;
-  border: 1px solid #d7e9ef2e;
+  color: var(--text-sub);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
   border-radius: 999px;
   padding: 7px 11px;
   font-size: 10px;
 }
 
-/* 工作经历时间线 */
 .career {
   margin-top: clamp(42px, 6vh, 72px);
 }
@@ -323,12 +296,11 @@ const careers = careerList
 }
 .career-title p {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 2px;
 }
-
 .career-title h3 {
-  color: #f0f7f9b8;
+  color: var(--text-main);
   letter-spacing: 0.06em;
   margin: 0;
   font-size: 20px;
@@ -336,15 +308,11 @@ const careers = careerList
 }
 
 .timeline {
-  border-top: 1px solid #cbe0e838;
+  border-top: 1px solid var(--experience-line);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   display: grid;
 }
-
 .career-item {
-  /* padding: 24px;
-  background: var(--bg-card);
-  border-radius: var(--radius); */
   min-width: 0;
   padding: 24px clamp(18px, 2vw, 32px) 0 0;
   position: relative;
@@ -357,10 +325,10 @@ const careers = careerList
   top: -5px;
   left: 0;
   transform: rotate(45deg);
-  box-shadow: 0 0 18px #c9ff1ab8;
+  box-shadow: 0 0 18px var(--accent-border);
 }
 .career-item time {
-  color: #c9ff1ac2;
+  color: var(--accent-fg);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
   font-family:
@@ -371,15 +339,15 @@ const careers = careerList
   font-size: 10px;
 }
 .career-item h4 {
-  color: #f6fafb;
+  color: var(--text-main);
   margin: 12px 0 8px;
   font-size: clamp(16px, 1.25vw, 20px);
   font-weight: 600;
 }
 .career-item strong {
-  color: #c9ff1ae0;
-  background: #c9ff1a09;
-  border: 1px solid #c9ff1a57;
+  color: var(--accent-fg);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: 999px;
   padding: 5px 9px;
   font-size: 10px;
@@ -387,7 +355,7 @@ const careers = careerList
   display: inline-flex;
 }
 .career-item p {
-  color: #e0ecf185;
+  color: var(--text-sub);
   max-width: 360px;
   margin: 14px 0 0;
   font-size: 12px;
@@ -397,12 +365,19 @@ const careers = careerList
 @media (max-width: 768px) {
   .profile {
     grid-template-columns: 1fr;
-  } /* 左图右文变上下 */
+  }
   .highlights {
     grid-template-columns: 1fr;
-  } /* 两列变一列 */
+  }
   .section-heading h2 {
     font-size: 32px;
-  } /* 标题变小 */
+  }
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .career-item {
+    padding: 24px 0 0 0;
+  }
 }
 </style>

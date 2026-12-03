@@ -1,21 +1,15 @@
 <template>
-  <!-- 联系我们区块 主容器 -->
   <section
     class="contact-section"
     id="contact"
   >
-    <!-- 背景光晕装饰元素 -->
     <div class="contact-section-glow"></div>
 
-    <!-- 内容容器，控制左右布局 -->
     <div class="section-inner">
-      <!-- 左侧标题区域 -->
       <div class="intro">
         <p class="kicker">联系方式</p>
 
-        <!-- 整行标题容器：悬浮时每个字母独立微扰 -->
         <h2 class="title-animate">
-          <!-- 第一行 LET'S CREATE -->
           <span class="line">
             <span
               class="char char-micro"
@@ -26,7 +20,6 @@
             >
           </span>
 
-          <!-- 第二行 A + GOOD -->
           <p class="line">
             <span
               class="char char-micro"
@@ -34,7 +27,6 @@
               >A</span
             >
 
-            <!-- GOOD 整组：永久循环 G-O-O-D 依次缩放序列 -->
             <span class="accent good-animate">
               <span
                 class="char good-char"
@@ -46,7 +38,6 @@
             </span>
           </p>
 
-          <!-- 第三行 START + 箭头 -->
           <span class="line">
             <span
               class="char char-micro"
@@ -56,7 +47,6 @@
               >{{ c }}</span
             >
 
-            <!-- 箭头也参与每个字母独立微扰 -->
             <span
               class="arrow-right char-micro"
               :data-index="8"
@@ -65,27 +55,24 @@
           </span>
         </h2>
 
-        <!-- 底部品牌链接 -->
         <a
           href="#home"
           class="brand"
         >
           <img
-            src="/public/logo.svg"
+            src="/logo.svg"
             alt=""
           />
           <span>XWT</span>
         </a>
       </div>
 
-      <!-- 右侧信息卡片面板 -->
       <aside class="panel">
         <div class="topline">
           <span>CONTACT</span>
           <small>05</small>
         </div>
 
-        <!-- 联系信息列表 -->
         <dl class="list">
           <div>
             <dt>手机号</dt>
@@ -105,12 +92,11 @@
           </div>
         </dl>
 
-        <!-- 二维码区域 -->
         <div class="qr-block">
           <p>UI DESIGN BY XWT</p>
           <div class="qr-frame">
             <img
-              :src="contact.qr"
+              src="/images/contact-qr.png"
               alt="微信二维码"
             />
           </div>
@@ -122,17 +108,14 @@
 
 <script setup>
 import { contactInfo } from '../data/portfolio.js'
-
 const contact = contactInfo
 
-// 标题文字拆分为字符数组，避免模板引号冲突
 const line1 = "LET'S CREATE".split('')
 const lineGood = 'GOOD'.split('')
 const lineStart = 'START'.split('')
 </script>
 
 <style scoped>
-/* ========== 区块基础布局 ========== */
 .contact-section {
   isolation: isolate;
   background:
@@ -144,8 +127,14 @@ const lineStart = 'START'.split('')
   position: relative;
   overflow: hidden;
 }
+html.light .contact-section {
+  background:
+    radial-gradient(circle at 18% 78%, #cfe9ee, transparent 34%),
+    radial-gradient(circle at 83% 20%, #eef5c8, transparent 28%),
+    radial-gradient(circle at 82% 86%, #e8edc9, transparent 25%),
+    linear-gradient(118deg, #f7f7f7 0%, #efefef 54%, #f5f5f5 100%);
+}
 
-/* 背景浮动光晕 */
 .contact-section-glow {
   z-index: -1;
   aspect-ratio: 1;
@@ -159,7 +148,6 @@ const lineStart = 'START'.split('')
   right: 8%;
 }
 
-/* 主内容网格：左大标题，右信息面板 */
 .section-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 390px);
@@ -171,9 +159,8 @@ const lineStart = 'START'.split('')
   padding: clamp(112px, 13vh, 156px) 0 clamp(76px, 9vh, 110px);
 }
 
-/* 顶部小标题 */
 .kicker {
-  color: #edf4f5a3;
+  color: var(--text-sub);
   letter-spacing: 0.12em;
   margin: 0 0 14px;
   font-size: clamp(14px, 1vw, 17px);
@@ -183,9 +170,8 @@ const lineStart = 'START'.split('')
   align-self: center;
 }
 
-/* 大标题基础样式 */
 .intro h2 {
-  color: #f6f8f5;
+  color: var(--text-main);
   letter-spacing: -0.055em;
   text-transform: uppercase;
   display: flex;
@@ -203,12 +189,11 @@ const lineStart = 'START'.split('')
   gap: 16px;
 }
 
-/* GOOD 基础高亮色 */
+/* GOOD 高亮：当文字用，浅色下用 accent-fg */
 .intro h2 .accent {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
-/* 底部品牌标识 */
 .brand {
   color: #0a1109;
   background: var(--accent);
@@ -234,7 +219,6 @@ const lineStart = 'START'.split('')
   display: inline-flex;
   box-shadow: 0 10px 32px #c9ff1a2e;
 }
-
 .brand img {
   border-radius: 50%;
   place-items: center;
@@ -243,18 +227,15 @@ const lineStart = 'START'.split('')
   display: grid;
   overflow: hidden;
 }
-
 .brand span {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
-/* ========== 标题字母基础 ========== */
 .title-animate .line {
   display: inline-block;
 }
-
 .title-animate .char {
   display: inline-block;
   cursor: pointer;
@@ -264,22 +245,14 @@ const lineStart = 'START'.split('')
     text-shadow 0.28s ease;
 }
 
-/* ========== 关键：每个字母独立微扰，不再整体抖动 ========== */
 .char-micro {
   transform-origin: center center;
+  animation-play-state: paused;
 }
-
-/* 悬浮标题区域时，每个字母都动，但各自使用不同动画 */
 .title-animate:hover .char-micro {
   animation-play-state: running;
 }
 
-/* 默认暂停，鼠标进入才播放 */
-.char-micro {
-  animation-play-state: paused;
-}
-
-/* 每一个字母都有不同的运动曲线 */
 .char-micro[data-index='0'] {
   animation: micro1 0.72s ease-in-out infinite alternate;
 }
@@ -335,7 +308,6 @@ const lineStart = 'START'.split('')
   animation: micro3 0.68s ease-in-out infinite alternate;
 }
 
-/* 5 种不同微扰轨迹 */
 @keyframes micro1 {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -344,7 +316,6 @@ const lineStart = 'START'.split('')
     transform: translate(-3px, -4px) rotate(-1deg);
   }
 }
-
 @keyframes micro2 {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -353,7 +324,6 @@ const lineStart = 'START'.split('')
     transform: translate(3px, -2px) rotate(0.8deg);
   }
 }
-
 @keyframes micro3 {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -362,7 +332,6 @@ const lineStart = 'START'.split('')
     transform: translate(-2px, 4px) rotate(-0.6deg);
   }
 }
-
 @keyframes micro4 {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -371,7 +340,6 @@ const lineStart = 'START'.split('')
     transform: translate(4px, 3px) rotate(1.2deg);
   }
 }
-
 @keyframes micro5 {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -381,15 +349,13 @@ const lineStart = 'START'.split('')
   }
 }
 
-/* 单个字母 hover：局部高亮 */
 .title-animate .char:hover {
-  color: #d8ff58;
+  color: var(--accent-fg);
   text-shadow:
-    0 0 12px #acdc26,
-    0 0 22px #acdc2666;
+    0 0 12px var(--accent-border),
+    0 0 22px var(--accent-border);
 }
 
-/* ========== 箭头参与每个字母独立微扰 ========== */
 .arrow-right {
   display: inline-block;
   font-size: 24px;
@@ -398,19 +364,16 @@ const lineStart = 'START'.split('')
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ========== GOOD 专属：永久循环 G → O → O → D 依次放大缩小回弹 ========== */
 .good-animate {
   display: inline-block;
 }
 .good-char {
   display: inline-block;
-  color: var(--accent);
-  text-shadow: 0 0 6px var(--accent);
+  color: var(--accent-fg);
+  text-shadow: 0 0 6px var(--accent-border);
   animation: goodScaleLoop 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
   animation-delay: var(--delay, 0s);
 }
-
-/* 序列：放大 → 压缩缩小 → 回弹略大 → 归位等待下一轮 */
 @keyframes goodScaleLoop {
   0% {
     transform: scale(1);
@@ -429,13 +392,9 @@ const lineStart = 'START'.split('')
   }
 }
 
-/* ========== 右侧信息面板 ========== */
 .panel {
-  /* padding: 28px;
-  background: var(--bg--card);
-  border-radius: var(--radius); */
-  background: linear-gradient(145deg, #ffffff12, #ffffff05), #131918c7;
-  border: 1px solid #deebe224;
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
   border-radius: 26px;
   min-height: 460px;
   padding: clamp(26px, 2.5vw, 36px);
@@ -444,9 +403,14 @@ const lineStart = 'START'.split('')
     0 34px 90px #00000057,
     inset 0 1px #ffffff14;
 }
+html.light .panel {
+  box-shadow:
+    0 34px 90px #00000014,
+    inset 0 1px #ffffffcc;
+}
 
 .panel .topline {
-  color: var(--accent);
+  color: var(--accent-fg);
   letter-spacing: 0.08em;
   justify-content: space-between;
   align-items: center;
@@ -461,23 +425,20 @@ const lineStart = 'START'.split('')
   display: flex;
 }
 
-/* 联系信息列表 */
 .list > div {
-  border-bottom: 1px solid #e7f0ea1a;
+  border-bottom: 1px solid var(--experience-line);
   grid-template-columns: 74px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 13px 0;
   display: grid;
 }
-
 .list dt {
-  color: #eff5f180;
+  color: var(--text-sub);
   font-size: 12px;
 }
-
 .list dd {
-  color: #f9fbf9f0;
+  color: var(--text-main);
   letter-spacing: 0.015em;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -490,17 +451,15 @@ const lineStart = 'START'.split('')
   font-size: clamp(13px, 1vw, 16px);
   font-weight: 500;
 }
-
 .list a:hover {
-  color: var(--accent);
+  color: var(--accent-fg);
 }
 
-/* 二维码区域 */
 .qr-block {
   margin-top: 25px;
 }
 .qr-block > p {
-  color: #eef5f18a;
+  color: var(--text-sub);
   letter-spacing: 0.08em;
   margin: 0 0 13px;
   font-family:
@@ -511,23 +470,20 @@ const lineStart = 'START'.split('')
   font-size: 9px;
   font-weight: 500;
 }
-
 .qr-frame {
   background: #f7f8f3;
-  border: 1px solid #c9ff1a33;
+  border: 1px solid var(--accent-border);
   border-radius: 16px;
   width: 148px;
   padding: 8px;
   box-shadow: 0 14px 34px #00000040;
 }
-
 .qr-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* ========== 移动端响应式 ========== */
 @media (max-width: 768px) {
   .section-inner {
     grid-template-columns: 1fr;

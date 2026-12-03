@@ -1,34 +1,28 @@
 <template>
-  <!-- 个人优势模块，id用于页面锚点跳转 -->
   <section
     class="strengths-section"
     id="strengths"
   >
     <div class="section-inner">
-      <!-- 模块标题 -->
       <header class="section-heading">
         <p>个人优势</p>
         <h2>Personal strengths <span>↘</span></h2>
       </header>
 
-      <!-- 卡片网格容器 -->
       <div class="strengths-grid">
         <article
           v-for="item in strengths"
-          :key="shturl"
+          :key="item.id"
           class="strength-card"
           :class="{ wide: item.wide }"
         >
-          <!-- 卡片头部信息：编号 + 分类标签 -->
           <div class="meta">
-            <span>{{ shturl }}</span>
+            <span>{{ item.id }}</span>
             <small>{{ item.tag }}</small>
           </div>
 
-          <!-- 卡片标题 -->
           <h3>{{ item.title }}<span>✩</span></h3>
 
-          <!-- 详情标签容器：绝对定位自由错落布局， -->
           <div class="details">
             <div class="tag-wrap">
               <span
@@ -43,7 +37,6 @@
             </div>
           </div>
 
-          <!-- 右下角装饰图，pointer-events 避免遮挡hover -->
           <img
             :src="item.img"
             :alt="item.title"
@@ -55,15 +48,10 @@
 </template>
 
 <script setup>
-/**
- * 引入优势卡片配置数据
- * 数据字段：id / tag / title / details / img / wide
- */
 import { strengths } from '../data/portfolio.js'
 </script>
 
 <style scoped>
-/* 外层容器，深色渐变背景 */
 .strengths-section {
   isolation: isolate;
   background:
@@ -73,8 +61,12 @@ import { strengths } from '../data/portfolio.js'
   position: relative;
   overflow: hidden;
 }
+html.light .strengths-section {
+  background:
+    radial-gradient(circle at 8% 8%, #d9f4fb, transparent 34%),
+    radial-gradient(circle at 94% 72%, #f7e6f2, transparent 38%), #f5f5f5;
+}
 
-/* 内容容器，居中、限制最大宽度 */
 .section-inner {
   display: flex;
   flex-direction: column;
@@ -84,7 +76,6 @@ import { strengths } from '../data/portfolio.js'
   padding: clamp(86px, 9vh, 118px) 0 clamp(60px, 6vh, 82px);
 }
 
-/* 标题区域 */
 .section-heading {
   display: flex;
   flex-direction: column-reverse;
@@ -111,14 +102,13 @@ import { strengths } from '../data/portfolio.js'
   line-height: 0.95;
 }
 .section-heading h2 span {
-  color: var(--accent);
+  color: var(--accent-fg);
   margin-left: 9px;
   font-size: 0.42em;
   display: inline-block;
   transform: translateY(-0.08em);
 }
 
-/* 网格布局：6列均分 */
 .strengths-grid {
   flex: 1;
   display: grid;
@@ -128,11 +118,10 @@ import { strengths } from '../data/portfolio.js'
   min-height: 0;
 }
 
-/* 卡片基础样式：默认占2列 */
 .strength-card {
-  color: #f7fbfcf0;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), transparent 58%), #070e16e6;
-  border: 1px solid rgba(211, 230, 237, 0.18);
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
   border-radius: 22px;
   grid-column: span 2;
   min-width: 0;
@@ -145,17 +134,15 @@ import { strengths } from '../data/portfolio.js'
     border-color 0.32s,
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-/* 宽卡片，跨3列 */
 .strength-card.wide {
   grid-column: span 3;
 }
 
-/* hover 卡片高亮变色上浮 */
+/* hover 整块荧光绿深字：深浅模式一致 */
 .strength-card:hover {
   transform: translateY(-8px);
-  background: #c9ff1a;
-  border-color: #c9ff1a;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #030812;
 }
 .strength-card:hover .meta span {
@@ -167,7 +154,6 @@ import { strengths } from '../data/portfolio.js'
   color: rgba(3, 8, 18, 0.47);
 }
 
-/* 卡片头部信息行 */
 .meta {
   display: flex;
   justify-content: space-between;
@@ -177,10 +163,10 @@ import { strengths } from '../data/portfolio.js'
 }
 .meta span {
   min-width: 36px;
-  color: var(--accent);
+  color: var(--accent-fg);
   text-align: center;
-  background: rgba(201, 255, 26, 0.08);
-  border: 1px solid rgba(201, 255, 26, 0.24);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: 999px;
   padding: 5px 9px;
   font-family:
@@ -193,7 +179,7 @@ import { strengths } from '../data/portfolio.js'
   transition: all 0.26s;
 }
 .meta small {
-  color: rgba(234, 243, 246, 0.42);
+  color: var(--text-sub);
   letter-spacing: 0.14em;
   font-family:
     DIN Pro,
@@ -205,7 +191,6 @@ import { strengths } from '../data/portfolio.js'
   transition: color 0.26s;
 }
 
-/* 卡片标题 */
 .strength-card h3 {
   position: relative;
   z-index: 3;
@@ -218,28 +203,19 @@ import { strengths } from '../data/portfolio.js'
   transition: color 0.26s;
 }
 .strength-card h3 span {
-  color: var(--accent);
+  color: var(--accent-fg);
   margin-left: 5px;
   transition: color 0.26s;
 }
+.strength-card:hover h3 span {
+  color: #030812;
+}
 
-/* ========== 错落标签核心样式（模仿截图效果） ========== */
 .details {
   position: relative;
   z-index: 3;
   width: 100%;
   margin-top: clamp(24px, 3vh, 36px);
-}
-.details-label {
-  letter-spacing: 0.15em;
-  margin: 0 0 24px;
-  font-family:
-    DIN Pro,
-    Arial,
-    Helvetica,
-    sans-serif;
-  font-size: 8px;
-  font-weight: 700;
 }
 .tag-wrap {
   position: relative;
@@ -261,7 +237,7 @@ import { strengths } from '../data/portfolio.js'
     filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* 三个标签的错位定位，和示例图一样交叉叠加 */
+/* 三色标签是固定视觉语言，深浅通用 */
 .tag-0 {
   background: #fff;
   color: #111;
@@ -284,14 +260,12 @@ import { strengths } from '../data/portfolio.js'
   z-index: 1;
 }
 
-/* hover卡片，标签依次弹出 */
 .strength-card:hover .tag-item {
   opacity: 1;
   filter: blur(0);
   transform: translateY(0) scale(1);
 }
 
-/* 右下角装饰图片 */
 .strength-card img {
   position: absolute;
   z-index: 1;
@@ -313,7 +287,6 @@ import { strengths } from '../data/portfolio.js'
   filter: saturate(1);
 }
 
-/* 响应式：平板 */
 @media (max-width: 1024px) {
   .strengths-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -327,7 +300,6 @@ import { strengths } from '../data/portfolio.js'
   }
 }
 
-/* 响应式：移动端 */
 @media (max-width: 768px) {
   .strengths-grid {
     grid-template-columns: 1fr;
