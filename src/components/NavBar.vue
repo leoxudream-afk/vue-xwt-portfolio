@@ -5,7 +5,7 @@
       class="brand"
     >
       <img
-        src="/logo.svg"
+        :src="siteAssets.logo"
         alt="品牌logo"
         class="brand-mark"
       />
@@ -53,6 +53,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { siteAssets } from '../data/portfolio.js'
 
 const isLight = ref(false)
 const activeId = ref('experience')

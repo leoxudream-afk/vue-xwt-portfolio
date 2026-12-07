@@ -60,7 +60,7 @@
           class="brand"
         >
           <img
-            src="/logo.svg"
+            :src="siteAssets.logo"
             alt=""
           />
           <span>XWT</span>
@@ -96,7 +96,7 @@
           <p>UI DESIGN BY XWT</p>
           <div class="qr-frame">
             <img
-              src="/images/contact-qr.png"
+              :src="siteAssets.contactQr"
               alt="微信二维码"
             />
           </div>
@@ -107,7 +107,7 @@
 </template>
 
 <script setup>
-import { contactInfo } from '../data/portfolio.js'
+import { contactInfo, siteAssets } from '../data/portfolio.js'
 const contact = contactInfo
 
 const line1 = "LET'S CREATE".split('')
@@ -124,6 +124,7 @@ const lineStart = 'START'.split('')
     radial-gradient(circle at 82% 86%, #5e711021, #0000 25%),
     linear-gradient(118deg, #020709 0%, #07070b 54%, #080508 100%);
   min-height: 100svh;
+  padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
   overflow: hidden;
 }
@@ -152,11 +153,11 @@ html.light .contact-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 390px);
   align-items: center;
-  gap: clamp(80px, 10vw, 170px);
-  width: min(1480px, 100% - 112px);
+  gap: clamp(48px, 6vw, 96px);
+  width: 100%;
+  max-width: var(--container-max);
   min-height: 100svh;
   margin: 0 auto;
-  padding: clamp(112px, 13vh, 156px) 0 clamp(76px, 9vh, 110px);
 }
 
 .kicker {
@@ -397,7 +398,7 @@ html.light .contact-section {
   border: 1px solid var(--card-border);
   border-radius: 26px;
   min-height: 460px;
-  padding: clamp(26px, 2.5vw, 36px);
+  padding: var(--space-4);
   position: relative;
   box-shadow:
     0 34px 90px #00000057,

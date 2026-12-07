@@ -58,6 +58,7 @@ import { strengths } from '../data/portfolio.js'
     radial-gradient(circle at 8% 8%, #0848563b, transparent 34%),
     radial-gradient(circle at 94% 72%, #4108372e, transparent 38%), #030812;
   min-height: 100svh;
+  padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
   overflow: hidden;
 }
@@ -70,17 +71,17 @@ html.light .strengths-section {
 .section-inner {
   display: flex;
   flex-direction: column;
-  width: min(1480px, 100% - 112px);
+  width: 100%;
+  max-width: var(--container-max);
   min-height: 100svh;
   margin: 0 auto;
-  padding: clamp(86px, 9vh, 118px) 0 clamp(60px, 6vh, 82px);
 }
 
 .section-heading {
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
-  margin-bottom: clamp(28px, 3.8vh, 44px);
+  margin-bottom: var(--section-head-gap);
 }
 .section-heading p {
   color: var(--text-sub);
@@ -114,7 +115,7 @@ html.light .strengths-section {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(250px, 1fr));
-  gap: clamp(14px, 1.45vw, 24px);
+  gap: var(--grid-gap);
   min-height: 0;
 }
 
@@ -126,7 +127,7 @@ html.light .strengths-section {
   grid-column: span 2;
   min-width: 0;
   min-height: 0;
-  padding: clamp(18px, 1.7vw, 28px);
+  padding: var(--space-3);
   position: relative;
   overflow: hidden;
   transition:

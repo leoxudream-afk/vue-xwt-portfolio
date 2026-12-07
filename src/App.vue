@@ -1,5 +1,13 @@
 <template>
-  <main class="portfolio-page">
+  <WorkCategory
+    v-if="categoryId"
+    :key="categoryId"
+    :category-id="categoryId"
+  />
+  <main
+    v-else
+    class="portfolio-page"
+  >
     <NavBar />
     <HeroSection />
     <ExperienceSection />
@@ -16,8 +24,22 @@ import ExperienceSection from './components/ExperienceSection.vue'
 import PersonalWorks from './components/PersonalWorks.vue'
 import StrengthsSection from './components/StrengthsSection.vue'
 import ContactSection from './components/ContactSection.vue'
+import WorkCategory from './components/WorkCategory.vue'
+import { workCategories } from './data/portfolio.js'
 
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
+
+// hash 路由：#/works/:id 显示栏目二级页，其余显示首页
+// 合法 ID 从数据读取，后台新增/删除栏目后前台自动生效
+const categoryId = ref('')
+const validCategoryIds = new Set(workCategories.map((item) => item.id))
+const syncRoute = () => {
+  const match = window.location.hash.match(/^#\/works\/([a-z0-9-]+)$/)
+  const id = match?.[1]
+  categoryId.value = id && validCategoryIds.has(id) ? id : ''
+}
+syncRoute()
+window.addEventListener('hashchange', syncRoute)
 
 onMounted(() => {
   const observer = new IntersectionObserver(
@@ -75,6 +97,26 @@ onMounted(() => {
   --tag-border: #d7e9ef2e;
 
   --radius: 16px;
+
+  /* ========== 间距系统（8px 基准） ========== */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-15: 120px;
+
+  /* 语义间距：全站统一 */
+  --section-pad-x: clamp(20px, 5vw, 72px); /* 区块左右留白 */
+  --section-pad-y: clamp(88px, 11vh, 132px); /* 区块上下留白 */
+  --section-head-gap: clamp(32px, 4.5vh, 52px); /* 标题与内容间距 */
+  --container-max: 1480px; /* 统一内容最大宽度 */
+  --grid-gap: 20px; /* 统一卡片间距 */
+  --grid-gap-lg: clamp(20px, 2.4vw, 36px); /* 大卡片网格间距 */
 }
 
 /* ========== 浅色主题 ========== */

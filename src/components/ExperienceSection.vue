@@ -12,7 +12,7 @@
       <div class="profile">
         <figure class="portrait">
           <img
-            src="/images/experience-ip.png"
+            :src="siteAssets.avatar"
             alt="Hi, I am XWT"
           />
         </figure>
@@ -95,23 +95,23 @@
 </template>
 
 <script setup>
-import { careerList, stats, tags } from '../data/portfolio.js'
+import { careerList, stats, tags, siteAssets } from '../data/portfolio.js'
 const careers = careerList
 </script>
 
 <style scoped>
 .experience-section {
-  padding: 120px 40px;
+  padding: var(--section-pad-y) var(--section-pad-x);
 }
 .section-inner {
-  max-width: 1480px;
+  max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .section-heading {
   flex-direction: column-reverse;
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--section-head-gap);
   display: flex;
 }
 .section-heading p {

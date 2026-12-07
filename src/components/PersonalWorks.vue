@@ -5,11 +5,22 @@
   >
     <div class="section-inner">
       <header class="section-heading">
-        <p>个人作品</p>
-        <h2>Personal Works <span>↘</span></h2>
+        <div class="heading-copy">
+          <p>个人作品</p>
+          <h2>Personal Works <span>↘</span></h2>
+        </div>
+        <div class="carousel-nav">
+          <button aria-label="上一组" @click="prev"><ChevronLeft :size="18" /></button>
+          <button aria-label="下一组" @click="next"><ChevronRight :size="18" /></button>
+        </div>
       </header>
 
-      <div class="works-grid">
+      <div
+        ref="track"
+        class="works-grid"
+        @mouseenter="stopAuto"
+        @mouseleave="startAuto"
+      >
         <div
           v-for="work in works"
           :key="work.id"
@@ -23,6 +34,7 @@
               :alt="work.title"
             />
             <span>{{ work.id }}</span>
+            <span class="enter-hint">查看栏目 ↗</span>
           </div>
 
           <div class="copy">
@@ -40,38 +52,74 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { personalWorks } from '../data/portfolio.js'
+import { ChevronLeft, ChevronRight } from '@lucide/vue'
+
 const works = personalWorks
 const activeId = ref(personalWorks[0].id)
+const track = ref(null)
+const current = ref(0)
+let timer = null
+
+function goTo(index) {
+  const el = track.value
+  if (!el) return
+  const cards = el.querySelectorAll('.work-card')
+  if (!cards.length) return
+  current.value = (index + cards.length) % cards.length
+  const card = cards[current.value]
+  const target = card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft
+  const max = el.scrollWidth - el.clientWidth
+  el.scrollTo({ left: Math.max(0, Math.min(target, max)), behavior: 'smooth' })
+}
+
+function next() { goTo(current.value + 1) }
+function prev() { goTo(current.value - 1) }
+
+function startAuto() {
+  stopAuto()
+  if (works.length > 1) timer = window.setInterval(next, 4200)
+}
+function stopAuto() {
+  if (timer) window.clearInterval(timer)
+  timer = null
+}
+
+onMounted(startAuto)
+onUnmounted(stopAuto)
 
 const handleCardClick = (work) => {
   activeId.value = work.id
-  if (work.link) {
-    window.open(work.link, '_blank', 'noreferrer')
-  }
+  window.location.hash = `#/works/${work.category}`
 }
 </script>
 
 <style scoped>
 .works-section {
-  padding: 120px 40px;
+  padding: var(--section-pad-y) var(--section-pad-x);
   background: var(--bg-dark2);
 }
 
 .section-inner {
   flex-direction: column;
-  width: min(1480px, 100% - 112px);
-  min-height: 100svh;
+  width: 100%;
+  max-width: var(--container-max);
+  min-height: auto;
   margin: 0 auto;
-  padding: clamp(92px, 10vh, 132px) 0 clamp(70px, 8vh, 104px);
   display: flex;
 }
 
 .section-heading {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--section-head-gap);
+  display: flex;
+}
+.heading-copy {
   flex-direction: column-reverse;
   align-items: flex-start;
-  margin-bottom: clamp(34px, 5vh, 56px);
   display: flex;
 }
 .section-heading p {
@@ -79,6 +127,31 @@ const handleCardClick = (work) => {
   letter-spacing: 0.12em;
   margin: 8px 0 0;
   font-size: 14px;
+}
+.carousel-nav {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.carousel-nav button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-weak);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s;
+}
+.carousel-nav button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 .section-heading h2 {
   color: var(--text-main);
@@ -103,21 +176,30 @@ const handleCardClick = (work) => {
 
 .works-grid {
   flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 32px);
+  display: flex;
+  gap: var(--grid-gap);
   min-height: 0;
-  display: grid;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 8px 0 24px;
 }
+.works-grid::-webkit-scrollbar { display: none; }
 
 .work-card {
   outline: none;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  flex: 0 0 clamp(300px, 32vw, 460px);
   min-width: 0;
   display: grid;
   overflow: hidden;
   transition: transform 0.3s;
   position: relative;
   cursor: pointer;
+  scroll-snap-align: start;
 }
 .work-card:hover {
   transform: translateY(-8px);
@@ -127,7 +209,7 @@ const handleCardClick = (work) => {
   background: var(--bg-card);
   border: 1px solid var(--card-border);
   border-radius: 20px;
-  min-height: clamp(300px, 43vh, 560px);
+  aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
 }
@@ -164,6 +246,25 @@ const handleCardClick = (work) => {
   position: absolute;
   bottom: 13px;
   right: 16px;
+}
+.cover .enter-hint {
+  bottom: auto;
+  top: 16px;
+  right: 16px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.28s,
+    transform 0.28s;
+}
+.work-card:hover .cover .enter-hint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .copy {
@@ -234,11 +335,18 @@ const handleCardClick = (work) => {
 }
 
 @media (max-width: 768px) {
-  .works-grid {
-    grid-template-columns: 1fr;
+  .work-card {
+    flex-basis: min(86vw, 380px);
   }
   .section-heading h2 {
     font-size: 32px;
+  }
+  .carousel-nav {
+    padding-bottom: 2px;
+  }
+  .carousel-nav button {
+    width: 32px;
+    height: 32px;
   }
 }
 </style>

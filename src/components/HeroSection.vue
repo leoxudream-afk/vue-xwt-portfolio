@@ -6,7 +6,7 @@
     <div class="hero-media">
       <video
         ref="videoRef"
-        src="/hero-bg-4k-3.mp4"
+        :src="siteAssets.heroVideo"
         autoplay
         muted
         loop
@@ -47,10 +47,13 @@
           class="work-card"
           @click="selectWork(work)"
         >
-          <img
-            :src="work.img"
-            :alt="work.title"
-          />
+          <div class="card-media">
+            <img :src="work.img" :alt="work.title" />
+          </div>
+          <figcaption class="card-caption">
+            <span>{{ work.title }}</span>
+            <small class="mono">{{ work.year }}</small>
+          </figcaption>
         </figure>
         <figure
           v-for="work in works"
@@ -58,10 +61,13 @@
           class="work-card"
           @click="selectWork(work)"
         >
-          <img
-            :src="work.img"
-            :alt="work.title"
-          />
+          <div class="card-media">
+            <img :src="work.img" :alt="work.title" />
+          </div>
+          <figcaption class="card-caption">
+            <span>{{ work.title }}</span>
+            <small class="mono">{{ work.year }}</small>
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -76,10 +82,10 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { galleryWorks } from '../data/portfolio.js'
+import { galleryWorks, siteAssets } from '../data/portfolio.js'
 import WorkModal from './WorkModal.vue'
 
-const works = ref(galleryWorks)
+const works = ref(galleryWorks.filter((work) => work.visible !== false))
 const offset = ref(0)
 const galleryRef = ref(null)
 
@@ -169,6 +175,7 @@ onUnmounted(() => {
 
 <style scoped>
 .hero-section {
+  --card-width: clamp(140px, 12vw, 200px);
   position: relative;
   width: 100%;
   height: 94vh;
@@ -207,7 +214,8 @@ onUnmounted(() => {
 .hero-copy {
   z-index: 2;
   pointer-events: none;
-  width: min(1400px, 100% - 112px);
+  width: 100%;
+  max-width: var(--container-max);
   position: absolute;
   top: 24vh;
   left: 50%;
@@ -246,7 +254,7 @@ onUnmounted(() => {
 .work-gallery {
   z-index: 10;
   width: 100%;
-  height: var(--card-height);
+  height: auto;
   cursor: grab;
   touch-action: pan-y;
   overscroll-behavior: contain;
@@ -260,26 +268,62 @@ onUnmounted(() => {
 }
 .gallery-track {
   display: flex;
-  gap: clamp(18px, 1.4vw, 30px);
+  gap: var(--grid-gap);
   padding: 0 40px;
   will-change: transform;
 }
 .work-card {
+  position: relative;
   flex-shrink: 0;
-  width: 200px;
-  height: 280px;
-  border-radius: clamp(16px, 1.1vw, 22px);
+  width: var(--card-width);
+  border-radius: clamp(10px, 1vw, 14px);
   overflow: hidden;
-  transition: transform 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
+  background: var(--surface-2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 .work-card:hover {
   transform: translateY(-8px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+.card-media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-2);
 }
 .work-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: left top;
+  transform-origin: left top;
+  transition: transform 0.4s;
+}
+.work-card:hover img {
+  transform: scale(1.05);
+}
+.card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--surface-2);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.card-caption span {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-caption small {
+  flex: none;
+  color: var(--accent);
+  font-size: 11px;
 }
 
 /* 视频上按钮：固定深底白字，任何主题下都清晰 */
@@ -311,9 +355,8 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
-  .work-card {
-    width: 140px;
-    height: 200px;
+  .hero-section {
+    --card-width: clamp(120px, 36vw, 170px);
   }
   .gallery-track {
     padding: 0 20px;

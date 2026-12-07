@@ -11,8 +11,10 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@lucide/vue": "^1.87.0",
     "element-plus": "^2.14.7",
-    "vue": "^3.5.42"
+    "vue": "^3.5.42",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",

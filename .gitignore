@@ -16,6 +16,7 @@ coverage
 *.local
 
 # Editor directories and files
+.codebuddy/
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -38,3 +39,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Admin credentials
+admin-auth.json

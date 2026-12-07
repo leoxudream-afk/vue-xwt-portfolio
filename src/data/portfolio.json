@@ -1,0 +1,888 @@
+{
+  "annualShowcase": [
+    {
+      "year": "2026",
+      "label": "IN PROGRESS",
+      "note": "正在发生的设计",
+      "items": [
+        {
+          "type": "video",
+          "src": "/hero-bg-4k-3.mp4",
+          "title": "年度动态影像",
+          "desc": "本年度项目的动态演示合集"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-02.png",
+          "title": "红河烟草智慧服务平台",
+          "desc": "烟叶全链条管控 · 移动端与平台界面"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-05.png",
+          "title": "云南省农业无人机大数据平台",
+          "desc": "无人机植保作业的数据化呈现"
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-01.png",
+          "title": "红河烟草智慧服务平台",
+          "desc": "面向烟叶生产全链条的智慧服务平台，覆盖业务办理、客户服务、烟叶生产、市场管理与安全监管，把线下流程搬到移动端，让烟农与业务人员随时可办、可查、可追踪。",
+          "workId": 1
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "label": "SELECTED",
+      "note": "沉淀最密集的一年",
+      "items": [
+        {
+          "type": "image",
+          "src": "/images/work-13.png",
+          "title": "昆明市数智工会信息平台",
+          "desc": "工会组织、职工服务与数据分析一体化平台"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-11.png",
+          "title": "云南省公共充电设施监管平台",
+          "desc": "省级充电网络建设与运营监测大屏"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-15.png",
+          "title": "曲靖第六自来水厂智慧工厂",
+          "desc": "水厂实时监测、预警联动与智能运维"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-10.png",
+          "title": "雷电风险评估",
+          "desc": "气象风险预警与安全防护移动端"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-14.png",
+          "title": "玉溪市全民义务植树平台",
+          "desc": "义务植树认领、种植与养护全流程记录"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-12.png",
+          "title": "昆明经开区干部管理综合系统",
+          "desc": "机构、人员、考核与培训的数字化管理"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-07.png",
+          "title": "宇舟检测业务管理系统",
+          "desc": "工程质量检测从委托到报告的全流程在线"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-08.png",
+          "title": "青农活动 · 全民健身",
+          "desc": "活动报名、答题打卡与激励体系小程序"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-09.png",
+          "title": "高血压自我管理助手",
+          "desc": "血压监测、数据分析与用药提醒工具"
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-01.png",
+          "title": "云南省农业无人机大数据平台",
+          "desc": "围绕无人机植保作业构建的数据平台，覆盖无人机管理、农田监测、数据分析、保险服务与飞手入驻，把分散的作业数据沉淀成可调度、可追溯的农业资产。",
+          "workId": 4
+        },
+        {
+          "type": "image",
+          "src": "/images/work-07.png",
+          "title": "宇舟检测项目 · 工程质量检测业务管理系统",
+          "desc": "面向工程质量检测机构的一体化业务系统，从委托受理、样品流转到报告出具全程在线，配合大屏看板让管理者实时掌握检测进度与业务量。",
+          "workId": 6
+        },
+        {
+          "type": "image",
+          "src": "/images/work-08.png",
+          "title": "青农活动 · 全民运动 健身不止",
+          "desc": "以全民健身为主题的轻量化小程序，把活动报名、每日答题、运动打卡与激励体系装进同一个入口，让参与门槛更低、传播路径更短。",
+          "workId": 7
+        },
+        {
+          "type": "image",
+          "src": "/images/work-10.png",
+          "title": "雷电风险评估",
+          "desc": "把雷电监测、风险评估、预警发布与安全防护整合进移动端，让一线人员随时查看风险等级与应对建议，把气象数据变成可执行的安全动作。",
+          "workId": 9
+        },
+        {
+          "type": "image",
+          "src": "/images/work-11.png",
+          "title": "云南省公共充电基础设施建设运营监管平台",
+          "desc": "面向省级充电设施的运营监管平台，汇总充电设施状态、运营数据与安全监测，用一张大屏看清全省充电网络的建设进度与运行健康度。",
+          "workId": 10
+        },
+        {
+          "type": "image",
+          "src": "/images/work-12.png",
+          "title": "昆明经开区干部管理综合系统",
+          "desc": "面向开发区的干部综合管理系统，覆盖机构管理、人员管理、任务管理、干部考核与培训，把分散在表格里的人事信息收敛成一套可查、可评、可追溯的数据。",
+          "workId": 11
+        },
+        {
+          "type": "image",
+          "src": "/images/work-13.png",
+          "title": "昆明市数智工会信息平台",
+          "desc": "集工会组织管理、职工服务、数据分析、业务协同与智慧治理于一体的综合平台，通过整合工会组织、会员与产业工人数据，构建统一的数据管理与可视化运营体系。",
+          "workId": 12
+        },
+        {
+          "type": "image",
+          "src": "/images/work-14.png",
+          "title": "玉溪市全民义务植树数字化管理平台",
+          "desc": "把义务植树从线下登记搬到线上，覆盖全民参与、科学管理、绿化玉溪与共建共享四大场景，让每一棵树的认领、种植与养护都有记录。",
+          "workId": 13
+        },
+        {
+          "type": "image",
+          "src": "/images/work-15.png",
+          "title": "曲靖第六自来水厂智慧工厂管理平台",
+          "desc": "面向水厂的智慧工厂平台，把实时监测、预警联动、智能运维与节能减排集中在同一块大屏上，让水厂运行状态一目了然、异常响应更快。",
+          "workId": 14
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "label": "ARCHIVE",
+      "note": "一切开始的地方",
+      "items": [
+        {
+          "type": "image",
+          "src": "/images/work-01.png",
+          "title": "能源全过程精细决策分析应用",
+          "desc": "电网计财域数字化转型的核心工作台"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-06.png",
+          "title": "财务共享服务管理应用",
+          "desc": "报销、核算、审批与归档一体化"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-04.png",
+          "title": "大屏医疗设备评审系统",
+          "desc": "医疗设备申报、评审与归档全流程"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-03.png",
+          "title": "智慧文旅运营管理平台",
+          "desc": "温泉小镇的游客服务与运营监测"
+        },
+        {
+          "type": "image",
+          "src": "/images/work-01.png",
+          "title": "能源全过程精细决策分析应用",
+          "desc": "围绕电网计财域数字化转型，把分散在发、输、变、配、用各环节的业务与财务数据汇聚到统一工作台，让管理人员从完整经营链路理解数据，而不是翻看分散报表。",
+          "workId": 0
+        },
+        {
+          "type": "image",
+          "src": "/images/work-03.png",
+          "title": "智慧文旅运营管理平台",
+          "desc": "面向温泉文旅小镇的一体化运营平台，移动端承载住宿、门票、活动等游客服务，大屏侧汇总客流、营收与设备状态，让运营方在一张屏上掌握全域经营情况。",
+          "workId": 2
+        },
+        {
+          "type": "image",
+          "src": "/images/work-04.png",
+          "title": "大屏医疗设备评审系统",
+          "desc": "把医疗设备从申报、评审到归档的全流程搬到线上，后台承载设备管理、评审管理与数据分析，让评审过程有据可查、有数可依。",
+          "workId": 3
+        },
+        {
+          "type": "image",
+          "src": "/images/work-06.png",
+          "title": "财务共享服务管理应用",
+          "desc": "面向集团型企业的财务共享工作台，把报销、核算、审批与归档串成一条线，用统一的表单与流程规范替代分散的线下单据。",
+          "workId": 5
+        },
+        {
+          "type": "image",
+          "src": "/images/work-09.png",
+          "title": "高血压自我管理助手系统",
+          "desc": "面向高血压患者的自我管理工具，覆盖血压监测、数据分析、饮食推荐、运动指导与用药提醒，PC 端做管理、移动端做服务，让慢病管理真正落到日常。",
+          "workId": 8
+        }
+      ]
+    }
+  ],
+  "careerList": [
+    {
+      "time": "2022.09 - 至今",
+      "company": "昆明维尔空间科技有限公司",
+      "role": "UI设计师",
+      "desc": "负责政企数字化项目 UI 及交互设计，输出后台、大屏、移动端高保真设计稿并制定设计规范，对接客户、梳理需求、参与需求评审；承担投标效果图与汇报材料制作，跟进设计交付、开发还原及项目验收工作，统筹设计资源归档、沉淀可复用设计资产，掌握 Vue3 等前端技术协同开发落地页面，完成上级交办的其他项目相关工作。"
+    },
+    {
+      "time": "2021.09-2022.09",
+      "company": "云南红岭云科技股份有限公司",
+      "role": "UI设计师",
+      "desc": "负责智慧党建、党政数字化类项目 UI 视觉、交互设计，输出后台、大屏、移动端、党建平台高保真设计稿，制定视觉规范，把控党政项目风格与体验一致性;配合产品开展客户需求沟通，参与需求评审，输出交互建议，辅助产品方案落地。"
+    },
+    {
+      "time": "2019.01 - 2021.09",
+      "company": "云南北纬数据技术有限公司",
+      "role": "前端工程师、UI设计师",
+      "desc": "负责生态林业、GIS 信息化平台及数据大屏的 UI 交互设计，输出高保真设计稿并制定视觉规范；基于 Vue、Element Plus 进行页面开发、公共组件封装与接口联调，参与需求评审，跟进项目联调迭代，沉淀设计与组件资产，保障项目落地交付。"
+    }
+  ],
+  "contactInfo": {
+    "phone": "18213560021",
+    "wechat": "XWTa0o",
+    "email": "leoxudream@gmail.com"
+  },
+  "galleryWorks": [
+    {
+      "id": 0,
+      "title": "能源全过程精细决策分析应用",
+      "img": "/images/work-01.png",
+      "gallery": [
+        "/images/work-01-1.png"
+      ],
+      "tags": [
+        "电网",
+        "国企",
+        "B端"
+      ],
+      "year": "2024",
+      "role": "产品设计 / 视觉设计",
+      "org": "中国南方电网",
+      "desc": "围绕电网计财域数字化转型，把分散在发、输、变、配、用各环节的业务与财务数据汇聚到统一工作台，让管理人员从完整经营链路理解数据，而不是翻看分散报表。",
+      "visible": true
+    },
+    {
+      "id": 2,
+      "title": "智慧文旅运营管理平台",
+      "img": "/images/work-03.png",
+      "tags": [
+        "文旅",
+        "移动端",
+        "大屏"
+      ],
+      "year": "2024",
+      "role": "产品设计 / 视觉设计",
+      "org": "康旅小镇 · 玛御谷温泉小镇",
+      "desc": "面向温泉文旅小镇的一体化运营平台，移动端承载住宿、门票、活动等游客服务，大屏侧汇总客流、营收与设备状态，让运营方在一张屏上掌握全域经营情况。",
+      "visible": true
+    },
+    {
+      "id": 1,
+      "title": "红河烟草智慧服务平台",
+      "img": "/images/红河烟草-01.png",
+      "gallery": [],
+      "tags": [
+        "移动端",
+        "需求分析",
+        "产品设计"
+      ],
+      "year": "2026",
+      "role": "交互设计 / UI设计",
+      "org": "红河烟草",
+      "desc": "面向烟叶生产全链条的智慧服务平台，覆盖业务办理、客户服务、烟叶生产、市场管理与安全监管，把线下流程搬到移动端，让烟农与业务人员随时可办、可查、可追踪。",
+      "visible": true
+    },
+    {
+      "id": 3,
+      "title": "大屏医疗设备评审系统",
+      "img": "/images/work-04.png",
+      "tags": [
+        "医疗",
+        "后台系统",
+        "评审"
+      ],
+      "year": "2024",
+      "role": "产品设计 / UI设计",
+      "org": "部队医院",
+      "desc": "把医疗设备从申报、评审到归档的全流程搬到线上，后台承载设备管理、评审管理与数据分析，让评审过程有据可查、有数可依。",
+      "visible": true
+    },
+    {
+      "id": 4,
+      "title": "云南省农业无人机大数据平台",
+      "img": "/images/农业无人机-01.png",
+      "gallery": [],
+      "tags": [
+        "农业",
+        "无人机",
+        "大数据"
+      ],
+      "year": "2025",
+      "role": "产品设计 / 视觉设计",
+      "org": "云南省农业科学院",
+      "desc": "围绕无人机植保作业构建的数据平台，覆盖无人机管理、农田监测、数据分析、保险服务与飞手入驻，把分散的作业数据沉淀成可调度、可追溯的农业资产。",
+      "visible": true
+    },
+    {
+      "id": 5,
+      "title": "财务共享服务管理应用",
+      "img": "/images/work-06.png",
+      "tags": [
+        "财务",
+        "B端",
+        "共享中心"
+      ],
+      "year": "2024",
+      "role": "产品设计 / UI设计",
+      "org": "企业财务共享中心",
+      "desc": "面向集团型企业的财务共享工作台，把报销、核算、审批与归档串成一条线，用统一的表单与流程规范替代分散的线下单据。",
+      "visible": true
+    },
+    {
+      "id": 6,
+      "title": "宇舟检测项目 · 工程质量检测业务管理系统",
+      "img": "/images/work-07.png",
+      "tags": [
+        "工程检测",
+        "后台系统",
+        "大屏"
+      ],
+      "year": "2025",
+      "role": "产品设计 / 视觉设计",
+      "org": "宇舟检测",
+      "desc": "面向工程质量检测机构的一体化业务系统，从委托受理、样品流转到报告出具全程在线，配合大屏看板让管理者实时掌握检测进度与业务量。",
+      "visible": true
+    },
+    {
+      "id": 7,
+      "title": "青农活动 · 全民运动 健身不止",
+      "img": "/images/work-08.png",
+      "tags": [
+        "小程序",
+        "活动",
+        "健康"
+      ],
+      "year": "2025",
+      "role": "交互设计 / UI设计",
+      "org": "青农活动",
+      "desc": "以全民健身为主题的轻量化小程序，把活动报名、每日答题、运动打卡与激励体系装进同一个入口，让参与门槛更低、传播路径更短。",
+      "visible": true
+    },
+    {
+      "id": 8,
+      "title": "高血压自我管理助手系统",
+      "img": "/images/work-09.png",
+      "tags": [
+        "医疗",
+        "健康管理",
+        "小程序"
+      ],
+      "year": "2024",
+      "role": "产品设计 / UI设计",
+      "org": "昆明市卫生健康委员会",
+      "desc": "面向高血压患者的自我管理工具，覆盖血压监测、数据分析、饮食推荐、运动指导与用药提醒，PC 端做管理、移动端做服务，让慢病管理真正落到日常。",
+      "visible": true
+    },
+    {
+      "id": 9,
+      "title": "雷电风险评估",
+      "img": "/images/work-10.png",
+      "tags": [
+        "气象",
+        "移动端",
+        "预警"
+      ],
+      "year": "2025",
+      "role": "交互设计 / UI设计",
+      "org": "云南云雷联创气象科技服务有限公司",
+      "desc": "把雷电监测、风险评估、预警发布与安全防护整合进移动端，让一线人员随时查看风险等级与应对建议，把气象数据变成可执行的安全动作。",
+      "visible": true
+    },
+    {
+      "id": 10,
+      "title": "云南省公共充电基础设施建设运营监管平台",
+      "img": "/images/work-11.png",
+      "tags": [
+        "新能源",
+        "监管",
+        "大屏"
+      ],
+      "year": "2025",
+      "role": "产品设计 / 视觉设计",
+      "org": "云南省公共充电基础设施",
+      "desc": "面向省级充电设施的运营监管平台，汇总充电设施状态、运营数据与安全监测，用一张大屏看清全省充电网络的建设进度与运行健康度。",
+      "visible": true
+    },
+    {
+      "id": 11,
+      "title": "昆明经开区干部管理综合系统",
+      "img": "/images/work-12.png",
+      "tags": [
+        "政务",
+        "后台系统",
+        "组织管理"
+      ],
+      "year": "2025",
+      "role": "产品设计 / UI设计",
+      "org": "昆明经开区管理委员会",
+      "desc": "面向开发区的干部综合管理系统，覆盖机构管理、人员管理、任务管理、干部考核与培训，把分散在表格里的人事信息收敛成一套可查、可评、可追溯的数据。",
+      "visible": true
+    },
+    {
+      "id": 12,
+      "title": "昆明市数智工会信息平台",
+      "img": "/images/work-13.png",
+      "gallery": [
+        "/images/work-13-1.png"
+      ],
+      "tags": [
+        "工会",
+        "国企",
+        "智慧屏"
+      ],
+      "year": "2025",
+      "role": "产品设计 / UI设计",
+      "org": "昆明市总工会",
+      "desc": "集工会组织管理、职工服务、数据分析、业务协同与智慧治理于一体的综合平台，通过整合工会组织、会员与产业工人数据，构建统一的数据管理与可视化运营体系。",
+      "visible": true
+    },
+    {
+      "id": 13,
+      "title": "玉溪市全民义务植树数字化管理平台",
+      "img": "/images/work-14.png",
+      "tags": [
+        "政务",
+        "数字化",
+        "植树"
+      ],
+      "year": "2025",
+      "role": "产品设计 / UI设计",
+      "org": "玉溪市全民义务植树网",
+      "desc": "把义务植树从线下登记搬到线上，覆盖全民参与、科学管理、绿化玉溪与共建共享四大场景，让每一棵树的认领、种植与养护都有记录。",
+      "visible": true
+    },
+    {
+      "id": 14,
+      "title": "曲靖第六自来水厂智慧工厂管理平台",
+      "img": "/images/work-15.png",
+      "tags": [
+        "水务",
+        "智慧工厂",
+        "大屏"
+      ],
+      "year": "2025",
+      "role": "产品设计 / 视觉设计",
+      "org": "曲靖第六自来水厂",
+      "desc": "面向水厂的智慧工厂平台，把实时监测、预警联动、智能运维与节能减排集中在同一块大屏上，让水厂运行状态一目了然、异常响应更快。",
+      "visible": true
+    }
+  ],
+  "personalWorks": [
+    {
+      "id": "01",
+      "category": "admin",
+      "tag": "B端管理平台",
+      "title": "企业级后台系统",
+      "desc": "消防安全管理平台 / 业务管理系统 / 流程审批与台账管理",
+      "img": "/images/img-b-admin-design.png"
+    },
+    {
+      "id": "02",
+      "category": "mobile",
+      "tag": "移动端产品",
+      "title": "APP与小程序设计",
+      "desc": "企业APP / 政务小程序 / 移动办公与巡检应用",
+      "img": "/images/img-mobile-app.png"
+    },
+    {
+      "id": "03",
+      "category": "dashboard",
+      "tag": "数据可视化",
+      "title": "可视化大屏与看板",
+      "desc": "运营数据大屏 / 监控指挥看板 / 统计分析面板",
+      "img": "/images/img-data-visual.png"
+    },
+    {
+      "id": "04",
+      "category": "portfolio",
+      "tag": "作品集",
+      "title": "完整作品集",
+      "desc": "图片 / 视频 / PDF 方案呈现",
+      "img": "/images/01-1-封面.png"
+    }
+  ],
+  "stats": [
+    {
+      "num": "8",
+      "unit": "年+",
+      "label": "UI/UX设计经验"
+    },
+    {
+      "num": "3",
+      "unit": "端协同",
+      "label": "大屏/PC/小程序"
+    },
+    {
+      "num": "200",
+      "unit": "+",
+      "label": "项目经验"
+    }
+  ],
+  "strengths": [
+    {
+      "id": "01",
+      "tag": "CORE",
+      "title": "B端后台系统产品UI设计",
+      "details": [
+        "业务需求拆解与原型输出",
+        "后台界面与表单组件设计",
+        "高保真交付与开发对接"
+      ],
+      "img": "/icons/icon-b-admin-design.png",
+      "wide": false
+    },
+    {
+      "id": "02",
+      "tag": "CORE",
+      "title": "数据可视化大屏设计",
+      "details": [
+        "指挥看板布局规划",
+        "图表组件视觉设计",
+        "大屏适配与动效设计"
+      ],
+      "img": "/icons/icon-data-visual.png",
+      "wide": false
+    },
+    {
+      "id": "03",
+      "tag": "SYSTEM",
+      "title": "移动端APP/小程序设计",
+      "details": [
+        "移动端交互流程设计",
+        "巡检类功能界面设计",
+        "多端组件规范输出"
+      ],
+      "img": "/icons/icon-mobile-app.png",
+      "wide": false
+    },
+    {
+      "id": "04",
+      "tag": "SYSTEM",
+      "title": "政企项目标书与方案撰写",
+      "details": [
+        "数字化项目方案编写",
+        "项目功能清单梳理",
+        "投标材料配图制作"
+      ],
+      "img": "/icons/icon-bid-document.png",
+      "wide": true
+    },
+    {
+      "id": "05",
+      "tag": "SYSTEM",
+      "title": "前端Vue3页面实现",
+      "details": [
+        "HTML+CSS页面搭建",
+        "Vue3基础业务开发",
+        "ElementPlus组件应用"
+      ],
+      "img": "/icons/icon-vue-frontend.png",
+      "wide": true
+    }
+  ],
+  "tags": [
+    "产品设计师",
+    "UI/UX设计师",
+    "UI工程师",
+    "AI设计师",
+    "前端工程师",
+    "产品经理"
+  ],
+  "workCategories": [
+    {
+      "id": "special",
+      "no": "00",
+      "badge": "年度分类",
+      "title": "年度作品集",
+      "titleEn": "ANNUAL SHOWCASE",
+      "slogan": "每一年，都值得被认真记录",
+      "intro": "按年份归档的作品集。图片记录项目的高光瞬间，视频保留完整的动态演示——从 2024 到 2026，一年一页，看得见时间的积累。",
+      "cover": "/images/work-01.png",
+      "works": [],
+      "capabilities": [
+        "图片作品",
+        "视频作品",
+        "按年份归档"
+      ]
+    },
+    {
+      "id": "admin",
+      "no": "01",
+      "badge": "B端管理平台",
+      "title": "企业级后台系统",
+      "titleEn": "ENTERPRISE BACKEND SYSTEMS",
+      "slogan": "让复杂业务，变得清晰可控",
+      "intro": "面向政企场景的后台系统与业务平台。从需求拆解、流程梳理到组件规范与高保真交付，把分散的业务收敛成一套能落地的界面语言。",
+      "cover": "/images/img-b-admin-design.png",
+      "works": [
+        0,
+        3,
+        5,
+        6,
+        11,
+        13
+      ],
+      "capabilities": [
+        "业务需求拆解",
+        "后台界面与表单组件",
+        "高保真交付与开发对接"
+      ]
+    },
+    {
+      "id": "mobile",
+      "no": "02",
+      "badge": "移动端产品",
+      "title": "APP与小程序设计",
+      "titleEn": "APP & MINI PROGRAM DESIGN",
+      "slogan": "在小屏上，做完整的体验",
+      "intro": "面向企业 APP、政务小程序与移动办公场景。围绕真实使用路径设计交互流程，兼顾操作效率、视觉一致性与多端组件规范。",
+      "cover": "/images/img-mobile-app.png",
+      "works": [
+        1,
+        2,
+        7,
+        8,
+        9
+      ],
+      "capabilities": [
+        "移动端交互流程",
+        "巡检类功能界面",
+        "多端组件规范输出"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "no": "03",
+      "badge": "数据可视化",
+      "title": "可视化大屏与看板",
+      "titleEn": "DATA VISUALIZATION",
+      "slogan": "让数据，一眼就看得懂",
+      "intro": "面向指挥中心、运营监测与数据分析场景。用信息层级组织指标，用图表讲清业务关系，兼顾大屏适配与动效表达。",
+      "cover": "/images/img-data-visual.png",
+      "works": [
+        4,
+        10,
+        12,
+        14
+      ],
+      "capabilities": [
+        "指挥看板布局规划",
+        "图表组件视觉设计",
+        "大屏适配与动效设计"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "no": "04",
+      "badge": "作品集",
+      "title": "作品集",
+      "titleEn": "PORTFOLIO COLLECTIONS",
+      "slogan": "把每一次设计，整理成可以被翻阅的故事",
+      "intro": "按项目整理的完整作品集，支持图片、视频与 PDF 方案呈现。",
+      "cover": "/images/img-data-visual.png",
+      "works": [],
+      "capabilities": [
+        "多图叙事",
+        "动态演示",
+        "PDF 方案呈现"
+      ]
+    }
+  ],
+  "siteAssets": {
+    "logo": "/logo.svg",
+    "avatar": "/images/experience-ip.png",
+    "contactQr": "/images/contact-qr.png",
+    "heroVideo": "/hero-bg-4k-3.mp4"
+  },
+  "portfolioCollections": [
+    {
+      "id": "col-03",
+      "title": "2026-2027作品集",
+      "titleEn": "",
+      "subtitle": "",
+      "cover": "/images/01-1-封面.png",
+      "year": "2026",
+      "role": "UI/UX设计师",
+      "tags": [
+        "UI/UX设计师",
+        "产品设计师"
+      ],
+      "description": "",
+      "media": [
+        {
+          "type": "image",
+          "src": "/images/01-关于我.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/02-目录.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-01.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-02.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-03.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-04.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-05.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-06.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-07.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-08.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-09.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-10.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-11.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/红河烟草-12.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/目录-02.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-01.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-02.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-03.png",
+          "title": "农业无人机-03",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-04.png",
+          "title": "农业无人机-04",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-05-2.png",
+          "title": "农业无人机-05-2",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-05.png",
+          "title": "农业无人机-05",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-06.png",
+          "title": "农业无人机-06",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-07.png",
+          "title": "农业无人机-07",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-08.png",
+          "title": "农业无人机-08",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-09.png",
+          "title": "农业无人机-09",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/农业无人机-10.png",
+          "title": "农业无人机-10",
+          "desc": ""
+        }
+      ],
+      "visible": true
+    }
+  ]
+}

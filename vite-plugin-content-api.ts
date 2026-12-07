@@ -1,0 +1,290 @@
+import type { Connect, Plugin } from 'vite'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import type { Dirent } from 'node:fs'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import crypto from 'node:crypto'
+
+const ROOT = process.cwd()
+const DATA_FILE = path.join(ROOT, 'src/data/portfolio.json')
+const DEFAULT_FILE = path.join(ROOT, 'src/data/portfolio.default.json')
+const PUBLIC_DIR = path.join(ROOT, 'public')
+const IMAGES_DIR = path.join(PUBLIC_DIR, 'images')
+const FILES_DIR = path.join(PUBLIC_DIR, 'files')
+
+const SECTIONS = new Set([
+  'galleryWorks',
+  'annualShowcase',
+  'workCategories',
+  'careerList',
+  'stats',
+  'tags',
+  'personalWorks',
+  'strengths',
+  'contactInfo',
+  'siteAssets',
+  'portfolioCollections',
+])
+
+const MEDIA_EXT = /\.(png|jpe?g|webp|gif|svg|avif|mp4|webm|mov|pdf)$/i
+
+const AUTH_FILE = path.join(ROOT, 'admin-auth.json')
+const DEFAULT_PASSWORD = 'admin123'
+const SESSION_COOKIE = 'xwt_admin'
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60
+
+interface AuthRecord {
+  salt: string
+  hash: string
+  secret: string
+  version: number
+}
+
+function hashPassword(password: string, salt: string) {
+  return crypto.scryptSync(password, salt, 64).toString('hex')
+}
+
+async function readAuth(): Promise<AuthRecord> {
+  try {
+    const parsed = JSON.parse(await fs.readFile(AUTH_FILE, 'utf8')) as Partial<AuthRecord>
+    return { ...parsed, version: parsed.version ?? 1 } as AuthRecord
+  } catch {
+    const salt = crypto.randomBytes(16).toString('hex')
+    const record: AuthRecord = {
+      salt,
+      hash: hashPassword(DEFAULT_PASSWORD, salt),
+      secret: crypto.randomBytes(32).toString('hex'),
+      version: 1,
+    }
+    const temp = `${AUTH_FILE}.tmp`
+    await fs.writeFile(temp, JSON.stringify(record, null, 2), 'utf8')
+    await fs.rename(temp, AUTH_FILE)
+    return record
+  }
+}
+
+function safeEqual(left: string, right: string) {
+  const a = Buffer.from(left)
+  const b = Buffer.from(right)
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
+
+function verifyPassword(password: string, record: AuthRecord) {
+  return safeEqual(hashPassword(password, record.salt), record.hash)
+}
+
+function signSession(record: AuthRecord, maxAge: number) {
+  const payload = Buffer.from(JSON.stringify({ exp: Date.now() + maxAge * 1000, v: record.version })).toString('base64url')
+  const signature = crypto.createHmac('sha256', record.secret).update(payload).digest('base64url')
+  return `${payload}.${signature}`
+}
+
+function verifySession(token: string | undefined, record: AuthRecord) {
+  if (!token) return false
+  const [payload, signature] = token.split('.')
+  if (!payload || !signature) return false
+  if (!safeEqual(signature, crypto.createHmac('sha256', record.secret).update(payload).digest('base64url'))) return false
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { exp: number; v?: number }
+    return data.exp > Date.now() && data.v === record.version
+  } catch {
+    return false
+  }
+}
+
+function cookieToken(req: IncomingMessage) {
+  const cookie = req.headers.cookie || ''
+  const entry = cookie.split(';').map((item) => item.trim()).find((item) => item.startsWith(`${SESSION_COOKIE}=`))
+  return entry ? decodeURIComponent(entry.slice(SESSION_COOKIE.length + 1)) : undefined
+}
+
+function isAuthenticated(req: IncomingMessage, record: AuthRecord) {
+  return verifySession(cookieToken(req), record)
+}
+
+function setCookie(res: ServerResponse, token: string, maxAge: number) {
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}`)
+}
+
+function send(res: ServerResponse, status: number, payload: unknown) {
+  res.statusCode = status
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-store')
+  res.end(JSON.stringify(payload))
+}
+
+async function body(req: IncomingMessage, limit = 50 * 1024 * 1024) {
+  let raw = ''
+  for await (const chunk of req) {
+    raw += chunk.toString()
+    if (raw.length > limit) throw new Error('请求体过大')
+  }
+  return raw ? JSON.parse(raw) : {}
+}
+
+async function readData() {
+  return JSON.parse(await fs.readFile(DATA_FILE, 'utf8'))
+}
+
+async function writeData(data: unknown) {
+  const temp = `${DATA_FILE}.tmp`
+  await fs.writeFile(temp, `${JSON.stringify(data, null, 2)}\n`, 'utf8')
+  await fs.rename(temp, DATA_FILE)
+}
+
+async function listFiles(dir: string, prefix: string) {
+  let entries: Dirent<string>[] = []
+  try {
+    entries = await fs.readdir(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  const files = entries.filter((entry) => entry.isFile() && MEDIA_EXT.test(entry.name))
+  return Promise.all(
+    files.map(async (entry) => {
+      const stat = await fs.stat(path.join(dir, entry.name))
+      return {
+        name: entry.name,
+        path: `${prefix}${entry.name}`,
+        size: stat.size,
+        modified: stat.mtime.toISOString(),
+      }
+    }),
+  )
+}
+
+const middleware: Connect.NextHandleFunction = async (req, res, next) => {
+  const url = new URL(req.url || '/', 'http://localhost')
+  const pathname = decodeURIComponent(url.pathname)
+
+  if (!pathname.startsWith('/api/')) return next()
+
+  try {
+    if (pathname === '/api/health' && req.method === 'GET') {
+      return send(res, 200, { ok: true, service: 'xwt-content-api', time: new Date().toISOString() })
+    }
+
+    if (pathname === '/api/auth/status' && req.method === 'GET') {
+      const record = await readAuth()
+      return send(res, 200, { required: true, isDefault: verifyPassword(DEFAULT_PASSWORD, record) })
+    }
+
+    if (pathname === '/api/auth/session' && req.method === 'GET') {
+      const record = await readAuth()
+      return send(res, 200, { authenticated: isAuthenticated(req, record) })
+    }
+
+    if (pathname === '/api/auth/login' && req.method === 'POST') {
+      const payload = await body(req)
+      const record = await readAuth()
+      if (!verifyPassword(String(payload.password || ''), record)) {
+        return send(res, 401, { error: '密码不正确' })
+      }
+      const maxAge = payload.remember ? 30 * 24 * 60 * 60 : SESSION_MAX_AGE
+      setCookie(res, signSession(record, maxAge), maxAge)
+      return send(res, 200, { ok: true })
+    }
+
+    if (pathname === '/api/auth/logout' && req.method === 'POST') {
+      const record = await readAuth()
+      record.version += 1
+      await fs.writeFile(AUTH_FILE, JSON.stringify(record, null, 2), 'utf8')
+      res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`)
+      return send(res, 200, { ok: true })
+    }
+
+    if (pathname === '/api/auth/password' && req.method === 'PUT') {
+      const record = await readAuth()
+      if (!isAuthenticated(req, record)) return send(res, 401, { error: '登录已过期，请重新登录' })
+      const payload = await body(req)
+      const current = String(payload.current || '')
+      const next = String(payload.next || '')
+      if (!verifyPassword(current, record)) return send(res, 400, { error: '当前密码不正确' })
+      if (next.length < 6) return send(res, 400, { error: '新密码至少需要 6 位' })
+      const salt = crypto.randomBytes(16).toString('hex')
+      record.salt = salt
+      record.hash = hashPassword(next, salt)
+      record.version += 1
+      await fs.writeFile(AUTH_FILE, JSON.stringify(record, null, 2), 'utf8')
+      return send(res, 200, { ok: true })
+    }
+
+    if (!isAuthenticated(req, await readAuth())) {
+      return send(res, 401, { error: '请先登录' })
+    }
+
+    if (pathname === '/api/content' && req.method === 'GET') {
+      return send(res, 200, await readData())
+    }
+
+    if (pathname === '/api/content/reset' && req.method === 'POST') {
+      const fresh = JSON.parse(await fs.readFile(DEFAULT_FILE, 'utf8'))
+      await writeData(fresh)
+      return send(res, 200, { ok: true, message: '已恢复默认内容' })
+    }
+
+    const sectionMatch = pathname.match(/^\/api\/content\/([^/]+)$/)
+    if (sectionMatch && req.method === 'PUT') {
+      const section = sectionMatch[1]
+      if (!SECTIONS.has(section)) return send(res, 400, { error: `未知的数据模块: ${section}` })
+      const payload = await body(req)
+      if (!('value' in payload)) return send(res, 400, { error: '缺少 value 字段' })
+      const data = await readData()
+      data[section] = payload.value
+      await writeData(data)
+      return send(res, 200, { ok: true, section, savedAt: new Date().toISOString() })
+    }
+
+    if (pathname === '/api/media' && req.method === 'GET') {
+      const [images, icons, files, root] = await Promise.all([
+        listFiles(IMAGES_DIR, '/images/'),
+        listFiles(path.join(PUBLIC_DIR, 'icons'), '/icons/'),
+        listFiles(FILES_DIR, '/files/'),
+        listFiles(PUBLIC_DIR, '/'),
+      ])
+      return send(res, 200, [...images, ...icons, ...files, ...root].sort((a, b) => a.name.localeCompare(b.name)))
+    }
+
+    if (pathname === '/api/media/upload' && req.method === 'POST') {
+      const payload = await body(req)
+      const name = String(payload.name || '').trim()
+      const data = String(payload.data || '')
+      if (!/^[\w\u4e00-\u9fa5. -]+$/.test(name) || name.includes('..')) {
+        return send(res, 400, { error: '文件名不合法' })
+      }
+      if (!MEDIA_EXT.test(name)) return send(res, 400, { error: '仅支持图片、视频或 PDF 文件' })
+      const buffer = Buffer.from(data, 'base64')
+      if (!buffer.length) return send(res, 400, { error: '文件内容为空' })
+      const isPdf = /\.pdf$/i.test(name)
+      const targetDir = isPdf ? FILES_DIR : IMAGES_DIR
+      await fs.mkdir(targetDir, { recursive: true })
+      await fs.writeFile(path.join(targetDir, name), buffer)
+      return send(res, 200, { ok: true, path: `${isPdf ? '/files' : '/images'}/${name}`, size: buffer.length })
+    }
+
+    if (pathname === '/api/media' && req.method === 'DELETE') {
+      const target = url.searchParams.get('path') || ''
+      const match = target.match(/^\/(images|files)\/([\w\u4e00-\u9fa5. -]+)$/)
+      if (!match) return send(res, 400, { error: '仅允许删除 /images/ 或 /files/ 下的文件' })
+      await fs.unlink(path.join(match[1] === 'files' ? FILES_DIR : IMAGES_DIR, match[2]))
+      return send(res, 200, { ok: true, message: '文件已删除' })
+    }
+
+    return send(res, 404, { error: '接口不存在' })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '服务器内部错误'
+    return send(res, 500, { error: message })
+  }
+}
+
+export function contentApiPlugin(): Plugin {
+  return {
+    name: 'xwt-content-api',
+    configureServer(server) {
+      server.middlewares.use(middleware)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware)
+    },
+  }
+}
