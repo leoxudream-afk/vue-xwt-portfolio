@@ -2,6 +2,9 @@
   <div
     v-if="visible"
     class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="work?.title || '作品详情'"
     @click="close"
   >
     <div
@@ -10,6 +13,7 @@
     >
       <button
         class="modal-close"
+        aria-label="关闭详情"
         @click="close"
       >
         ×
@@ -79,7 +83,9 @@
 </template>
 
 <script setup>
-defineProps({
+import { watch, onUnmounted } from 'vue'
+
+const props = defineProps({
   visible: { type: Boolean, default: false },
   work: { type: Object, default: null },
 })
@@ -87,6 +93,22 @@ const emit = defineEmits(['close'])
 const close = () => {
   emit('close')
 }
+
+function onKeydown(event) {
+  if (event.key === 'Escape') close()
+}
+watch(
+  () => props.visible,
+  (visible) => {
+    document.body.style.overflow = visible ? 'hidden' : ''
+    if (visible) window.addEventListener('keydown', onKeydown)
+    else window.removeEventListener('keydown', onKeydown)
+  },
+)
+onUnmounted(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <style scoped>

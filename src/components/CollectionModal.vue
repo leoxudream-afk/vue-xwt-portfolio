@@ -23,6 +23,7 @@ watch(() => props.collection, (value) => {
 }, { immediate: true })
 
 watch(() => props.visible, (value) => {
+  document.body.style.overflow = value ? 'hidden' : ''
   if (!value) return
   copied.value = false
   view.value = clone(props.collection)
@@ -51,7 +52,10 @@ const onKeydown = (event) => {
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onKeydown))
+onUnmounted(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
@@ -59,6 +63,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     v-if="visible && view"
     ref="scrollRoot"
     class="zc-page"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="view.title || '作品集详情'"
   >
     <div
       v-if="view.cover"

@@ -10,22 +10,20 @@
           <h2>Personal Works <span>↘</span></h2>
         </div>
         <div class="carousel-nav">
-          <button aria-label="上一组" @click="prev"><ChevronLeft :size="18" /></button>
-          <button aria-label="下一组" @click="next"><ChevronRight :size="18" /></button>
+          <button aria-label="上一组" :disabled="atStart" @click="prev"><ChevronLeft :size="18" /></button>
+          <button aria-label="下一组" :disabled="atEnd" @click="next"><ChevronRight :size="18" /></button>
         </div>
       </header>
 
       <div
         ref="track"
         class="works-grid"
-        @mouseenter="stopAuto"
-        @mouseleave="startAuto"
       >
         <div
           v-for="work in works"
           :key="work.id"
           class="work-card"
-          :class="{ active: activeId === work.id }"
+          :class="{ active: activeId === work.id, featured: work.featured }"
           @click="handleCardClick(work)"
         >
           <div class="cover">
@@ -34,6 +32,7 @@
               :alt="work.title"
             />
             <span>{{ work.id }}</span>
+            <span v-if="work.featured" class="featured-badge">★ 优先展示</span>
             <span class="enter-hint">查看栏目 ↗</span>
           </div>
 
@@ -52,23 +51,28 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { personalWorks } from '../data/portfolio.js'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 
-const works = personalWorks
-const activeId = ref(personalWorks[0].id)
+// 优先展示的入口排到最前，并作为默认选中项
+const works = [...personalWorks].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+const activeId = ref(works[0]?.id ?? '')
 const track = ref(null)
 const current = ref(0)
-let timer = null
+
+const atStart = computed(() => current.value <= 0)
+const atEnd = computed(() => current.value >= works.length - 1)
 
 function goTo(index) {
   const el = track.value
   if (!el) return
   const cards = el.querySelectorAll('.work-card')
   if (!cards.length) return
-  current.value = (index + cards.length) % cards.length
-  const card = cards[current.value]
+  const nextIndex = Math.max(0, Math.min(index, cards.length - 1))
+  const card = cards[nextIndex]
+  if (!card) return
+  current.value = nextIndex
   const target = card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft
   const max = el.scrollWidth - el.clientWidth
   el.scrollTo({ left: Math.max(0, Math.min(target, max)), behavior: 'smooth' })
@@ -77,20 +81,16 @@ function goTo(index) {
 function next() { goTo(current.value + 1) }
 function prev() { goTo(current.value - 1) }
 
-function startAuto() {
-  stopAuto()
-  if (works.length > 1) timer = window.setInterval(next, 4200)
-}
-function stopAuto() {
-  if (timer) window.clearInterval(timer)
-  timer = null
-}
-
-onMounted(startAuto)
-onUnmounted(stopAuto)
+onMounted(() => {
+  const el = track.value
+  if (el) el.scrollTo({ left: 0, behavior: 'auto' })
+  current.value = 0
+})
 
 const handleCardClick = (work) => {
   activeId.value = work.id
+  const index = works.findIndex((item) => item.id === work.id)
+  if (index >= 0) current.value = index
   window.location.hash = `#/works/${work.category}`
 }
 </script>
@@ -148,10 +148,14 @@ const handleCardClick = (work) => {
     color 0.25s,
     background 0.25s;
 }
-.carousel-nav button:hover {
+.carousel-nav button:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-fg);
+}
+.carousel-nav button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 .section-heading h2 {
   color: var(--text-main);
@@ -204,6 +208,21 @@ const handleCardClick = (work) => {
 .work-card:hover {
   transform: translateY(-8px);
 }
+.work-card.featured {
+  flex-basis: clamp(340px, 38vw, 540px);
+}
+.work-card.featured .cover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft), 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+.work-card.featured .cover img {
+  opacity: 1;
+  filter: saturate(1) contrast(1);
+}
+.work-card.featured .copy {
+  opacity: 1;
+  border-bottom-color: var(--accent);
+}
 
 .cover {
   background: var(--bg-card);
@@ -246,6 +265,23 @@ const handleCardClick = (work) => {
   position: absolute;
   bottom: 13px;
   right: 16px;
+}
+.cover .featured-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: auto;
+  right: auto;
+  z-index: 2;
+  width: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 .cover .enter-hint {
   bottom: auto;

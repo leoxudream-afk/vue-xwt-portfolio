@@ -47,7 +47,22 @@
         @click.prevent="scrollToSection('contact')"
         >联系方式</a
       >
+      <button
+        class="menu-toggle"
+        :aria-label="menuOpen ? '关闭菜单' : '打开菜单'"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
+      >
+        <span></span><span></span><span></span>
+      </button>
     </div>
+
+    <nav v-if="menuOpen" class="mobile-nav">
+      <a href="#experience" @click.prevent="goMobile('experience')">工作经历</a>
+      <a href="#works" @click.prevent="goMobile('works')">服务内容</a>
+      <a href="#strengths" @click.prevent="goMobile('strengths')">个人优势</a>
+      <a href="#contact" @click.prevent="goMobile('contact')">联系方式</a>
+    </nav>
   </header>
 </template>
 
@@ -57,6 +72,12 @@ import { siteAssets } from '../data/portfolio.js'
 
 const isLight = ref(false)
 const activeId = ref('experience')
+const menuOpen = ref(false)
+
+const goMobile = (id) => {
+  menuOpen.value = false
+  scrollToSection(id)
+}
 
 const debounce = (fn, delay = 80) => {
   let timer = null
@@ -241,6 +262,56 @@ onUnmounted(() => {
   align-items: center;
 }
 
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: var(--nav-text);
+  border-radius: 2px;
+}
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+.mobile-nav a {
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: #ffffffe6;
+  font-size: 14px;
+}
+.mobile-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.light .mobile-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+.light .mobile-nav a { color: #111; }
+
 /* ========== 浅色模式 ========== */
 .light .nav-bar {
   --nav-bg: rgba(255, 255, 255, 0.55);
@@ -265,8 +336,15 @@ onUnmounted(() => {
   .nav-bar {
     padding: 16px 20px;
   }
-  .nav-links {
+  .nav-links,
+  .contact-btn {
     display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .right-component {
+    gap: 10px;
   }
 }
 </style>

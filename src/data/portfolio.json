@@ -485,12 +485,21 @@
   ],
   "personalWorks": [
     {
+      "id": "04",
+      "category": "portfolio",
+      "tag": "作品集",
+      "title": "完整作品集",
+      "desc": "图片 / 视频 / PDF 方案呈现",
+      "img": "/images/01-1-封面.png",
+      "featured": true
+    },
+    {
       "id": "01",
       "category": "admin",
       "tag": "B端管理平台",
       "title": "企业级后台系统",
       "desc": "消防安全管理平台 / 业务管理系统 / 流程审批与台账管理",
-      "img": "/images/img-b-admin-design.png"
+      "img": "/images/Enterprise Backend System.png"
     },
     {
       "id": "02",
@@ -498,7 +507,7 @@
       "tag": "移动端产品",
       "title": "APP与小程序设计",
       "desc": "企业APP / 政务小程序 / 移动办公与巡检应用",
-      "img": "/images/img-mobile-app.png"
+      "img": "/images/Mobile App Mini Program Design.png"
     },
     {
       "id": "03",
@@ -506,15 +515,7 @@
       "tag": "数据可视化",
       "title": "可视化大屏与看板",
       "desc": "运营数据大屏 / 监控指挥看板 / 统计分析面板",
-      "img": "/images/img-data-visual.png"
-    },
-    {
-      "id": "04",
-      "category": "portfolio",
-      "tag": "作品集",
-      "title": "完整作品集",
-      "desc": "图片 / 视频 / PDF 方案呈现",
-      "img": "/images/01-1-封面.png"
+      "img": "/images/Data Visualization Dashboard.png"
     }
   ],
   "stats": [
@@ -879,6 +880,66 @@
           "type": "image",
           "src": "/images/农业无人机-10.png",
           "title": "农业无人机-10",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/03-目录.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-01.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-02.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-03.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-04.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-05.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-06.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-07.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-08.png",
+          "title": "",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/共享单车-09.png",
+          "title": "",
           "desc": ""
         }
       ],

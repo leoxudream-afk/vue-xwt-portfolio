@@ -14,10 +14,18 @@ const editingId = ref('')
 const detailsText = ref('')
 const draft = reactive<Strength>({ id: '', tag: '', title: '', details: [], img: '', wide: false })
 
+function nextId() {
+  const max = strengths.value.reduce((acc, item) => {
+    const num = Number.parseInt(item.id, 10)
+    return Number.isNaN(num) ? acc : Math.max(acc, num)
+  }, 0)
+  return String(max + 1).padStart(2, '0')
+}
+
 function openCreate() {
   editingId.value = ''
   Object.assign(draft, {
-    id: String(strengths.value.length + 1).padStart(2, '0'),
+    id: nextId(),
     tag: 'CORE', title: '', details: [], img: '/icons/', wide: false,
   })
   detailsText.value = ''

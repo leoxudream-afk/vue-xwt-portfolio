@@ -107,7 +107,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <div class="brand-mark">X</div>
         <div v-if="!collapsed" class="brand-text">
           <strong>XWT STUDIO</strong>
-          <span>CONTENT CONSOLE</span>
+          <span>作品集后台管理系统</span>
         </div>
         <button class="mobile-close" aria-label="关闭菜单" @click="mobileOpen = false">
           <X :size="18" />
@@ -141,12 +141,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </div>
       </nav>
 
+      <div class="sidebar-wave"></div>
       <div class="sidebar-foot">
         <div class="status-line">
           <span class="status-dot" :class="{ offline: !apiOk }" />
-          <span v-if="!collapsed">{{ apiOk ? '内容服务已连接' : '内容服务未连接' }}</span>
+          <span v-if="!collapsed">{{ apiOk ? '作品集后台系统' : '内容服务未连接' }}</span>
         </div>
-        <div v-if="!collapsed" class="version mono">v1.0.0 · LOCAL</div>
+        <div v-if="!collapsed" class="version mono">v2.4.6 · LOCAL</div>
       </div>
     </aside>
 
@@ -440,9 +441,24 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 0;
 }
 
+.sidebar-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  height: 120px;
+  background: url('/images/admin/wave-green-cut.png') center bottom / cover no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .sidebar-foot {
+  position: relative;
+  z-index: 1;
   padding: 16px 18px 20px;
   border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent, rgba(3, 6, 8, 0.85));
 }
 
 .status-line {

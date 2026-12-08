@@ -14,6 +14,14 @@ const fileInput = ref<HTMLInputElement | null>(null)
 const isVideo = (path: string) => /\.(mp4|webm|mov)$/i.test(path)
 const isPdf = (path: string) => /\.pdf$/i.test(path)
 
+function assetUrl(path: string): string {
+  try {
+    return path.split('/').map((part) => encodeURIComponent(part)).join('/')
+  } catch {
+    return path
+  }
+}
+
 const filtered = computed(() => {
   const query = keyword.value.trim().toLowerCase()
   return files.value.filter((file) => {
@@ -152,9 +160,9 @@ onMounted(refresh)
         <div class="media-grid">
           <article v-for="file in filtered" :key="file.path" class="file-card">
             <div class="preview">
-              <video v-if="isVideo(file.path)" :src="file.path" muted class="visual" />
+              <video v-if="isVideo(file.path)" :src="assetUrl(file.path)" muted class="visual" />
               <span v-else-if="isPdf(file.path)" class="pdf-visual"><FileText :size="34" /></span>
-              <img v-else :src="file.path" :alt="file.name" class="visual" />
+              <img v-else :src="assetUrl(file.path)" :alt="file.name" class="visual" />
               <span v-if="isVideo(file.path)" class="badge"><FileVideo :size="11" /> 视频</span>
               <span v-else-if="isPdf(file.path)" class="badge"><FileText :size="11" /> PDF</span>
             </div>

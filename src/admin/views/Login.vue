@@ -25,6 +25,7 @@ onMounted(async () => {
 })
 
 async function submit() {
+  if (loading.value) return
   if (!password.value) {
     error.value = '请输入密码'
     return
@@ -71,7 +72,6 @@ async function submit() {
               placeholder="请输入密码"
               autocomplete="current-password"
               @input="error = ''"
-              @keydown.enter="submit"
             />
             <button type="button" :aria-label="visible ? '隐藏密码' : '显示密码'" @click="visible = !visible">
               <component :is="visible ? EyeOff : Eye" :size="17" />
@@ -92,7 +92,7 @@ async function submit() {
         </button>
 
         <div v-if="isDefault" class="notice">
-          当前仍在使用初始密码 <code class="mono">admin123</code>，登录后请在「系统设置」中修改。
+          检测到您仍在使用初始密码，登录后请前往「系统设置」修改以保障安全。
         </div>
       </form>
 

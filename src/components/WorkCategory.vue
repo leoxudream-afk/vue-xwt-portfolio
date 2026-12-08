@@ -1140,8 +1140,8 @@ html.light .cat-hero-stats {
   position: absolute;
   top: 14px;
   left: 16px;
-  color: var(--accent);
-  font-family: var(--mono);
+  color: var(--accent-fg);
+  font-family: var(--mono, monospace);
   font-size: 12px;
 }
 .collection-open {
@@ -1178,8 +1178,8 @@ html.light .cat-hero-stats {
 }
 .collection-en {
   margin: 0;
-  color: var(--accent);
-  font-family: var(--mono);
+  color: var(--accent-fg);
+  font-family: var(--mono, monospace);
   font-size: 10px;
   letter-spacing: 0.14em;
 }

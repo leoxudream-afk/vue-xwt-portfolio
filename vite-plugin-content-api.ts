@@ -139,7 +139,9 @@ async function listFiles(dir: string, prefix: string) {
   } catch {
     return []
   }
-  const files = entries.filter((entry) => entry.isFile() && MEDIA_EXT.test(entry.name))
+  const files = entries.filter(
+    (entry) => entry.isFile() && !entry.name.startsWith('.') && MEDIA_EXT.test(entry.name),
+  )
   return Promise.all(
     files.map(async (entry) => {
       const stat = await fs.stat(path.join(dir, entry.name))
@@ -255,6 +257,12 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
       if (!MEDIA_EXT.test(name)) return send(res, 400, { error: '仅支持图片、视频或 PDF 文件' })
       const buffer = Buffer.from(data, 'base64')
       if (!buffer.length) return send(res, 400, { error: '文件内容为空' })
+      if (/\.svg$/i.test(name)) {
+        const svg = buffer.toString('utf8').toLowerCase()
+        if (/<script|on\w+\s*=|<foreignobject|javascript:/.test(svg)) {
+          return send(res, 400, { error: 'SVG 含有不安全内容，已拒绝上传' })
+        }
+      }
       const isPdf = /\.pdf$/i.test(name)
       const targetDir = isPdf ? FILES_DIR : IMAGES_DIR
       await fs.mkdir(targetDir, { recursive: true })
@@ -272,8 +280,8 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
 
     return send(res, 404, { error: '接口不存在' })
   } catch (error) {
-    const message = error instanceof Error ? error.message : '服务器内部错误'
-    return send(res, 500, { error: message })
+    console.error('[content-api]', error)
+    return send(res, 500, { error: '服务器内部错误，请稍后重试' })
   }
 }
 

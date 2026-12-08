@@ -45,7 +45,12 @@
           v-for="work in works"
           :key="'a-' + work.id"
           class="work-card"
-          @click="selectWork(work)"
+          tabindex="0"
+          role="button"
+          :aria-label="`查看作品：${work.title}`"
+          @click="onCardClick(work)"
+          @keydown.enter.prevent="selectWork(work)"
+          @keydown.space.prevent="selectWork(work)"
         >
           <div class="card-media">
             <img :src="work.img" :alt="work.title" />
@@ -59,7 +64,12 @@
           v-for="work in works"
           :key="'b-' + work.id"
           class="work-card"
-          @click="selectWork(work)"
+          tabindex="0"
+          role="button"
+          :aria-label="`查看作品：${work.title}`"
+          @click="onCardClick(work)"
+          @keydown.enter.prevent="selectWork(work)"
+          @keydown.space.prevent="selectWork(work)"
         >
           <div class="card-media">
             <img :src="work.img" :alt="work.title" />
@@ -137,17 +147,27 @@ const stopAutoPlay = () => {
   }
 }
 
+let dragged = false
+
+const onCardClick = (work) => {
+  if (dragged) return
+  selectWork(work)
+}
 const onMouseDown = (e) => {
   isDragging = true
+  dragged = false
   startX = e.clientX
   startOffset = offset.value
 }
 const onMouseMove = (e) => {
   if (!isDragging) return
-  offset.value = startOffset + (e.clientX - startX)
+  const delta = e.clientX - startX
+  if (Math.abs(delta) > 5) dragged = true
+  offset.value = startOffset + delta
 }
 const onMouseUp = () => {
   isDragging = false
+  setTimeout(() => { dragged = false }, 0)
 }
 
 const onMouseEnter = () => {

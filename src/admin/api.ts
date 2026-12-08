@@ -61,6 +61,7 @@ export interface PersonalWork {
   title: string
   desc: string
   img: string
+  featured?: boolean
 }
 
 export interface Strength {

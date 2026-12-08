@@ -36,7 +36,11 @@ const validCategoryIds = new Set(workCategories.map((item) => item.id))
 const syncRoute = () => {
   const match = window.location.hash.match(/^#\/works\/([a-z0-9-]+)$/)
   const id = match?.[1]
-  categoryId.value = id && validCategoryIds.has(id) ? id : ''
+  const next = id && validCategoryIds.has(id) ? id : ''
+  if (next !== categoryId.value) {
+    categoryId.value = next
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
 }
 syncRoute()
 window.addEventListener('hashchange', syncRoute)
@@ -83,6 +87,9 @@ onMounted(() => {
     linear-gradient(90deg, #0000 0 58%, #ffffff05 58% 58.1%, #0000 58.1%) 0 0 / 100% 100%,
     linear-gradient(#ffffff04 1px, #0000 1px) 0 0 / 100% 72px, #030812;
   --bg-card: linear-gradient(145deg, #ffffff06, #0000 58%), #070e16e6;
+  --surface-2: rgba(255, 255, 255, 0.05);
+
+  --mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --text-main: #ffffff;
   --text-sub: #888;
@@ -131,6 +138,7 @@ html.light {
     radial-gradient(circle at 94% 72%, #f7e6f2, #0000 38%), #f5f5f5;
   --bg-dark2: #e9e9e9;
   --bg-card: #ffffff;
+  --surface-2: rgba(0, 0, 0, 0.04);
 
   --text-main: #1a1a1a;
   --text-sub: #666;
@@ -175,5 +183,20 @@ img {
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>

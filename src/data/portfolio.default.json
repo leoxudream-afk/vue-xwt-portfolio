@@ -407,7 +407,8 @@
       "tag": "作品集",
       "title": "完整作品集",
       "desc": "图片 / 视频 / PDF 方案呈现",
-      "img": "/images/img-data-visual.png"
+      "img": "/images/img-data-visual.png",
+      "featured": true
     }
   ],
   "stats": [
