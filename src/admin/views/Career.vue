@@ -11,6 +11,7 @@ const careers = computed<Career[]>(() => store.state.content?.careerList || [])
 const drawer = ref(false)
 const editingIndex = ref(-1)
 const draft = reactive<Career>({ time: '', company: '', role: '', desc: '' })
+const roleOptions = computed(() => [...new Set([...careers.value.map((item) => item.role), draft.role].filter(Boolean))])
 
 function openCreate() {
   editingIndex.value = -1
@@ -118,7 +119,9 @@ onMounted(() => store.load())
         </div>
         <div class="field-full">
           <label class="field-label">职位</label>
-          <el-input v-model="draft.role" placeholder="UI设计师" />
+          <el-select v-model="draft.role" filterable allow-create default-first-option placeholder="选择或输入职位" class="full-width">
+            <el-option v-for="role in roleOptions" :key="role" :label="role" :value="role" />
+          </el-select>
         </div>
         <div class="field-full">
           <label class="field-label">工作内容</label>
@@ -150,4 +153,5 @@ onMounted(() => store.load())
 .mini { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); }
 .mini:hover { border-color: var(--accent-line); color: var(--accent); }
 .mini.danger:hover { border-color: rgba(255, 100, 112, 0.5); color: var(--danger); }
+.full-width { width: 100%; }
 </style>

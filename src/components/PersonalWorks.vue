@@ -54,6 +54,7 @@
 import { ref, onMounted, computed } from 'vue'
 import { personalWorks } from '../data/portfolio.js'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import { smoothScroll } from '../utils/motion.js'
 
 // 优先展示的入口排到最前，并作为默认选中项
 const works = [...personalWorks].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
@@ -75,7 +76,7 @@ function goTo(index) {
   current.value = nextIndex
   const target = card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft
   const max = el.scrollWidth - el.clientWidth
-  el.scrollTo({ left: Math.max(0, Math.min(target, max)), behavior: 'smooth' })
+  smoothScroll(el, { left: Math.max(0, Math.min(target, max)), behavior: 'smooth' })
 }
 
 function next() { goTo(current.value + 1) }
@@ -371,7 +372,8 @@ const handleCardClick = (work) => {
 }
 
 @media (max-width: 768px) {
-  .work-card {
+  .work-card,
+  .work-card.featured {
     flex-basis: min(86vw, 380px);
   }
   .section-heading h2 {
@@ -381,8 +383,8 @@ const handleCardClick = (work) => {
     padding-bottom: 2px;
   }
   .carousel-nav button {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
 }
 </style>

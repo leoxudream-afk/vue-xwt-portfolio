@@ -33,6 +33,14 @@ const capabilitiesText = ref('')
 const draft = reactive<Category>({
   id: '', no: '', badge: '', title: '', titleEn: '', slogan: '', intro: '', cover: '', works: [], capabilities: [],
 })
+const badgeOptions = computed(() => {
+  const all = [
+    ...categories.value.map((c) => c.badge),
+    ...(store.state.content?.personalWorks || []).map((w) => w.tag),
+    draft.badge,
+  ]
+  return [...new Set(all.filter(Boolean))]
+})
 
 function openCreate() {
   editingId.value = ''
@@ -210,7 +218,9 @@ onMounted(() => store.load())
         </div>
         <div>
           <label class="field-label">徽标文字</label>
-          <el-input v-model="draft.badge" placeholder="B端管理平台" />
+          <el-select v-model="draft.badge" filterable allow-create default-first-option placeholder="选择徽标" class="full-width">
+            <el-option v-for="badge in badgeOptions" :key="badge" :label="badge" :value="badge" />
+          </el-select>
         </div>
         <div class="field-full">
           <ImageField v-model="draft.cover" label="栏目封面" />
@@ -257,4 +267,5 @@ onMounted(() => store.load())
 .mini { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); }
 .mini:hover { border-color: var(--accent-line); color: var(--accent); }
 .mini.danger:hover { border-color: rgba(255, 100, 112, 0.5); color: var(--danger); }
+.full-width { width: 100%; }
 </style>

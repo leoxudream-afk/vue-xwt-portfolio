@@ -8,6 +8,7 @@ export interface Work {
   role: string
   org: string
   desc: string
+  link?: string
   visible?: boolean
 }
 
@@ -84,6 +85,7 @@ export interface SiteAssets {
   avatar: string
   contactQr: string
   heroVideo: string
+  loginBackground?: string
 }
 
 export interface CollectionMedia {
@@ -171,7 +173,7 @@ export const api = {
 }
 
 export const auth = {
-  status: () => request<{ required: boolean; isDefault: boolean }>('/auth/status'),
+  status: () => request<{ required: boolean; isDefault: boolean; loginBackground: string }>('/auth/status'),
   session: () => request<{ authenticated: boolean }>('/auth/session'),
   login: (password: string, remember: boolean) =>
     request<{ ok: boolean }>('/auth/login', {

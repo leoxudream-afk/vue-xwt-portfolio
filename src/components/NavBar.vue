@@ -69,6 +69,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { siteAssets } from '../data/portfolio.js'
+import { smoothScroll } from '../utils/motion.js'
 
 const isLight = ref(false)
 const activeId = ref('experience')
@@ -105,9 +106,9 @@ const scrollToSection = (id) => {
   const el = document.getElementById(id)
   if (!el) return
   activeId.value = id
-  const navHeight = 80
+  const navHeight = document.querySelector('.nav-bar')?.clientHeight ?? 76
   const top = el.getBoundingClientRect().top + window.scrollY - navHeight
-  window.scrollTo({ top, behavior: 'smooth' })
+  smoothScroll(window, { top, behavior: 'smooth' })
 }
 
 const toggleTheme = () => {
@@ -147,7 +148,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 40px;
+  padding: 20px max(var(--section-pad-x), calc((100vw - var(--container-max)) / 2));
   background: var(--nav-bg);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--nav-border-weak);
@@ -222,6 +223,9 @@ onUnmounted(() => {
 }
 
 .nav-links a:hover {
+  color: var(--accent-fg);
+}
+html:not(.light) .nav-links a:hover {
   color: var(--accent);
 }
 
@@ -241,8 +245,8 @@ onUnmounted(() => {
 }
 
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
@@ -268,8 +272,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);

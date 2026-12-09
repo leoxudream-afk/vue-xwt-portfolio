@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { X, ArrowUp, Link2, Check, ExternalLink } from '@lucide/vue'
+import { smoothScroll } from '../utils/motion.js'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -43,7 +44,7 @@ async function copyLink() {
 }
 
 function backToTop() {
-  if (scrollRoot.value) scrollRoot.value.scrollTo({ top: 0, behavior: 'smooth' })
+  if (scrollRoot.value) smoothScroll(scrollRoot.value, { top: 0, behavior: 'smooth' })
 }
 
 const onKeydown = (event) => {
@@ -249,8 +250,8 @@ onUnmounted(() => {
 .zc-top {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.04);
@@ -330,7 +331,7 @@ onUnmounted(() => {
 .zc-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.35); font-family: var(--mono, monospace); font-size: 10px; letter-spacing: 0.08em; }
 .zc-top { position: fixed; right: 20px; bottom: 34px; z-index: 25; }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .zc-intro { padding-top: 34px; }
   .zc-media-list { margin-top: 36px; }
   .zc-top { right: 12px; bottom: 18px; }

@@ -61,6 +61,18 @@
           </div>
           <div class="desc">{{ work.desc }}</div>
 
+          <a
+            v-if="work.link"
+            class="work-link"
+            :href="work.link"
+            :target="work.link.startsWith('#/') ? '_self' : '_blank'"
+            :rel="work.link.startsWith('#/') ? undefined : 'noopener noreferrer'"
+          >
+            <ExternalLink :size="15" />
+            <span>访问项目</span>
+            <ArrowUpRight :size="13" />
+          </a>
+
           <div
             class="gallery"
             v-if="work.gallery && work.gallery.length"
@@ -84,6 +96,7 @@
 
 <script setup>
 import { watch, onUnmounted } from 'vue'
+import { ExternalLink, ArrowUpRight } from '@lucide/vue'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -193,6 +206,28 @@ html.light .modal-content {
   color: var(--text-main);
   margin-bottom: 20px;
 }
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.work-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(57, 255, 130, 0.18);
+}
+.work-link svg:last-child {
+  margin-left: 2px;
+}
 .gallery-title {
   font-size: 14px;
   color: var(--text-weak);
@@ -212,8 +247,8 @@ html.light .modal-content {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.1);
   border: none;
   border-radius: 50%;

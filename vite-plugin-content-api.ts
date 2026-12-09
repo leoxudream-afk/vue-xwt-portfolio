@@ -168,7 +168,12 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
 
     if (pathname === '/api/auth/status' && req.method === 'GET') {
       const record = await readAuth()
-      return send(res, 200, { required: true, isDefault: verifyPassword(DEFAULT_PASSWORD, record) })
+      const data = await readData()
+      return send(res, 200, {
+        required: true,
+        isDefault: verifyPassword(DEFAULT_PASSWORD, record),
+        loginBackground: data.siteAssets?.loginBackground || '',
+      })
     }
 
     if (pathname === '/api/auth/session' && req.method === 'GET') {

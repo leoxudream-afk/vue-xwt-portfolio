@@ -104,10 +104,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   <div v-else class="shell" :class="{ 'is-collapsed': collapsed }">
     <aside class="sidebar" :class="{ 'mobile-open': mobileOpen }">
       <div class="brand">
-        <div class="brand-mark">X</div>
+        <img class="brand-logo" src="/images/admin/logo-source.svg" alt="XWT Studio" />
         <div v-if="!collapsed" class="brand-text">
-          <strong>XWT STUDIO</strong>
-          <span>作品集后台管理系统</span>
+          <span>PORTFOLIO ADMIN CONSOLE</span>
         </div>
         <button class="mobile-close" aria-label="关闭菜单" @click="mobileOpen = false">
           <X :size="18" />
@@ -308,21 +307,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border-bottom: 1px solid var(--line);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+.brand-logo {
+  width: 62px;
+  height: auto;
   flex: none;
-  border: 1px solid var(--accent-line);
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 0 22px rgba(200, 255, 0, 0.14), inset 0 0 14px rgba(200, 255, 0, 0.05);
+  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 10px rgba(200, 255, 0, 0.28));
 }
+.is-collapsed .brand { justify-content: center; padding: 0; }
+.is-collapsed .brand-logo { width: 46px; }
 
 .brand-text {
   display: flex;
@@ -331,17 +323,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   white-space: nowrap;
 }
 
-.brand-text strong {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
 .brand-text span {
   color: var(--faint);
-  font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
 }
 
 .mobile-close {

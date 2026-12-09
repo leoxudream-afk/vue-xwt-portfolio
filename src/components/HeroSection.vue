@@ -7,7 +7,7 @@
       <video
         ref="videoRef"
         :src="siteAssets.heroVideo"
-        autoplay
+        :autoplay="shouldAutoplay"
         muted
         loop
         playsinline
@@ -91,9 +91,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { galleryWorks, siteAssets } from '../data/portfolio.js'
 import WorkModal from './WorkModal.vue'
+import { prefersReducedMotion } from '../utils/motion.js'
+
+const shouldAutoplay = computed(() => !prefersReducedMotion())
 
 const works = ref(galleryWorks.filter((work) => work.visible !== false))
 const offset = ref(0)
@@ -126,7 +129,7 @@ const selectWork = (work) => {
 }
 
 const startAutoPlay = () => {
-  if (autoTimer) return
+  if (autoTimer || prefersReducedMotion()) return
   autoTimer = setInterval(() => {
     if (isHovering || isDragging) return
     offset.value -= AUTO_SPEED
@@ -153,19 +156,22 @@ const onCardClick = (work) => {
   if (dragged) return
   selectWork(work)
 }
-const onMouseDown = (e) => {
+const onPointerDown = (e) => {
   isDragging = true
   dragged = false
   startX = e.clientX
   startOffset = offset.value
+  if (e.pointerType === 'touch' && galleryRef.value) {
+    galleryRef.value.setPointerCapture?.(e.pointerId)
+  }
 }
-const onMouseMove = (e) => {
+const onPointerMove = (e) => {
   if (!isDragging) return
   const delta = e.clientX - startX
   if (Math.abs(delta) > 5) dragged = true
   offset.value = startOffset + delta
 }
-const onMouseUp = () => {
+const onPointerUp = () => {
   isDragging = false
   setTimeout(() => { dragged = false }, 0)
 }
@@ -178,17 +184,20 @@ const onMouseLeave = () => {
 }
 
 onMounted(() => {
-  window.addEventListener('mousemove', onMouseMove)
-  window.addEventListener('mouseup', onMouseUp)
+  window.addEventListener('pointermove', onPointerMove)
+  window.addEventListener('pointerup', onPointerUp)
   if (galleryRef.value) {
-    galleryRef.value.addEventListener('mousedown', onMouseDown)
+    galleryRef.value.addEventListener('pointerdown', onPointerDown)
   }
   startAutoPlay()
 })
 
 onUnmounted(() => {
-  window.removeEventListener('mousemove', onMouseMove)
-  window.removeEventListener('mouseup', onMouseUp)
+  window.removeEventListener('pointermove', onPointerMove)
+  window.removeEventListener('pointerup', onPointerUp)
+  if (galleryRef.value) {
+    galleryRef.value.removeEventListener('pointerdown', onPointerDown)
+  }
   stopAutoPlay()
 })
 </script>
@@ -236,6 +245,8 @@ onUnmounted(() => {
   pointer-events: none;
   width: 100%;
   max-width: var(--container-max);
+  padding-inline: var(--section-pad-x);
+  box-sizing: border-box;
   position: absolute;
   top: 24vh;
   left: 50%;

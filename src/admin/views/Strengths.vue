@@ -13,6 +13,7 @@ const drawer = ref(false)
 const editingId = ref('')
 const detailsText = ref('')
 const draft = reactive<Strength>({ id: '', tag: '', title: '', details: [], img: '', wide: false })
+const tagOptions = computed(() => [...new Set([...strengths.value.map((item) => item.tag), draft.tag].filter(Boolean))])
 
 function nextId() {
   const max = strengths.value.reduce((acc, item) => {
@@ -131,7 +132,9 @@ onMounted(() => store.load())
         </div>
         <div>
           <label class="field-label">标签</label>
-          <el-input v-model="draft.tag" placeholder="CORE / SYSTEM" />
+          <el-select v-model="draft.tag" filterable allow-create default-first-option placeholder="选择标签" class="full-width">
+            <el-option v-for="tag in tagOptions" :key="tag" :label="tag" :value="tag" />
+          </el-select>
         </div>
         <div class="field-full">
           <label class="field-label">标题 *</label>
@@ -171,4 +174,5 @@ onMounted(() => store.load())
 .mini:hover { border-color: var(--accent-line); color: var(--accent); }
 .mini.danger:hover { border-color: rgba(255, 100, 112, 0.5); color: var(--danger); }
 .switch-row { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.full-width { width: 100%; }
 </style>

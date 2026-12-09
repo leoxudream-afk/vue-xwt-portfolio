@@ -101,7 +101,16 @@ const careers = careerList
 
 <style scoped>
 .experience-section {
+  /* 微妙偏蓝底，与相邻作品的网格底、优势的深底形成柔和区分 */
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(8, 72, 86, 0.22), transparent 46%),
+    #040a12;
   padding: var(--section-pad-y) var(--section-pad-x);
+}
+html.light .experience-section {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(217, 244, 251, 0.7), transparent 46%),
+    #eef1f4;
 }
 .section-inner {
   max-width: var(--container-max);
@@ -207,8 +216,6 @@ const careers = careerList
 .highlights strong {
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-family:
     DIN Pro,
     Microsoft YaHei,
@@ -216,7 +223,7 @@ const careers = careerList
   font-size: 14px;
   font-weight: 500;
   display: block;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .stats {

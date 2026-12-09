@@ -435,8 +435,8 @@ watch([isSpecial, isCollection], () => {
   left: 0;
   right: 0;
   z-index: 100;
-  height: 72px;
-  padding: 0 clamp(20px, 4vw, 64px);
+  height: var(--nav-height);
+  padding-inline: max(var(--section-pad-x), calc((100vw - var(--container-max)) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1224,6 +1224,15 @@ html.light .cat-hero-stats {
     right: auto;
     bottom: auto;
     margin-top: 48px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+  }
+  .cat-hero-stats > div {
+    min-width: 72px;
+  }
+  .cat-hero-stats > div + div {
+    padding-left: 20px;
   }
   .footer-inner {
     flex-direction: column;

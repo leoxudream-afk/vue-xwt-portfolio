@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Eye, EyeOff, LockKeyhole, ArrowRight, ShieldCheck, ExternalLink, LoaderCircle } from '@lucide/vue'
 import { auth } from '../api'
@@ -14,11 +14,14 @@ const visible = ref(false)
 const loading = ref(false)
 const error = ref('')
 const isDefault = ref(false)
+const loginBackground = ref('')
+const isVideo = computed(() => /\.(mp4|webm|mov)$/i.test(loginBackground.value))
 
 onMounted(async () => {
   try {
     const status = await auth.status()
     isDefault.value = status.isDefault
+    loginBackground.value = status.loginBackground || ''
   } catch {
     error.value = '无法连接到内容服务，请确认开发服务器正在运行'
   }
@@ -47,11 +50,25 @@ async function submit() {
 
 <template>
   <div class="login-page">
+    <video
+      v-if="loginBackground && isVideo"
+      class="login-photo login-video"
+      :src="loginBackground"
+      autoplay
+      muted
+      loop
+      playsinline
+    />
+    <div
+      v-else-if="loginBackground"
+      class="login-photo"
+      :style="{ backgroundImage: `url(${loginBackground})` }"
+    ></div>
     <div class="backdrop" />
     <div class="login-shell">
       <div class="brand">
-        <span class="brand-mark">X</span>
-        <span class="brand-name">XWT STUDIO</span>
+        <img class="brand-logo" src="/images/admin/logo-source.svg" alt="XWT Studio" />
+        <span class="brand-name">PORTFOLIO ADMIN CONSOLE</span>
       </div>
 
       <form class="card" @submit.prevent="submit">
@@ -114,13 +131,26 @@ async function submit() {
   background: #05090c;
 }
 
+.login-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.8) brightness(0.55);
+  transform: scale(1.04);
+}
+.login-video {
+  object-fit: cover;
+}
 .backdrop {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(ellipse at 50% -10%, rgba(200, 255, 0, 0.12), transparent 55%),
     radial-gradient(ellipse at 80% 100%, rgba(0, 120, 140, 0.14), transparent 50%),
-    linear-gradient(180deg, #05090c, #030608);
+    linear-gradient(180deg, rgba(5, 9, 12, 0.85), rgba(3, 6, 8, 0.95));
 }
 
 .backdrop::after {
@@ -148,24 +178,18 @@ async function submit() {
   margin-bottom: 26px;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--accent-line);
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 18px;
-  font-weight: 700;
+.brand-logo {
+  width: 76px;
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 12px rgba(200, 255, 0, 0.3));
 }
 
 .brand-name {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .card {

@@ -19,6 +19,11 @@ const manualCount = computed(() =>
 const drawer = ref(false)
 const editingYear = ref('')
 const draft = reactive({ label: '', note: '' })
+const labelOptions = computed(() => {
+  const current = draft.label.trim()
+  const all = [...groups.value.map((group) => group.label), current]
+  return [...new Set(all.filter(Boolean))]
+})
 
 function openEdit(group: AnnualGroup) {
   editingYear.value = group.year
@@ -127,7 +132,9 @@ onMounted(() => store.load())
         </div>
         <div class="field-full">
           <label class="field-label">英文标签</label>
-          <el-input v-model="draft.label" placeholder="SELECTED / ARCHIVE" />
+          <el-select v-model="draft.label" filterable allow-create default-first-option placeholder="选择标签" class="full-width">
+            <el-option v-for="label in labelOptions" :key="label" :label="label" :value="label" />
+          </el-select>
         </div>
         <div class="field-full">
           <label class="field-label">中文说明</label>
@@ -227,4 +234,5 @@ onMounted(() => store.load())
   .item-grid { grid-template-columns: minmax(0, 1fr); }
   .group-heading { gap: 10px; }
 }
+.full-width { width: 100%; }
 </style>

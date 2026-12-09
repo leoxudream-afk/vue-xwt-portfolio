@@ -709,7 +709,8 @@
     "logo": "/logo.svg",
     "avatar": "/images/experience-ip.png",
     "contactQr": "/images/contact-qr.png",
-    "heroVideo": "/hero-bg-4k-3.mp4"
+    "heroVideo": "/hero-bg-4k-3.mp4",
+    "loginBackground": "/hero-bg-4k-3.mp4"
   },
   "portfolioCollections": [
     {

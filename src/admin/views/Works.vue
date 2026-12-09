@@ -10,10 +10,13 @@ import {
   ArrowDown,
   FolderKanban,
   X,
-} from '@lucide/vue'
-import { useContentStore } from '../store'
-import ImageField from '../components/ImageField.vue'
-import { syncAnnualFromWorks } from '../annual'
+  ExternalLink,
+  Link2,
+  } from '@lucide/vue'
+  import { useContentStore } from '../store'
+  import ImageField from '../components/ImageField.vue'
+  import MultiImageField from '../components/MultiImageField.vue'
+  import { syncAnnualFromWorks } from '../annual'
 import type { Work } from '../api'
 
 const store = useContentStore()
@@ -38,7 +41,23 @@ const draft = reactive<Work>({
   role: '',
   org: '',
   desc: '',
+  link: '',
   visible: true,
+})
+
+const roleOptions = ['UI/UX设计师', '产品设计', '视觉设计', '交互设计', 'UI设计', '前端开发', '全栈开发', '品牌设计', '动效设计']
+const yearOptions = computed(() => {
+  const current = String(draft.year || '').trim()
+  const all = [...works.value.map((w) => w.year), ...(store.state.content?.portfolioCollections || []).map((c: { year: string }) => c.year), current]
+  return [...new Set(all.filter(Boolean))].sort().reverse()
+})
+const orgOptions = computed(() => {
+  const all = works.value.map((w) => w.org).filter(Boolean)
+  return [...new Set(all)]
+})
+const roleSelected = computed<string[]>({
+  get: () => draft.role ? draft.role.split(/\s*\/\s*/).filter(Boolean) : ['UI/UX设计师'],
+  set: (list) => { draft.role = list.join(' / ') },
 })
 
 const years = computed(() => [...new Set(works.value.map((work) => work.year))].sort().reverse())
@@ -82,9 +101,10 @@ function openCreate() {
     gallery: [],
     tags: [],
     year: String(new Date().getFullYear()),
-    role: '',
+    role: 'UI/UX设计师',
     org: '',
     desc: '',
+    link: '',
     visible: true,
   })
   galleryPaths.value = []
@@ -93,7 +113,7 @@ function openCreate() {
 
 function openEdit(work: Work) {
   editingId.value = work.id
-  Object.assign(draft, JSON.parse(JSON.stringify(work)))
+  Object.assign(draft, JSON.parse(JSON.stringify(work)), { link: work.link || '' })
   galleryPaths.value = [...(work.gallery || [])]
   drawer.value = true
 }
@@ -103,9 +123,14 @@ async function save() {
   if (!draft.img.trim()) return ElMessage.warning('请填写封面图路径')
   const year = String(draft.year || '').trim()
   if (!/^\d{4}$/.test(year)) return ElMessage.warning('请填写 4 位年份，例如 2026')
+  const link = String(draft.link || '').trim()
+  if (link && !/^https?:\/\//i.test(link) && !link.startsWith('#/')) {
+    return ElMessage.warning('项目链接需以 http://、https:// 或 #/ 开头')
+  }
   const record: Work = {
     ...JSON.parse(JSON.stringify(draft)),
     year,
+    link,
     tags: [...draft.tags],
     gallery: galleryPaths.value.filter(Boolean),
   }
@@ -312,33 +337,48 @@ onMounted(() => store.load())
         </div>
         <div>
           <label class="field-label">年份 *</label>
-          <el-input v-model="draft.year" placeholder="2026" maxlength="4" />
+          <el-select v-model="draft.year" filterable allow-create default-first-option placeholder="选择或输入年份" class="full-width">
+            <el-option v-for="year in yearOptions" :key="year" :label="year" :value="year" />
+          </el-select>
           <div class="field-hint">项目会自动归纳到对应年份的年度作品集</div>
         </div>
         <div>
           <label class="field-label">角色</label>
-          <el-input v-model="draft.role" placeholder="产品设计 / 视觉设计" />
+          <el-select
+            v-model="roleSelected"
+            multiple
+            filterable
+            allow-create
+            default-first-option
+            placeholder="选择或输入角色"
+            class="full-width"
+          >
+            <el-option v-for="role in roleOptions" :key="role" :label="role" :value="role" />
+          </el-select>
         </div>
         <div class="field-full">
           <label class="field-label">所属机构 / 客户</label>
-          <el-input v-model="draft.org" placeholder="例如：中国南方电网" />
+          <el-select v-model="draft.org" filterable allow-create default-first-option placeholder="选择或输入机构 / 客户" class="full-width">
+            <el-option v-for="org in orgOptions" :key="org" :label="org" :value="org" />
+          </el-select>
+        </div>
+        <div class="field-full">
+          <label class="field-label">项目链接 <span class="optional">选填</span></label>
+          <el-input v-model="draft.link" placeholder="https://example.com 或 #/works/category-id">
+            <template #prefix><Link2 :size="14" /></template>
+          </el-input>
+          <div class="field-hint">填写后，前台项目详情将显示「访问项目」按钮，可跳转到外部网站或站内栏目。</div>
         </div>
         <div class="field-full">
           <ImageField v-model="draft.img" label="项目封面 *" hint="可直接上传新图片，或从素材库中选择已有资源。" />
         </div>
         <div class="field-full">
-          <div class="gallery-head">
-            <label class="field-label">详情图</label>
-            <button class="add-image" @click="galleryPaths.push('')"><Plus :size="13" /> 添加详情图</button>
-          </div>
-          <div v-for="(path, index) in galleryPaths" :key="index" class="gallery-item">
-            <ImageField
-              :model-value="path"
-              :label="`详情图 ${index + 1}`"
-              @update:model-value="(value) => (galleryPaths[index] = value)"
-            />
-            <button class="remove-image" title="移除详情图" @click="galleryPaths.splice(index, 1)"><X :size="15" /></button>
-          </div>
+          <MultiImageField
+            v-model="galleryPaths"
+            label="详情图"
+            hint="支持一次选择多张图片批量上传，可拖拽调整顺序。"
+            :max="20"
+          />
         </div>
         <div class="field-full">
           <label class="field-label">标签</label>
@@ -475,54 +515,13 @@ onMounted(() => store.load())
   border-radius: 7px;
 }
 
-.gallery-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.full-width {
+  width: 100%;
 }
-
-.add-image {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--accent);
-  font-size: 11px;
-}
-
-.add-image:hover {
-  border-color: var(--accent-line);
-}
-
-.gallery-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.gallery-item > :first-child {
-  flex: 1;
-  min-width: 0;
-}
-
-.remove-image {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  margin-top: 30px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-}
-
-.remove-image:hover {
-  border-color: rgba(255, 100, 112, 0.5);
-  color: var(--danger);
+.optional {
+  margin-left: 6px;
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 400;
 }
 </style>

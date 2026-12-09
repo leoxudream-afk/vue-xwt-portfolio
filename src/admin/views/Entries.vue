@@ -13,6 +13,7 @@ const categories = computed(() => store.state.content?.workCategories || [])
 const drawer = ref(false)
 const editingId = ref('')
 const draft = reactive<PersonalWork>({ id: '', category: '', tag: '', title: '', desc: '', img: '', featured: false })
+const tagOptions = computed(() => [...new Set([...entries.value.map((item) => item.tag), ...categories.value.map((c) => c.badge), draft.tag].filter(Boolean))])
 
 function nextId() {
   const max = entries.value.reduce((acc, item) => {
@@ -164,7 +165,9 @@ onMounted(() => store.load())
         </div>
         <div class="field-full">
           <label class="field-label">标签</label>
-          <el-input v-model="draft.tag" placeholder="B端管理平台" />
+          <el-select v-model="draft.tag" filterable allow-create default-first-option placeholder="选择标签" class="full-width">
+            <el-option v-for="tag in tagOptions" :key="tag" :label="tag" :value="tag" />
+          </el-select>
         </div>
         <div class="field-full">
           <ImageField v-model="draft.img" label="封面图" />
@@ -228,4 +231,5 @@ onMounted(() => store.load())
 .featured-copy { display: flex; flex-direction: column; gap: 4px; }
 .featured-copy .field-label { margin-bottom: 0; }
 .featured-copy span { color: var(--muted); font-size: 11px; }
+.full-width { width: 100%; }
 </style>

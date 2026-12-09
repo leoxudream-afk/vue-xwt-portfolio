@@ -23,6 +23,17 @@ const draft = reactive<PortfolioCollection>({
   year: '', role: '', tags: [], description: '', media: [], visible: true,
 })
 
+const yearOptions = computed(() => {
+  const current = draft.year.trim()
+  const all = [
+    ...collections.value.map((c) => c.year),
+    ...(store.state.content?.galleryWorks || []).map((w) => w.year),
+    current,
+  ]
+  return [...new Set(all.filter(Boolean))].sort().reverse()
+})
+const roleOptions = ['UI/UX设计师', '产品设计', '视觉设计', '交互设计', 'UI设计', '前端开发', '全栈开发']
+
 const mediaCount = computed(() => draft.media.filter((item) => item.src.trim()).length)
 const imageCount = computed(() => draft.media.filter((item) => item.type === 'image' && item.src.trim()).length)
 const videoCount = computed(() => draft.media.filter((item) => item.type === 'video' && item.src.trim()).length)
@@ -359,11 +370,15 @@ onMounted(() => store.load())
               <div class="side-row">
                 <div>
                   <label class="side-label">年份</label>
-                  <el-input v-model="draft.year" placeholder="2026" />
+                  <el-select v-model="draft.year" filterable allow-create default-first-option placeholder="选择年份" class="full-width">
+                    <el-option v-for="year in yearOptions" :key="year" :label="year" :value="year" />
+                  </el-select>
                 </div>
                 <div>
                   <label class="side-label">角色</label>
-                  <el-input v-model="draft.role" placeholder="产品设计" />
+                  <el-select v-model="draft.role" filterable allow-create default-first-option placeholder="选择角色" class="full-width">
+                    <el-option v-for="role in roleOptions" :key="role" :label="role" :value="role" />
+                  </el-select>
                 </div>
               </div>
             </div>
@@ -675,4 +690,5 @@ onMounted(() => store.load())
   .editor-footer { flex-direction: column; align-items: stretch; }
   .footer-actions { justify-content: flex-end; }
 }
+.full-width { width: 100%; }
 </style>

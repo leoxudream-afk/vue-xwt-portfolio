@@ -123,7 +123,7 @@ const lineStart = 'START'.split('')
     radial-gradient(circle at 83% 20%, #748f1a33, #0000 28%),
     radial-gradient(circle at 82% 86%, #5e711021, #0000 25%),
     linear-gradient(118deg, #020709 0%, #07070b 54%, #080508 100%);
-  min-height: 100svh;
+  min-height: auto;
   padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
   overflow: hidden;
@@ -156,7 +156,7 @@ html.light .contact-section {
   gap: clamp(48px, 6vw, 96px);
   width: 100%;
   max-width: var(--container-max);
-  min-height: 100svh;
+  min-height: min(100svh, 760px); /* 不再强制整屏居中，减少顶部空洞 */
   margin: 0 auto;
 }
 
@@ -488,7 +488,18 @@ html.light .panel {
 @media (max-width: 768px) {
   .section-inner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-5);
+  }
+  .intro h2 {
+    font-size: clamp(38px, 9vw, 62px);
+  }
+  .line {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .intro h2 {
+    font-size: clamp(32px, 8vw, 44px);
   }
 }
 </style>

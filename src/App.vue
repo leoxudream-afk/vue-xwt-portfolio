@@ -124,6 +124,7 @@ onMounted(() => {
   --container-max: 1480px; /* 统一内容最大宽度 */
   --grid-gap: 20px; /* 统一卡片间距 */
   --grid-gap-lg: clamp(20px, 2.4vw, 36px); /* 大卡片网格间距 */
+  --nav-height: 76px; /* 统一导航高度，body padding 与导航保持一致 */
 }
 
 /* ========== 浅色主题 ========== */
@@ -141,8 +142,8 @@ html.light {
   --surface-2: rgba(0, 0, 0, 0.04);
 
   --text-main: #1a1a1a;
-  --text-sub: #666;
-  --text-weak: #00000066;
+  --text-sub: #555;
+  --text-weak: #000000a8; /* 提升浅色模式弱文字对比度至 4.5:1+ */
 
   --line: #0000001a;
   --experience-line: #0000001a;
@@ -158,7 +159,7 @@ body {
   background: var(--bg-dark);
   color: var(--text-main);
   line-height: 1.6;
-  padding-top: 80px;
+  padding-top: var(--nav-height);
   transition:
     background 0.3s,
     color 0.3s;
