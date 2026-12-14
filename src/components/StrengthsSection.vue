@@ -38,8 +38,14 @@
           </div>
 
           <img
-            :src="item.img"
-            :alt="item.title"
+            :src="imgSrc(item.img)"
+            :srcset="imgSrcSet(item.img)"
+            sizes="(max-width: 768px) 120px, 160px"
+            :data-original="item.img"
+            :alt="`${item.title}能力图标`"
+            loading="lazy"
+            decoding="async"
+            @error="fallbackToOriginal"
           />
         </article>
       </div>
@@ -49,6 +55,15 @@
 
 <script setup>
 import { strengths } from '../data/portfolio.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 </script>
 
 <style scoped>

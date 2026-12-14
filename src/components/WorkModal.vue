@@ -66,6 +66,14 @@
               >｜{{ work.role }}</span
             >
           </div>
+          <div
+            v-if="work.roleDetail"
+            class="role-collab"
+          >
+            <span class="role-collab-label">角色与协作</span>
+            <span class="role-collab-text">{{ work.roleDetail }}</span>
+          </div>
+
           <div class="desc">{{ work.desc }}</div>
 
           <div
@@ -275,6 +283,32 @@ html.light .modal-content {
   margin-bottom: 12px;
 }
 .work-role {
+  color: var(--text-main);
+}
+.role-collab {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+.role-collab-label {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.role-collab-text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.7;
   color: var(--text-main);
 }
 .desc {

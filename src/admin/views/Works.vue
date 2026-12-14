@@ -405,27 +405,27 @@ onMounted(() => store.load())
           <label class="field-label">项目描述</label>
           <el-input v-model="draft.desc" type="textarea" :rows="5" placeholder="描述项目背景、目标与设计成果…" />
         </div>
-        <div class="field-full story-section-title">案例故事 · 判断链（展示在项目详情弹窗中，全文控制在 400 字内）</div>
+        <div class="field-full story-section-title">案例故事 · 判断链 <span class="optional">全部选填</span> · 展示在项目详情弹窗中，全文控制在 400 字内</div>
         <div class="field-full">
-          <label class="field-label">业务背景 <span class="optional">客户原来怎么做、卡在哪</span></label>
+          <label class="field-label">业务背景 <span class="optional">选填 · 客户原来怎么做、卡在哪</span></label>
           <el-input v-model="draft.context" type="textarea" :rows="2" placeholder="客户原先靠什么方式做事，问题出在哪里…" />
         </div>
         <div class="field-full">
-          <label class="field-label">关键难点 <span class="optional">1—2 个真实约束</span></label>
+          <label class="field-label">关键难点 <span class="optional">选填 · 1—2 个真实约束</span></label>
           <el-input v-model="draft.challenge" type="textarea" :rows="2" placeholder="真正棘手的点，含约束条件，避免写需求复杂、时间紧这类空话…" />
         </div>
         <div class="field-full">
-          <label class="field-label">关键决策 <span class="optional">3 条，每条 = 问题 + 做法 + 理由</span></label>
+          <label class="field-label">关键决策 <span class="optional">选填 · 3 条，每条 = 问题 + 做法 + 理由</span></label>
           <el-input v-model="draft.decisions[0]" type="textarea" :rows="2" placeholder="决策一：做了什么判断、为什么…" />
           <el-input v-model="draft.decisions[1]" type="textarea" :rows="2" placeholder="决策二：做了什么判断、为什么…" />
           <el-input v-model="draft.decisions[2]" type="textarea" :rows="2" placeholder="决策三：做了什么判断、为什么…" />
         </div>
         <div class="field-full">
-          <label class="field-label">结果与验证 <span class="optional">上线范围、验收结论、可量化变化</span></label>
+          <label class="field-label">结果与验证 <span class="optional">选填 · 上线范围、验收结论、可量化变化</span></label>
           <el-input v-model="draft.outcome" type="textarea" :rows="2" placeholder="覆盖多大范围、验收结果、有什么可量化的变化…" />
         </div>
         <div class="field-full">
-          <label class="field-label">我的角色 <span class="optional">我负责哪段、谁配合</span></label>
+          <label class="field-label">我的角色 <span class="optional">选填 · 我负责哪段、谁配合</span></label>
           <el-input v-model="draft.roleDetail" type="textarea" :rows="2" placeholder="我负责哪一段，与谁协作…" />
         </div>
         <div class="field-full">

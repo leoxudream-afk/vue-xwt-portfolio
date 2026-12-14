@@ -9,7 +9,7 @@
         :src="isMobile ? undefined : siteAssets.heroVideo"
         :poster="isMobile ? '/hero-poster.jpg' : undefined"
         :autoplay="shouldAutoplay && !isMobile"
-        preload="none"
+        preload="metadata"
         muted
         loop
         playsinline
@@ -23,6 +23,15 @@
         <span>PORTFOLIO</span>
       </h1>
       <p>AI 赋能，简于设计，胜于效率。</p>
+      <ul class="result-band">
+        <li
+          v-for="(item, index) in resultBand"
+          :key="item"
+        >
+          <span v-if="index > 0" class="result-dot" aria-hidden="true">·</span>
+          {{ item }}
+        </li>
+      </ul>
     </div>
 
     <button
@@ -88,6 +97,7 @@
               sizes="(max-width: 768px) 140px, 200px"
               :data-original="work.img"
               :alt="`${work.title}，${work.tags?.join('、') || '项目'}作品封面`"
+              loading="lazy"
               decoding="async"
               @error="fallbackToOriginal"
             />
@@ -110,7 +120,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { galleryWorks, siteAssets } from '../data/portfolio.js'
+import { galleryWorks, siteAssets, stats } from '../data/portfolio.js'
 import WorkModal from './WorkModal.vue'
 import { prefersReducedMotion } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
@@ -128,6 +138,11 @@ const shouldAutoplay = computed(() => !prefersReducedMotion())
 const isMobile = ref(typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
 
 const works = ref(galleryWorks.filter((work) => work.visible !== false))
+// 结果带：只用已有事实（案例数来自数据，年限/项目数来自 stats），不编造数字
+const resultBand = [
+  `${works.value.length} 个精选案例`,
+  ...stats.slice(0, 2).map((s) => `${s.num}${s.unit} ${s.label}`),
+]
 const offset = ref(0)
 const galleryRef = ref(null)
 
@@ -315,6 +330,28 @@ onUnmounted(() => {
     0 1px 2px #000000db,
     0 7px 22px #00000094;
   font-size: clamp(15px, 1.05vw, 19px);
+}
+.result-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #ffffffe0;
+  font-size: clamp(12px, 0.85vw, 14px);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px #000000cc;
+}
+.result-band li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.result-dot {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .work-gallery {

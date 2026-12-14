@@ -254,6 +254,9 @@ const handleCardClick = (work) => {
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding: 8px 0 24px;
+  /* 右侧渐隐：让露出的下一张卡片文字淡出，避免竖排碎字感 */
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
 }
 .works-grid::-webkit-scrollbar { display: none; }
 
@@ -261,7 +264,9 @@ const handleCardClick = (work) => {
   color: inherit;
   text-decoration: none;
   grid-template-rows: auto auto;
+  /* flex-shrink:0 防止移动端露出下一张时卡片被压缩、标题挤成竖排碎字 */
   flex: 0 0 clamp(300px, 32vw, 460px);
+  flex-shrink: 0;
   min-width: 0;
   display: grid;
   overflow: hidden;
@@ -465,8 +470,13 @@ const handleCardClick = (work) => {
 @media (max-width: 768px) {
   .work-card,
   .work-card.featured {
-    /* 露出下一张约 18vw，形成天然的横向滑动暗示 */
-    flex-basis: min(82vw, 380px);
+    /* 露出下一张约 14vw 的封面边缘作为滑动暗示，避免露出的文字挤成竖排碎字 */
+    flex-basis: min(86vw, 380px);
+  }
+  .work-card .copy h3 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .section-heading h2 {
     font-size: clamp(24px, 7vw, 32px);

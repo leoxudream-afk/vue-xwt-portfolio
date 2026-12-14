@@ -6,7 +6,8 @@ const cache = new Map()
 
 function webpBase(path) {
   if (typeof path !== 'string') return ''
-  const match = path.match(/^\/images\/(.+)\.(png|jpe?g)$/i)
+  // /images/xxx.png 与 /icons/xxx.png 都已生成 WebP 到 /images-opt/
+  const match = path.match(/^\/(?:images|icons)\/(.+)\.(png|jpe?g)$/i)
   return match ? `/images-opt/${match[1]}` : ''
 }
 

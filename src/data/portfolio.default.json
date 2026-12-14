@@ -600,7 +600,7 @@
   "siteAssets": {
     "logo": "/logo.svg",
     "avatar": "/images/experience-ip.png",
-    "contactQr": "/images/contact-qr.png",
+    "contactQr": "/images-opt/contact-qr-480.webp",
     "heroVideo": "/hero-bg-4k-3.mp4",
     "loginBackground": ""
   },
