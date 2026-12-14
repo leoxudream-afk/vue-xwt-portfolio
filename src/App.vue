@@ -29,10 +29,8 @@ import { workCategories } from './data/portfolio.js'
 
 import { ref, onMounted } from 'vue'
 
-// 主题初始化：localStorage 优先，首次访问跟随系统配色偏好
-const savedTheme = localStorage.getItem('theme')
-const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches
-if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+// 主题初始化：默认深色，仅当用户手动切换过才用 localStorage 的值
+if (localStorage.getItem('theme') === 'light') {
   document.documentElement.classList.add('light')
 }
 
