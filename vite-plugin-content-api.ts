@@ -1,4 +1,5 @@
 import type { Connect, Plugin } from 'vite'
+import { loadEnv } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Dirent } from 'node:fs'
 import fs from 'node:fs/promises'
@@ -11,6 +12,13 @@ const DEFAULT_FILE = path.join(ROOT, 'src/data/portfolio.default.json')
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const IMAGES_DIR = path.join(PUBLIC_DIR, 'images')
 const FILES_DIR = path.join(PUBLIC_DIR, 'files')
+const VISITS_FILE = path.join(ROOT, 'src/data/visits.json')
+const MAX_VISIT_RECORDS = 10000
+const VISIT_DEDUP_WINDOW = 8000
+const VISIT_SOURCES = new Set(['address', 'qr'])
+const ENV = loadEnv(process.env.NODE_ENV === 'production' ? 'production' : 'development', ROOT, '')
+const ONLINE_VISITS_URL = ENV.ONLINE_VISITS_URL || 'https://xwtportfolio.netlify.app/.netlify/functions/visits-count'
+const VISITS_TOKEN = ENV.VISITS_TOKEN || ''
 
 const SECTIONS = new Set([
   'galleryWorks',
@@ -38,6 +46,27 @@ interface AuthRecord {
   hash: string
   secret: string
   version: number
+}
+
+type VisitSource = 'address' | 'qr'
+
+interface VisitRecord {
+  id: string
+  ts: string
+  date: string
+  source: VisitSource
+  path: string
+  categoryId: string
+  visitorId: string
+  referrer: string
+  userAgent: string
+  language: string
+  screen: string
+}
+
+interface VisitStore {
+  version: number
+  records: VisitRecord[]
 }
 
 function hashPassword(password: string, salt: string) {
@@ -132,6 +161,75 @@ async function writeData(data: unknown) {
   await fs.rename(temp, DATA_FILE)
 }
 
+async function readVisits(): Promise<VisitStore> {
+  try {
+    const parsed = JSON.parse(await fs.readFile(VISITS_FILE, 'utf8')) as Partial<VisitStore>
+    return {
+      version: parsed.version ?? 1,
+      records: Array.isArray(parsed.records) ? parsed.records : [],
+    }
+  } catch {
+    return { version: 1, records: [] }
+  }
+}
+
+async function writeVisits(store: VisitStore) {
+  await fs.mkdir(path.dirname(VISITS_FILE), { recursive: true })
+  const temp = `${VISITS_FILE}.${process.pid}.tmp`
+  await fs.writeFile(temp, `${JSON.stringify(store, null, 2)}\n`, 'utf8')
+  await fs.rename(temp, VISITS_FILE)
+}
+
+function cleanText(value: unknown, max: number) {
+  return String(value ?? '').trim().slice(0, max)
+}
+
+function localDateKey(time: number) {
+  const date = new Date(time)
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
+function summarizeVisits(records: VisitRecord[]) {
+  const today = localDateKey(Date.now())
+  const unique = (list: VisitRecord[]) => new Set(list.map((item) => item.visitorId)).size
+  const address = records.filter((item) => item.source === 'address')
+  const qr = records.filter((item) => item.source === 'qr')
+  const todayRecords = records.filter((item) => item.date === today)
+  const dailyCounts = new Map<string, number>()
+  const routeCounts = new Map<string, number>()
+
+  records.forEach((item) => {
+    dailyCounts.set(item.date, (dailyCounts.get(item.date) || 0) + 1)
+    const route = item.categoryId || (item.path.includes('#/works/') ? '栏目页' : '首页')
+    routeCounts.set(route, (routeCounts.get(route) || 0) + 1)
+  })
+
+  return {
+    totalVisits: records.length,
+    totalVisitors: unique(records),
+    todayVisits: todayRecords.length,
+    todayVisitors: unique(todayRecords),
+    addressVisits: address.length,
+    addressVisitors: unique(address),
+    qrVisits: qr.length,
+    qrVisitors: unique(qr),
+    address: { visits: address.length, visitors: unique(address) },
+    qr: { visits: qr.length, visitors: unique(qr) },
+    source: 'local',
+    daily: [...dailyCounts.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-14)
+      .map(([date, visits]) => ({ date, visits })),
+    routes: [...routeCounts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([route, visits]) => ({ route, visits })),
+    lastVisitAt: records.length ? records[records.length - 1]!.ts : null,
+  }
+}
+
 async function listFiles(dir: string, prefix: string) {
   let entries: Dirent<string>[] = []
   try {
@@ -216,8 +314,92 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
       return send(res, 200, { ok: true })
     }
 
+    // 访问上报是前台公开接口，需放在后台鉴权之前
+    if (pathname === '/api/visits' && req.method === 'POST') {
+      const payload = await body(req)
+      const userAgent = cleanText(payload.userAgent || req.headers['user-agent'], 500)
+      const querySource = url.searchParams.get('src') || ''
+      const sourceRaw = String(payload.source || querySource || 'address').toLowerCase()
+      const source: VisitSource = sourceRaw === 'qr' || sourceRaw === 'qrcode' || sourceRaw === 'wechat-qr' ? 'qr' : 'address'
+      const fallbackId = crypto
+        .createHash('sha256')
+        .update(`${req.socket.remoteAddress || ''}|${userAgent}`)
+        .digest('hex')
+        .slice(0, 32)
+      const visitorId = cleanText(payload.visitorId, 64) || fallbackId
+      const visitPath = cleanText(payload.path, 200) || '/'
+      const categoryId = cleanText(payload.categoryId, 60)
+      const now = Date.now()
+      const store = await readVisits()
+
+      const duplicated = store.records.some((item) =>
+        item.visitorId === visitorId &&
+        item.path === visitPath &&
+        item.source === source &&
+        now - Date.parse(item.ts) < VISIT_DEDUP_WINDOW,
+      )
+      if (duplicated) return send(res, 200, { ok: true, recorded: false, reason: 'duplicate' })
+
+      const record: VisitRecord = {
+        id: crypto.randomUUID(),
+        ts: new Date(now).toISOString(),
+        date: localDateKey(now),
+        source,
+        path: visitPath,
+        categoryId,
+        visitorId,
+        referrer: cleanText(payload.referrer || req.headers.referer, 500),
+        userAgent,
+        language: cleanText(payload.language, 40),
+        screen: cleanText(payload.screen, 40),
+      }
+      store.records.push(record)
+      if (store.records.length > MAX_VISIT_RECORDS) {
+        store.records = store.records.slice(-MAX_VISIT_RECORDS)
+      }
+      await writeVisits(store)
+      return send(res, 200, { ok: true, recorded: true, id: record.id })
+    }
+
     if (!isAuthenticated(req, await readAuth())) {
       return send(res, 401, { error: '请先登录' })
+    }
+
+    // 后台只拉线上数量：令牌保存在服务端环境变量，不下发到浏览器
+    if (pathname === '/api/visits/online' && req.method === 'GET') {
+      if (!VISITS_TOKEN) {
+        return send(res, 503, { error: '本地未配置 VISITS_TOKEN，暂时无法显示线上访问数量' })
+      }
+      const response = await fetch(ONLINE_VISITS_URL, {
+        headers: { 'x-visits-token': VISITS_TOKEN },
+        signal: AbortSignal.timeout(8000),
+        cache: 'no-store',
+      })
+      const payload = await response.json().catch(() => ({ error: '线上统计响应解析失败' }))
+      if (!response.ok) return send(res, response.status, payload)
+      return send(res, 200, payload)
+    }
+
+    if (pathname === '/api/visits/summary' && req.method === 'GET') {
+      const store = await readVisits()
+      return send(res, 200, summarizeVisits(store.records))
+    }
+
+    if (pathname === '/api/visits' && req.method === 'GET') {
+      const store = await readVisits()
+      const filter = url.searchParams.get('source')
+      const filtered = filter && VISIT_SOURCES.has(filter)
+        ? store.records.filter((item) => item.source === filter)
+        : store.records
+      const parsedLimit = Number(url.searchParams.get('limit'))
+      const limit = Number.isFinite(parsedLimit) && parsedLimit > 0
+        ? Math.min(Math.floor(parsedLimit), 5000)
+        : 500
+      return send(res, 200, {
+        records: filtered.slice(-limit).reverse(),
+        total: filtered.length,
+        generatedAt: new Date().toISOString(),
+      })
     }
 
     if (pathname === '/api/content' && req.method === 'GET') {

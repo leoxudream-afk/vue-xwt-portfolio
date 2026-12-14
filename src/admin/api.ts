@@ -136,6 +136,27 @@ export interface MediaFile {
   modified: string
 }
 
+export interface VisitCounts {
+  totalVisits: number
+  totalVisitors: number
+  addressVisits: number
+  addressVisitors: number
+  qrVisits: number
+  qrVisitors: number
+  lastVisitAt: string | null
+  source?: 'online' | 'local'
+  generatedAt?: string
+}
+
+export interface VisitSummary extends VisitCounts {
+  todayVisits: number
+  todayVisitors: number
+  address: { visits: number; visitors: number }
+  qr: { visits: number; visitors: number }
+  daily: { date: string; visits: number }[]
+  routes: { route: string; visits: number }[]
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   let response: Response
   try {
@@ -167,6 +188,8 @@ export const api = {
       body: JSON.stringify({ value }),
     }),
   resetContent: () => request<{ ok: boolean }>('/content/reset', { method: 'POST' }),
+  getOnlineVisitCounts: () => request<VisitCounts>('/visits/online'),
+  getVisitSummary: () => request<VisitSummary>('/visits/summary'),
   getMedia: () => request<MediaFile[]>('/media'),
   uploadMedia: (name: string, data: string) =>
     request<{ ok: boolean; path: string }>('/media/upload', {

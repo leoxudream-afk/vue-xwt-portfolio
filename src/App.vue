@@ -26,6 +26,7 @@ import StrengthsSection from './components/StrengthsSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import WorkCategory from './components/WorkCategory.vue'
 import { workCategories } from './data/portfolio.js'
+import { trackVisit } from './utils/track-visits'
 
 import { ref, onMounted } from 'vue'
 
@@ -51,7 +52,11 @@ const syncRoute = () => {
   document.title = category ? `${category.title} · XWT 作品集` : BASE_TITLE
 }
 syncRoute()
-window.addEventListener('hashchange', syncRoute)
+trackVisit()
+window.addEventListener('hashchange', () => {
+  syncRoute()
+  trackVisit()
+})
 
 onMounted(() => {
   const observer = new IntersectionObserver(

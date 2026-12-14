@@ -5,15 +5,63 @@ import {
   ArrowUpRight, ChevronRight, ShieldCheck, FolderKanban, Layers3, CalendarRange,
   UserRound, Image, LayoutGrid, AppWindow, Sparkles, History, Images,
   Settings2, ExternalLink, CheckCircle2, AlertCircle, Plus, Trophy, Bell, Search, CircleHelp,
-  Zap, HardDrive, CircleDot,
+  Zap, HardDrive, CircleDot, Activity, Eye, QrCode,
 } from '@lucide/vue'
 import { useContentStore } from '../store'
-import { api, type MediaFile } from '../api'
+import { api, type MediaFile, type VisitCounts } from '../api'
 
 const router = useRouter()
 const store = useContentStore()
 const content = computed(() => store.state.content)
 const media = ref<MediaFile[]>([])
+const visitCounts = ref<VisitCounts | null>(null)
+
+function formatVisitTime(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  const hour = String(date.getHours()).padStart(2, '0')
+  const minute = String(date.getMinutes()).padStart(2, '0')
+  return `${month}/${day} ${hour}:${minute}`
+}
+
+const visitSourceText = computed(() => {
+  if (visitCounts.value?.source === 'online') return '线上实时数据'
+  if (visitCounts.value?.source === 'local') return '本地数据（线上未连接）'
+  return '等待数据'
+})
+
+const visitCards = computed(() => [
+  {
+    label: '总访客',
+    value: visitCounts.value?.totalVisitors || 0,
+    foot: '按匿名访客去重',
+    icon: UserRound,
+    tone: 'green',
+  },
+  {
+    label: '总访问量',
+    value: visitCounts.value?.totalVisits || 0,
+    foot: '页面浏览累计次数',
+    icon: Eye,
+    tone: 'blue',
+  },
+  {
+    label: '地址访问',
+    value: visitCounts.value?.addressVisits || 0,
+    foot: `访客 ${visitCounts.value?.addressVisitors || 0} · 直接打开链接`,
+    icon: ExternalLink,
+    tone: 'purple',
+  },
+  {
+    label: '二维码访问',
+    value: visitCounts.value?.qrVisits || 0,
+    foot: `访客 ${visitCounts.value?.qrVisitors || 0} · 扫码进入`,
+    icon: QrCode,
+    tone: 'amber',
+  },
+])
 
 const projectCount = computed(() => content.value?.galleryWorks.length || 0)
 const collectionCount = computed(() => content.value?.portfolioCollections.length || 0)
@@ -121,6 +169,15 @@ onMounted(async () => {
   } catch {
     media.value = []
   }
+  try {
+    visitCounts.value = await api.getOnlineVisitCounts()
+  } catch {
+    try {
+      visitCounts.value = await api.getVisitSummary()
+    } catch {
+      visitCounts.value = null
+    }
+  }
 })
 </script>
 
@@ -174,6 +231,33 @@ onMounted(async () => {
         <svg class="stat-wave" viewBox="0 0 200 60" preserveAspectRatio="none"><path :d="mediaWave" /></svg>
       </button>
     </div>
+
+    <!-- 访问统计：只展示线上数量，不做明细穿透 -->
+    <section class="dash-panel visit-panel">
+      <div class="panel-heading between">
+        <span><Activity :size="15" /> 访问统计</span>
+        <span class="visit-source">{{ visitSourceText }}</span>
+      </div>
+      <div class="visit-grid">
+        <div
+          v-for="card in visitCards"
+          :key="card.label"
+          class="visit-card"
+          :class="card.tone"
+        >
+          <span class="visit-icon"><component :is="card.icon" :size="16" /></span>
+          <span class="visit-copy">
+            <strong class="mono">{{ card.value }}</strong>
+            <b>{{ card.label }}</b>
+            <small>{{ card.foot }}</small>
+          </span>
+        </div>
+      </div>
+      <div class="visit-foot">
+        <span>仅统计数量，不保存访问明细</span>
+        <span v-if="visitCounts?.lastVisitAt">最近访问 {{ formatVisitTime(visitCounts.lastVisitAt) }}</span>
+      </div>
+    </section>
 
     <!-- 四个功能块 -->
     <div class="module-grid">
@@ -362,6 +446,35 @@ onMounted(async () => {
 .blue { box-shadow: inset 0 1px 0 rgba(120, 200, 255, 0.15), 0 8px 24px rgba(16, 80, 160, 0.18); }
 .purple { box-shadow: inset 0 1px 0 rgba(200, 150, 255, 0.15), 0 8px 24px rgba(100, 30, 160, 0.18); }
 
+/* Visit stats */
+.visit-panel { padding: 18px; }
+.visit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.visit-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel-2);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.16s, transform 0.16s;
+}
+.visit-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.visit-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+.visit-card.blue .visit-icon { background: rgba(61, 226, 255, 0.1); color: var(--cyan); }
+.visit-card.purple .visit-icon { background: rgba(196, 125, 255, 0.12); color: #c47dff; }
+.visit-card.amber .visit-icon { background: rgba(255, 200, 87, 0.12); color: var(--warning); }
+.visit-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.visit-copy strong { font-size: 20px; line-height: 1.1; color: var(--text); }
+.visit-copy b { font-size: 12px; font-weight: 600; }
+.visit-copy small { overflow: hidden; color: var(--faint); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.visit-chevron { flex: none; color: var(--faint); }
+.visit-source { color: var(--faint); font-size: 10px; }
+.visit-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--faint); font-size: 10px; }
+
 /* Panels */
 .module-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.2fr; gap: 16px; }
 .bottom-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
@@ -430,9 +543,11 @@ onMounted(async () => {
   .hero-3d { right: 310px; width: 260px; max-height: 190px; opacity: 0.9; }
   .hero-copy { padding-right: 260px; }
   .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .stat-row { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: minmax(0, 1fr); }
   .collection-chip { width: 100%; }
   .hero-row { flex-direction: column; align-items: flex-start; min-height: auto; }
   .hero-copy { padding-right: 0; }

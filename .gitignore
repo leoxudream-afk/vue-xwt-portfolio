@@ -42,3 +42,6 @@ __screenshots__/
 
 # Admin credentials
 admin-auth.json
+
+# Local visit analytics
+src/data/visits.json

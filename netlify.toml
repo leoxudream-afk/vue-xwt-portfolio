@@ -4,3 +4,12 @@
 
 [build.environment]
   NODE_VERSION = "22.18.0"
+
+[functions]
+  directory = "netlify/functions"
+
+# 前台埋点继续请求 /api/visits：本地由 Vite API 处理，线上重写到计数函数
+[[redirects]]
+  from = "/api/visits"
+  to = "/.netlify/functions/visits-count"
+  status = 200
