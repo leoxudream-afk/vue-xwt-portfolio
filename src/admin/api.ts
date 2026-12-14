@@ -188,6 +188,7 @@ export const api = {
       body: JSON.stringify({ value }),
     }),
   resetContent: () => request<{ ok: boolean }>('/content/reset', { method: 'POST' }),
+  regenerateCollectionPdfs: () => request<{ ok: boolean; generated: number; files: string[] }>('/collections/pdf', { method: 'POST' }),
   getOnlineVisitCounts: () => request<VisitCounts>('/visits/online'),
   getVisitSummary: () => request<VisitSummary>('/visits/summary'),
   getMedia: () => request<MediaFile[]>('/media'),

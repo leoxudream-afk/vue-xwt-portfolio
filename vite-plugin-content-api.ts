@@ -12,6 +12,7 @@ const DEFAULT_FILE = path.join(ROOT, 'src/data/portfolio.default.json')
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const IMAGES_DIR = path.join(PUBLIC_DIR, 'images')
 const FILES_DIR = path.join(PUBLIC_DIR, 'files')
+const COLLECTION_PDF_PREFIX = 'collection-'
 const VISITS_FILE = path.join(ROOT, 'src/data/visits.json')
 const MAX_VISIT_RECORDS = 10000
 const VISIT_DEDUP_WINDOW = 8000
@@ -253,6 +254,130 @@ async function listFiles(dir: string, prefix: string) {
   )
 }
 
+function collectionPdfName(collection: { id?: string }) {
+  const id = String(collection.id || 'default').replace(/[^a-z0-9_-]/gi, '-')
+  return `${COLLECTION_PDF_PREFIX}${id}.pdf`
+}
+
+function fitPdfRect(width: number, height: number) {
+  const pageW = 841.89
+  const pageH = 595.28
+  const margin = 28
+  const scale = Math.min((pageW - margin * 2) / width, (pageH - margin * 2) / height)
+  const w = width * scale
+  const h = height * scale
+  return { x: (pageW - w) / 2, y: (pageH - h) / 2, w, h }
+}
+
+async function loadPdfImage(src: string) {
+  if (typeof src !== 'string' || !src.trim()) return null
+  let input: string | Buffer
+
+  if (/^https?:\/\//i.test(src)) {
+    const response = await fetch(src)
+    if (!response.ok) return null
+    input = Buffer.from(await response.arrayBuffer())
+  } else {
+    const clean = src.split('?')[0]!
+    const match = clean.match(/^\/(?:images|icons)\/(.+)\.(png|jpe?g)$/i)
+    let filePath = path.join(PUBLIC_DIR, clean.replace(/^\/+/, ''))
+    if (match) {
+      const optimized = path.join(PUBLIC_DIR, 'images-opt', `${match[1]}-800.webp`)
+      try {
+        await fs.access(optimized)
+        filePath = optimized
+      } catch {
+        // 未生成 WebP 时使用原图
+      }
+    }
+    try {
+      await fs.access(filePath)
+    } catch {
+      return null
+    }
+    input = filePath
+  }
+
+  const sharp = (await import('sharp')).default
+  const { data, info } = await sharp(input)
+    .rotate()
+    .jpeg({ quality: 84 })
+    .toBuffer({ resolveWithObject: true })
+  return {
+    dataUrl: `data:image/jpeg;base64,${data.toString('base64')}`,
+    width: info.width,
+    height: info.height,
+  }
+}
+
+async function buildCollectionPdf(collection: { id?: string; title?: string; titleEn?: string; cover?: string; media?: { type?: string; src?: string; poster?: string }[] }) {
+  const sources: string[] = []
+  if (collection.cover) sources.push(collection.cover)
+  ;(collection.media || []).forEach((item) => {
+    const src = item.type === 'video' ? item.poster : item.src
+    if (src) sources.push(src)
+  })
+
+  const images: { dataUrl: string; width: number; height: number }[] = []
+  for (const src of sources) {
+    const image = await loadPdfImage(src)
+    if (image) images.push(image)
+  }
+  if (!images.length) return null
+
+  const { jsPDF } = await import('jspdf')
+  const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4', compress: true })
+  pdf.setProperties({
+    title: collection.titleEn || collection.title || 'Portfolio',
+    subject: collection.title || 'UI/UX Portfolio',
+    author: 'XWT',
+  })
+
+  images.forEach((image, index) => {
+    if (index > 0) pdf.addPage()
+    const rect = fitPdfRect(image.width, image.height)
+    if (index === 0) {
+      pdf.setFillColor(6, 8, 11)
+      pdf.rect(0, 0, 841.89, 595.28, 'F')
+    }
+    pdf.addImage(image.dataUrl, 'JPEG', rect.x, rect.y, rect.w, rect.h)
+    if (index > 0) {
+      pdf.setFont('helvetica', 'normal')
+      pdf.setFontSize(8)
+      pdf.setTextColor(150)
+      pdf.text(`${index + 1} / ${images.length}`, 813.89, 581.28, { align: 'right' })
+    }
+  })
+
+  return Buffer.from(pdf.output('arraybuffer'))
+}
+
+async function generateCollectionPdfs() {
+  await fs.mkdir(FILES_DIR, { recursive: true })
+  const data = await readData()
+  const collections = Array.isArray(data.portfolioCollections) ? data.portfolioCollections : []
+  const active = new Set<string>()
+
+  for (const collection of collections) {
+    const pdf = await buildCollectionPdf(collection)
+    const name = collectionPdfName(collection)
+    const target = path.join(FILES_DIR, name)
+    if (pdf) {
+      await fs.writeFile(target, pdf)
+      active.add(name)
+    } else {
+      await fs.rm(target, { force: true })
+    }
+  }
+
+  const entries = await fs.readdir(FILES_DIR)
+  await Promise.all(entries
+    .filter((name) => name.startsWith(COLLECTION_PDF_PREFIX) && name.endsWith('.pdf') && !active.has(name))
+    .map((name) => fs.rm(path.join(FILES_DIR, name), { force: true })))
+
+  return { generated: active.size, files: [...active].map((name) => `/files/${name}`) }
+}
+
 const middleware: Connect.NextHandleFunction = async (req, res, next) => {
   const url = new URL(req.url || '/', 'http://localhost')
   const pathname = decodeURIComponent(url.pathname)
@@ -363,6 +488,11 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
 
     if (!isAuthenticated(req, await readAuth())) {
       return send(res, 401, { error: '请先登录' })
+    }
+
+    if (pathname === '/api/collections/pdf' && req.method === 'POST') {
+      const result = await generateCollectionPdfs()
+      return send(res, 200, { ok: true, ...result })
     }
 
     // 后台只拉线上数量：令牌保存在服务端环境变量，不下发到浏览器

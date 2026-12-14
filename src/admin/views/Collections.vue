@@ -39,6 +39,15 @@ const imageCount = computed(() => draft.media.filter((item) => item.type === 'im
 const videoCount = computed(() => draft.media.filter((item) => item.type === 'video' && item.src.trim()).length)
 const pdfCount = computed(() => draft.media.filter((item) => item.type === 'pdf' && item.src.trim()).length)
 
+async function refreshPdfs() {
+  try {
+    await api.regenerateCollectionPdfs()
+    return true
+  } catch {
+    return false
+  }
+}
+
 function emptyMedia(type: CollectionMedia['type']): CollectionMedia {
   const base: CollectionMedia = { type, src: '', title: '', desc: '' }
   if (type === 'video') base.poster = ''
@@ -84,7 +93,8 @@ async function save() {
   const ok = await store.save('portfolioCollections', next)
   if (!ok) return ElMessage.error(store.state.error || '保存失败')
   drawer.value = false
-  ElMessage.success('作品集已保存')
+  const pdfOk = await refreshPdfs()
+  ElMessage.success(pdfOk ? '作品集已保存，PDF 已更新' : '作品集已保存，但 PDF 生成失败')
 }
 
 async function remove(item: PortfolioCollection) {
@@ -96,8 +106,9 @@ async function remove(item: PortfolioCollection) {
     return
   }
   const ok = await store.save('portfolioCollections', collections.value.filter((entry) => entry.id !== item.id))
-  if (ok) ElMessage.success('作品集已删除')
-  else ElMessage.error(store.state.error || '删除失败')
+  if (!ok) return ElMessage.error(store.state.error || '删除失败')
+  await refreshPdfs()
+  ElMessage.success('作品集已删除')
 }
 
 async function toggleVisible(item: PortfolioCollection) {
@@ -105,8 +116,9 @@ async function toggleVisible(item: PortfolioCollection) {
     entry.id === item.id ? { ...entry, visible: entry.visible === false } : entry,
   )
   const ok = await store.save('portfolioCollections', next)
-  if (ok) ElMessage.success(item.visible === false ? '已恢复展示' : '已隐藏作品集')
-  else ElMessage.error(store.state.error || '保存失败')
+  if (!ok) return ElMessage.error(store.state.error || '保存失败')
+  await refreshPdfs()
+  ElMessage.success(item.visible === false ? '已恢复展示' : '已隐藏作品集')
 }
 
 async function move(index: number, direction: -1 | 1) {
@@ -118,7 +130,7 @@ async function move(index: number, direction: -1 | 1) {
   if (!current || !swapped) return
   next[index] = swapped
   next[target] = current
-  await store.save('portfolioCollections', next)
+  if (await store.save('portfolioCollections', next)) await refreshPdfs()
 }
 
 function addMedia(type: CollectionMedia['type']) {
