@@ -29,8 +29,16 @@ import { workCategories } from './data/portfolio.js'
 
 import { ref, onMounted } from 'vue'
 
+// 主题初始化：localStorage 优先，首次访问跟随系统配色偏好
+const savedTheme = localStorage.getItem('theme')
+const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches
+if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+  document.documentElement.classList.add('light')
+}
+
 // hash 路由：#/works/:id 显示栏目二级页，其余显示首页
 // 合法 ID 从数据读取，后台新增/删除栏目后前台自动生效
+const BASE_TITLE = 'XWT · 政企数字化 UI/UX 作品集'
 const categoryId = ref('')
 const validCategoryIds = new Set(workCategories.map((item) => item.id))
 const syncRoute = () => {
@@ -41,6 +49,8 @@ const syncRoute = () => {
     categoryId.value = next
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
+  const category = next ? workCategories.find((item) => item.id === next) : null
+  document.title = category ? `${category.title} · XWT 作品集` : BASE_TITLE
 }
 syncRoute()
 window.addEventListener('hashchange', syncRoute)
@@ -71,6 +81,19 @@ onMounted(() => {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* ========== 隐藏页面滚动条：保留滚动能力，不占用布局宽度 ========== */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧版 Edge / IE */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome / Safari / Edge */
+  width: 0;
+  height: 0;
 }
 
 /* ========== 深色主题（默认） ========== */
@@ -172,6 +195,13 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* 键盘可达：仅键盘聚焦时显示焦点环，不抹掉浏览器默认可访问性 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .scroll-reveal {

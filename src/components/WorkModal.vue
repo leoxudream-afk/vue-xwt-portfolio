@@ -4,7 +4,7 @@
     class="modal-overlay"
     role="dialog"
     aria-modal="true"
-    :aria-label="work?.title || '作品详情'"
+    aria-labelledby="work-modal-title"
     @click="close"
   >
     <div
@@ -12,6 +12,7 @@
       @click.stop
     >
       <button
+        ref="closeBtn"
         class="modal-close"
         aria-label="关闭详情"
         @click="close"
@@ -22,12 +23,18 @@
       <div class="modal-scroll-wrap">
         <img
           v-if="work?.img"
-          :src="work.img"
-          :alt="work.title"
+          :src="imgSrc(work.img)"
+          :srcset="imgSrcSet(work.img)"
+          sizes="(max-width: 768px) 92vw, 860px"
+          :data-original="work.img"
+          :alt="`${work.title}项目封面`"
           class="cover-img"
+          decoding="async"
+          @error="fallbackToOriginal"
         />
         <h3
           v-if="work"
+          id="work-modal-title"
           class="work-title"
         >
           {{ work.title }}
@@ -61,6 +68,34 @@
           </div>
           <div class="desc">{{ work.desc }}</div>
 
+          <div
+            v-if="hasStory"
+            class="case-story"
+          >
+            <section
+              v-for="item in storySections"
+              :key="item.key"
+              class="story-item"
+            >
+              <h4 class="story-label">{{ item.label }}</h4>
+              <template v-if="item.key === 'decisions'">
+                <ol class="decision-list">
+                  <li
+                    v-for="(decision, index) in work.decisions"
+                    :key="index"
+                  >
+                    <span class="decision-no">{{ index + 1 }}</span>
+                    <span class="decision-text">{{ decision }}</span>
+                  </li>
+                </ol>
+              </template>
+              <p
+                v-else
+                class="story-text"
+              >{{ work[item.key] }}</p>
+            </section>
+          </div>
+
           <a
             v-if="work.link"
             class="work-link"
@@ -82,9 +117,15 @@
               <img
                 v-for="(pic, index) in work.gallery"
                 :key="index"
-                :src="pic"
-                alt="详情图"
+                :src="imgSrc(pic)"
+                :srcset="imgSrcSet(pic)"
+                sizes="(max-width: 768px) 92vw, 860px"
+                :data-original="pic"
+                :alt="`${work.title}界面详情图 ${index + 1}`"
                 class="gallery-img"
+                loading="lazy"
+                decoding="async"
+                @error="fallbackToOriginal"
               />
             </div>
           </div>
@@ -95,14 +136,42 @@
 </template>
 
 <script setup>
-import { watch, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import { ExternalLink, ArrowUpRight } from '@lucide/vue'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+// WebP 缺失时（如后台刚上传尚未跑优化脚本）回退到原始图片
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
   work: { type: Object, default: null },
 })
 const emit = defineEmits(['close'])
+
+const closeBtn = ref(null)
+let lastFocused = null
+
+const storySections = [
+  { key: 'context', label: '业务背景' },
+  { key: 'challenge', label: '关键难点' },
+  { key: 'decisions', label: '关键决策' },
+  { key: 'outcome', label: '结果与验证' },
+  { key: 'roleDetail', label: '我的角色' },
+]
+const hasStory = computed(() =>
+  storySections.some((item) => {
+    if (!props.work) return false
+    const value = props.work[item.key]
+    return Array.isArray(value) ? value.length > 0 : Boolean(value)
+  }),
+)
 const close = () => {
   emit('close')
 }
@@ -112,10 +181,18 @@ function onKeydown(event) {
 }
 watch(
   () => props.visible,
-  (visible) => {
+  async (visible) => {
     document.body.style.overflow = visible ? 'hidden' : ''
-    if (visible) window.addEventListener('keydown', onKeydown)
-    else window.removeEventListener('keydown', onKeydown)
+    if (visible) {
+      lastFocused = document.activeElement
+      window.addEventListener('keydown', onKeydown)
+      await nextTick()
+      closeBtn.value?.focus()
+    } else {
+      window.removeEventListener('keydown', onKeydown)
+      lastFocused?.focus?.()
+      lastFocused = null
+    }
   },
 )
 onUnmounted(() => {
@@ -205,6 +282,76 @@ html.light .modal-content {
   line-height: 1.7;
   color: var(--text-main);
   margin-bottom: 20px;
+}
+.case-story {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--border-weak, rgba(255, 255, 255, 0.1));
+}
+.story-item {
+  position: relative;
+  padding-left: 18px;
+}
+.story-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.story-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-fg);
+}
+.story-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-main);
+  text-align: justify;
+}
+.decision-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.decision-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-main);
+  text-align: justify;
+}
+.decision-no {
+  flex: 0 0 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.decision-text {
+  flex: 1;
 }
 .work-link {
   display: inline-flex;

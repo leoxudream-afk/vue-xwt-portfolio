@@ -8,6 +8,11 @@ export interface Work {
   role: string
   org: string
   desc: string
+  context?: string
+  challenge?: string
+  decisions: string[]
+  outcome?: string
+  roleDetail?: string
   link?: string
   visible?: boolean
 }

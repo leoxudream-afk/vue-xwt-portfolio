@@ -120,9 +120,14 @@
             <div class="annual-cover">
               <img
                 v-if="item.type === 'image'"
-                :src="item.src"
-                :alt="item.title"
+                :src="imgSrc(item.src)"
+                :srcset="imgSrcSet(item.src)"
+                sizes="(max-width: 768px) 86vw, 380px"
+                :data-original="item.src"
+                :alt="`${item.title}，年度作品封面`"
                 loading="lazy"
+                decoding="async"
+                @error="fallbackToOriginal"
               />
               <video
                 v-else
@@ -169,9 +174,14 @@
         >
           <div class="collection-cover">
             <img
-              :src="item.cover"
-              :alt="item.title"
+              :src="imgSrc(item.cover)"
+              :srcset="imgSrcSet(item.cover)"
+              sizes="(max-width: 768px) 86vw, 380px"
+              :data-original="item.cover"
+              :alt="`${item.title}作品集封面`"
               loading="lazy"
+              decoding="async"
+              @error="fallbackToOriginal"
             />
             <span class="collection-index">{{ String(index + 1).padStart(2, '0') }}</span>
             <span class="collection-open">查看作品集 ↗</span>
@@ -217,13 +227,23 @@
           v-for="(work, index) in works"
           :key="work.id"
           class="work-item"
+          role="button"
+          tabindex="0"
+          :aria-label="`查看项目：${work.title}`"
           @click="openWork(work)"
+          @keydown.enter.prevent="openWork(work)"
+          @keydown.space.prevent="openWork(work)"
         >
           <div class="work-cover">
             <img
-              :src="work.img"
-              :alt="work.title"
+              :src="imgSrc(work.img)"
+              :srcset="imgSrcSet(work.img)"
+              sizes="(max-width: 768px) 86vw, 380px"
+              :data-original="work.img"
+              :alt="`${work.title}，${work.org || '项目'}封面`"
               loading="lazy"
+              decoding="async"
+              @error="fallbackToOriginal"
             />
             <span class="work-index">{{ String(index + 1).padStart(2, '0') }}</span>
             <span class="work-open">查看项目 ↗</span>
@@ -298,8 +318,13 @@
       <div class="lightbox-stage">
         <img
           v-if="mediaItem.type === 'image'"
-          :src="mediaItem.src"
-          :alt="mediaItem.title"
+          :src="imgSrc(mediaItem.src)"
+          :srcset="imgSrcSet(mediaItem.src)"
+          sizes="92vw"
+          :data-original="mediaItem.src"
+          :alt="`${mediaItem.title}${mediaItem.desc ? '，' + mediaItem.desc : ''}`"
+          decoding="async"
+          @error="fallbackToOriginal"
         />
         <video
           v-else
@@ -323,6 +348,15 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { workCategories, galleryWorks, annualShowcase, siteAssets, portfolioCollections } from '../data/portfolio.js'
 import WorkModal from './WorkModal.vue'
 import CollectionModal from './CollectionModal.vue'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 const props = defineProps({
   categoryId: { type: String, required: true },
@@ -378,7 +412,8 @@ const toggleTheme = () => {
   localStorage.setItem('theme', isLight.value ? 'light' : 'dark')
 }
 onMounted(() => {
-  isLight.value = localStorage.getItem('theme') === 'light'
+  // 与 NavBar 一致：读取 App.vue 已初始化的主题 class，保证系统偏好首次访问也正确
+  isLight.value = document.documentElement.classList.contains('light')
 })
 
 const modalVisible = ref(false)

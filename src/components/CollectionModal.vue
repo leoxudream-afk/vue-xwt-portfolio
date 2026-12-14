@@ -2,6 +2,15 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { X, ArrowUp, Link2, Check, ExternalLink } from '@lucide/vue'
 import { smoothScroll } from '../utils/motion.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -118,8 +127,13 @@ onUnmounted(() => {
 
       <div class="zc-hero">
         <img
-          :src="view.cover"
-          :alt="view.title"
+          :src="imgSrc(view.cover)"
+          :srcset="imgSrcSet(view.cover)"
+          sizes="92vw"
+          :data-original="view.cover"
+          :alt="`${view.title}作品集封面`"
+          decoding="async"
+          @error="fallbackToOriginal"
         />
       </div>
 
@@ -130,10 +144,15 @@ onUnmounted(() => {
         >
           <img
             v-if="item.type === 'image'"
-            :src="item.src"
-            :alt="item.title"
+            :src="imgSrc(item.src)"
+            :srcset="imgSrcSet(item.src)"
+            sizes="92vw"
+            :data-original="item.src"
+            :alt="`${item.title || view.title} - 作品集第 ${index + 1} 项`"
             class="zc-media"
             loading="lazy"
+            decoding="async"
+            @error="fallbackToOriginal"
           />
 
           <video

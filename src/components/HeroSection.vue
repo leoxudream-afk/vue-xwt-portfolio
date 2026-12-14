@@ -6,8 +6,10 @@
     <div class="hero-media">
       <video
         ref="videoRef"
-        :src="siteAssets.heroVideo"
-        :autoplay="shouldAutoplay"
+        :src="isMobile ? undefined : siteAssets.heroVideo"
+        :poster="isMobile ? '/hero-poster.jpg' : undefined"
+        :autoplay="shouldAutoplay && !isMobile"
+        preload="none"
         muted
         loop
         playsinline
@@ -53,7 +55,15 @@
           @keydown.space.prevent="selectWork(work)"
         >
           <div class="card-media">
-            <img :src="work.img" :alt="work.title" />
+            <img
+              :src="imgSrc(work.img)"
+              :srcset="imgSrcSet(work.img)"
+              sizes="(max-width: 768px) 140px, 200px"
+              :data-original="work.img"
+              :alt="`${work.title}，${work.tags?.join('、') || '项目'}作品封面`"
+              decoding="async"
+              @error="fallbackToOriginal"
+            />
           </div>
           <figcaption class="card-caption">
             <span>{{ work.title }}</span>
@@ -72,7 +82,15 @@
           @keydown.space.prevent="selectWork(work)"
         >
           <div class="card-media">
-            <img :src="work.img" :alt="work.title" />
+            <img
+              :src="imgSrc(work.img)"
+              :srcset="imgSrcSet(work.img)"
+              sizes="(max-width: 768px) 140px, 200px"
+              :data-original="work.img"
+              :alt="`${work.title}，${work.tags?.join('、') || '项目'}作品封面`"
+              decoding="async"
+              @error="fallbackToOriginal"
+            />
           </div>
           <figcaption class="card-caption">
             <span>{{ work.title }}</span>
@@ -95,8 +113,19 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { galleryWorks, siteAssets } from '../data/portfolio.js'
 import WorkModal from './WorkModal.vue'
 import { prefersReducedMotion } from '../utils/motion.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 const shouldAutoplay = computed(() => !prefersReducedMotion())
+// 移动端不加载首屏视频，改用轻量封面帧（约 88KB），省下 2.1MB 流量
+const isMobile = ref(typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
 
 const works = ref(galleryWorks.filter((work) => work.visible !== false))
 const offset = ref(0)
@@ -183,9 +212,14 @@ const onMouseLeave = () => {
   isHovering = false
 }
 
+const onResize = () => {
+  isMobile.value = window.matchMedia('(max-width: 768px)').matches
+}
+
 onMounted(() => {
   window.addEventListener('pointermove', onPointerMove)
   window.addEventListener('pointerup', onPointerUp)
+  window.addEventListener('resize', onResize)
   if (galleryRef.value) {
     galleryRef.value.addEventListener('pointerdown', onPointerDown)
   }
@@ -195,6 +229,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('pointerup', onPointerUp)
+  window.removeEventListener('resize', onResize)
   if (galleryRef.value) {
     galleryRef.value.removeEventListener('pointerdown', onPointerDown)
   }

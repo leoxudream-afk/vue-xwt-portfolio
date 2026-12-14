@@ -12,8 +12,14 @@
       <div class="profile">
         <figure class="portrait">
           <img
-            :src="siteAssets.avatar"
-            alt="Hi, I am XWT"
+            :src="imgSrc(siteAssets.avatar)"
+            :srcset="imgSrcSet(siteAssets.avatar)"
+            sizes="(max-width: 768px) 120px, 160px"
+            :data-original="siteAssets.avatar"
+            alt="XWT 个人头像，8 年政企数字化设计师"
+            loading="lazy"
+            decoding="async"
+            @error="fallbackToOriginal"
           />
         </figure>
         <div class="about">
@@ -96,6 +102,15 @@
 
 <script setup>
 import { careerList, stats, tags, siteAssets } from '../data/portfolio.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 const careers = careerList
 </script>
 

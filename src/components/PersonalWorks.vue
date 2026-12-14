@@ -19,17 +19,26 @@
         ref="track"
         class="works-grid"
       >
-        <div
-          v-for="work in works"
+        <a
+          v-for="(work, index) in works"
           :key="work.id"
+          :href="`#/works/${work.category}`"
           class="work-card"
           :class="{ active: activeId === work.id, featured: work.featured }"
+          :aria-label="`查看栏目：${work.title}，${work.desc}`"
           @click="handleCardClick(work)"
+          @focus="current = index"
         >
           <div class="cover">
             <img
-              :src="work.img"
-              :alt="work.title"
+              :src="imgSrc(work.img)"
+              :srcset="imgSrcSet(work.img)"
+              sizes="(max-width: 768px) 82vw, 460px"
+              :data-original="work.img"
+              :alt="`${work.tag}封面，${work.title}`"
+              loading="lazy"
+              decoding="async"
+              @error="fallbackToOriginal"
             />
             <span>{{ work.id }}</span>
             <span v-if="work.featured" class="featured-badge">★ 优先展示</span>
@@ -38,23 +47,48 @@
 
           <div class="copy">
             <p>{{ work.tag }}</p>
-            <div>
+            <div class="title-line">
               <h3>{{ work.title }}</h3>
-              <span>↗</span>
+              <span class="title-arrow" aria-hidden="true">↗</span>
             </div>
             <small>{{ work.desc }}</small>
           </div>
-        </div>
+        </a>
+      </div>
+
+      <div
+        class="carousel-dots"
+        role="tablist"
+        aria-label="作品导航"
+      >
+        <button
+          v-for="(work, index) in works"
+          :key="work.id"
+          role="tab"
+          :aria-selected="current === index"
+          :aria-label="`第 ${index + 1} 项：${work.title}`"
+          :class="{ active: current === index }"
+          @click="goTo(index)"
+        ></button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { personalWorks } from '../data/portfolio.js'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import { smoothScroll } from '../utils/motion.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 // 优先展示的入口排到最前，并作为默认选中项
 const works = [...personalWorks].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
@@ -82,10 +116,38 @@ function goTo(index) {
 function next() { goTo(current.value + 1) }
 function prev() { goTo(current.value - 1) }
 
+let scrollTimer = null
+const onScroll = () => {
+  const el = track.value
+  if (!el) return
+  clearTimeout(scrollTimer)
+  scrollTimer = setTimeout(() => {
+    const cards = [...el.querySelectorAll('.work-card')]
+    const center = el.scrollLeft + el.clientWidth / 2
+    let nearest = 0
+    let minDist = Infinity
+    cards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2
+      const dist = Math.abs(cardCenter - center)
+      if (dist < minDist) { minDist = dist; nearest = index }
+    })
+    current.value = nearest
+  }, 80)
+}
+
 onMounted(() => {
   const el = track.value
-  if (el) el.scrollTo({ left: 0, behavior: 'auto' })
+  if (el) {
+    el.scrollTo({ left: 0, behavior: 'auto' })
+    el.addEventListener('scroll', onScroll, { passive: true })
+  }
   current.value = 0
+})
+
+onUnmounted(() => {
+  const el = track.value
+  if (el) el.removeEventListener('scroll', onScroll)
+  clearTimeout(scrollTimer)
 })
 
 const handleCardClick = (work) => {
@@ -161,6 +223,7 @@ const handleCardClick = (work) => {
 .section-heading h2 {
   color: var(--text-main);
   letter-spacing: -0.045em;
+  white-space: nowrap;
   margin: 0;
   font-family:
     DIN Pro,
@@ -195,7 +258,8 @@ const handleCardClick = (work) => {
 .works-grid::-webkit-scrollbar { display: none; }
 
 .work-card {
-  outline: none;
+  color: inherit;
+  text-decoration: none;
   grid-template-rows: auto auto;
   flex: 0 0 clamp(300px, 32vw, 460px);
   min-width: 0;
@@ -326,18 +390,22 @@ const handleCardClick = (work) => {
   font-size: 9px;
   font-weight: 700;
 }
-.copy > div {
+.title-line {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   display: flex;
+  white-space: nowrap;
 }
 .copy h3 {
   color: var(--text-main);
   font-size: 20px;
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.copy span {
+.title-arrow {
+  flex: 0 0 auto;
   color: var(--accent-fg);
   font-family:
     DIN Pro,
@@ -366,21 +434,52 @@ const handleCardClick = (work) => {
   opacity: 1;
   border-bottom-color: var(--accent);
 }
-.work-card:hover .copy span,
-.work-card.active .copy span {
+.work-card:hover .title-arrow,
+.work-card.active .title-arrow {
   transform: translateY(-4px);
+}
+
+/* 轮播进度点：随滚动位置高亮，键盘可聚焦 */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--border-weak, rgba(255, 255, 255, 0.2));
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+.carousel-dots button.active {
+  width: 24px;
+  background: var(--accent);
 }
 
 @media (max-width: 768px) {
   .work-card,
   .work-card.featured {
-    flex-basis: min(86vw, 380px);
+    /* 露出下一张约 18vw，形成天然的横向滑动暗示 */
+    flex-basis: min(82vw, 380px);
   }
   .section-heading h2 {
-    font-size: 32px;
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .section-heading h2 span {
+    margin-left: 4px;
+  }
+  .section-heading {
+    gap: 8px;
   }
   .carousel-nav {
     padding-bottom: 2px;
+    flex: 0 0 auto;
   }
   .carousel-nav button {
     width: 44px;

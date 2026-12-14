@@ -1,5 +1,8 @@
 <template>
-  <header class="nav-bar">
+  <header
+    class="nav-bar"
+    :class="{ 'is-scrolled': scrolled }"
+  >
     <a
       href="#home"
       class="brand"
@@ -73,6 +76,7 @@ import { smoothScroll } from '../utils/motion.js'
 
 const isLight = ref(false)
 const activeId = ref('experience')
+const scrolled = ref(false)
 const menuOpen = ref(false)
 
 const goMobile = (id) => {
@@ -89,6 +93,7 @@ const debounce = (fn, delay = 80) => {
 }
 
 const handleScroll = () => {
+  scrolled.value = window.scrollY > 40
   const navList = [{ id: 'experience' }, { id: 'works' }, { id: 'strengths' }, { id: 'contact' }]
   for (const item of navList) {
     const el = document.getElementById(item.id)
@@ -118,11 +123,8 @@ const toggleTheme = () => {
 }
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem('theme')
-  if (savedTheme === 'light') {
-    isLight.value = true
-    document.documentElement.classList.add('light')
-  }
+  // 主题 class 已在 App.vue 初始化（localStorage 或系统偏好），这里只同步按钮图标状态
+  isLight.value = document.documentElement.classList.contains('light')
   window.addEventListener('scroll', scrollFn)
   handleScroll()
 })
@@ -134,7 +136,7 @@ onUnmounted(() => {
 
 <style scoped>
 .nav-bar {
-  --nav-bg: rgba(10, 10, 10, 0.4);
+  --nav-bg: rgba(10, 10, 10, 0.72);
   --nav-text: #ffffffe6;
   --nav-item-default-bg: rgba(255, 255, 255, 0.12);
   --nav-item-border: rgba(255, 255, 255, 0.35);
@@ -156,6 +158,14 @@ onUnmounted(() => {
     0 20px 56px #030a0e52,
     inset 0 1px #ffffff38,
     inset 0 -1px #ffffff0f;
+  transition: box-shadow 0.25s, background 0.25s;
+}
+/* 滚动超过 40px 时补一层细阴影，避免下层文字与导航内容互相干扰 */
+.nav-bar.is-scrolled {
+  box-shadow:
+    0 6px 24px #030a0e99,
+    0 1px 0 var(--nav-border-weak),
+    inset 0 1px #ffffff1f;
 }
 
 .brand {
@@ -318,7 +328,7 @@ html:not(.light) .nav-links a:hover {
 
 /* ========== 浅色模式 ========== */
 .light .nav-bar {
-  --nav-bg: rgba(255, 255, 255, 0.55);
+  --nav-bg: rgba(255, 255, 255, 0.82);
   --nav-text: #111111e6;
   --nav-item-default-bg: rgba(0, 0, 0, 0.06);
   --nav-item-border: rgba(0, 0, 0, 0.35);
@@ -327,6 +337,12 @@ html:not(.light) .nav-links a:hover {
     0 20px 56px #00000014,
     inset 0 1px #ffffffcc,
     inset 0 -1px #00000008;
+}
+.light .nav-bar.is-scrolled {
+  box-shadow:
+    0 6px 24px #0000001f,
+    0 1px 0 var(--nav-border-weak),
+    inset 0 1px #ffffffb3;
 }
 .light .theme-toggle {
   background: rgba(0, 0, 0, 0.06);
