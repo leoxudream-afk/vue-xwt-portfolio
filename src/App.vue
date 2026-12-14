@@ -58,6 +58,26 @@ window.addEventListener('hashchange', () => {
   trackVisit()
 })
 
+// 前台图片/图标：禁止右键另存、拖拽保存、长按保存与选中复制
+const ASSET_SELECTOR = 'img, svg, [data-asset-protected]'
+function isAssetTarget(event) {
+  const target = event.target
+  return target instanceof Element && Boolean(target.closest(ASSET_SELECTOR))
+}
+function blockAssetAction(event) {
+  if (isAssetTarget(event)) event.preventDefault()
+}
+document.addEventListener('contextmenu', blockAssetAction, true)
+document.addEventListener('dragstart', blockAssetAction, true)
+document.addEventListener('selectstart', blockAssetAction, true)
+document.addEventListener('copy', blockAssetAction, true)
+document.addEventListener('auxclick', blockAssetAction, true)
+document.addEventListener('click', (event) => {
+  if (!isAssetTarget(event)) return
+  if (event.target instanceof Element && event.target.closest('a, button')) return
+  if (event.ctrlKey || event.metaKey || event.shiftKey) event.preventDefault()
+}, true)
+
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -84,6 +104,15 @@ onMounted(() => {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* ========== 前台图片/图标：禁止拖拽、选中与长按保存 ========== */
+img,
+svg,
+[data-asset-protected] {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* ========== 隐藏页面滚动条：保留滚动能力，不占用布局宽度 ========== */
