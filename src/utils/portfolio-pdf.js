@@ -1,4 +1,4 @@
-export function beijingDateCodes(now = new Date()) {
+export function getAccessCodes(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Shanghai',
     month: 'numeric',

@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { X, ArrowUp, Link2, Check, ExternalLink, Download } from '@lucide/vue'
 import { smoothScroll } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
-import { beijingDateCodes, downloadCollectionPdf } from '../utils/portfolio-pdf.js'
+import { getAccessCodes, downloadCollectionPdf } from '../utils/portfolio-pdf.js'
 
 function fallbackToOriginal(event) {
   const el = event.target
@@ -75,8 +75,8 @@ function closeDownload() {
 async function submitDownload() {
   if (generating.value) return
   const code = downloadPassword.value.trim()
-  if (!beijingDateCodes().has(code)) {
-    downloadError.value = '口令不正确，请输入北京时间今天的月份 + 日期，例如 12 月 14 日为 1214'
+  if (!getAccessCodes().has(code)) {
+    downloadError.value = '口令不正确，请联系作者获取访问口令'
     return
   }
   downloadError.value = ''
@@ -267,8 +267,8 @@ onUnmounted(() => {
         </button>
         <div class="zc-dialog-icon"><Download :size="20" /></div>
         <h2>下载作品集 PDF</h2>
-        <p class="zc-dialog-desc">请输入今日口令后下载《{{ view.title }}》完整作品集。</p>
-        <label class="zc-code-label" for="download-code">北京时间日期口令</label>
+        <p class="zc-dialog-desc">该作品集仅供授权查看，请输入访问口令后下载《{{ view.title }}》。</p>
+        <label class="zc-code-label" for="download-code">访问口令</label>
         <input
           id="download-code"
           v-model="downloadPassword"
@@ -277,7 +277,7 @@ onUnmounted(() => {
           inputmode="numeric"
           autocomplete="off"
           maxlength="4"
-          placeholder="例如 1214"
+          placeholder="请输入访问口令"
           :disabled="generating"
           autofocus
           @keyup.enter="submitDownload"
@@ -290,7 +290,7 @@ onUnmounted(() => {
         >
           {{ generating ? '正在准备下载…' : '确认下载' }}
         </button>
-        <small class="zc-dialog-hint">口令按北京时间月份 + 日期生成，每天 00:00 自动更换。</small>
+        <small class="zc-dialog-hint">如需获取访问口令，请联系作者。</small>
       </div>
     </div>
   </div>
