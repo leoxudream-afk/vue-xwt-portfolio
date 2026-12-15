@@ -38,14 +38,6 @@
               <span>服务方向</span>
               <strong>政企数字化 / UI 产品 / 标书交付 / 前端开发</strong>
             </article>
-            <article>
-              <span>电话</span>
-              <strong>18213560021</strong>
-            </article>
-            <article>
-              <span>邮箱</span>
-              <strong>leoxudream@gmail.com</strong>
-            </article>
           </div>
 
           <div class="stats">
