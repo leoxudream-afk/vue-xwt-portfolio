@@ -115,6 +115,31 @@ export interface PortfolioCollection {
   visible?: boolean
 }
 
+export interface ResumeInfoRow {
+  label: string
+  value: string
+}
+
+export interface ResumeCareer {
+  time: string
+  company: string
+  role: string
+  details: string[]
+}
+
+export interface ResumeData {
+  name: string
+  jobTitle: string
+  avatar: string
+  qr: string
+  qrLabel: string
+  summary: string
+  basicInfo: ResumeInfoRow[]
+  contact: { phone: string; email: string }
+  skills: string[]
+  careers: ResumeCareer[]
+}
+
 export interface ContentData {
   galleryWorks: Work[]
   annualShowcase: AnnualGroup[]
@@ -127,6 +152,7 @@ export interface ContentData {
   contactInfo: ContactInfo
   siteAssets: SiteAssets
   portfolioCollections: PortfolioCollection[]
+  resume: ResumeData
 }
 
 export interface MediaFile {
@@ -189,6 +215,7 @@ export const api = {
     }),
   resetContent: () => request<{ ok: boolean }>('/content/reset', { method: 'POST' }),
   regenerateCollectionPdfs: () => request<{ ok: boolean; generated: number; files: string[] }>('/collections/pdf', { method: 'POST' }),
+  renderResumeFiles: () => request<{ ok: boolean; files: string[] }>('/resume/render', { method: 'POST' }),
   getOnlineVisitCounts: () => request<VisitCounts>('/visits/online'),
   getVisitSummary: () => request<VisitSummary>('/visits/summary'),
   getMedia: () => request<MediaFile[]>('/media'),

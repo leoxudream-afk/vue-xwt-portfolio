@@ -626,7 +626,7 @@ kbd {
   position: relative;
   flex: 1;
   overflow-y: auto;
-  padding: 28px;
+  padding: 24px;
   background:
     radial-gradient(ellipse at 82% -8%, rgba(61, 226, 255, 0.06), transparent 42%),
     radial-gradient(ellipse at 8% 0%, rgba(200, 255, 0, 0.045), transparent 38%);
@@ -649,8 +649,8 @@ kbd {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .boot {
@@ -825,7 +825,7 @@ kbd {
   }
 
   .content {
-    padding: 18px 16px;
+    padding: 18px 24px;
   }
 
   .content::before,

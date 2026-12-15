@@ -276,7 +276,7 @@ onUnmounted(() => {
           type="text"
           inputmode="numeric"
           autocomplete="off"
-          maxlength="4"
+          maxlength="6"
           placeholder="请输入访问口令"
           :disabled="generating"
           autofocus

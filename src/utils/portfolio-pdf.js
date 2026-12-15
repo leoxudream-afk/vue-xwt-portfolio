@@ -1,14 +1,21 @@
+const WEEKDAY_CODES = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }
+
 export function getAccessCodes(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Shanghai',
+    weekday: 'short',
     month: 'numeric',
     day: 'numeric',
   }).formatToParts(now)
+  const weekday = WEEKDAY_CODES[parts.find((item) => item.type === 'weekday')?.value] ?? 1
   const month = Number(parts.find((item) => item.type === 'month')?.value || 0)
   const day = Number(parts.find((item) => item.type === 'day')?.value || 0)
-  const mm = String(month).padStart(2, '0')
-  const dd = String(day).padStart(2, '0')
-  return new Set([`${month}${day}`, `${mm}${dd}`, `${month}${dd}`, `${mm}${day}`])
+  const weekdayCode = String(weekday).padStart(2, '0')
+  const monthDay = `${String(month).padStart(2, '0')}${String(day).padStart(2, '0')}`
+  const code = weekday % 2 === 1
+    ? `${weekdayCode}${monthDay}`
+    : `${monthDay}${weekdayCode}`
+  return new Set([code])
 }
 
 function pdfName(collection) {

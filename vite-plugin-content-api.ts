@@ -33,6 +33,7 @@ const SECTIONS = new Set([
   'contactInfo',
   'siteAssets',
   'portfolioCollections',
+  'resume',
 ])
 
 const MEDIA_EXT = /\.(png|jpe?g|webp|gif|svg|avif|mp4|webm|mov|pdf)$/i
@@ -162,6 +163,52 @@ async function writeData(data: unknown) {
   await fs.rename(temp, DATA_FILE)
 }
 
+type ResumelikeData = Record<string, any>
+
+// 以简历数据为准，把简历内容反向同步到站点其它模块，消除重复维护导致的内容漂移。
+// 防御性处理：空值不覆盖站点已有数据；只更新字段存在且非空的项。
+export function syncResumeToSite(data: ResumelikeData) {
+  const resume = data.resume as ResumelikeData | undefined
+  if (!resume) return
+
+  // 联系方式：电话 / 邮箱（保留站点微信）
+  const contact = resume.contact as ResumelikeData | undefined
+  if (contact && data.contactInfo && typeof data.contactInfo === 'object') {
+    if (typeof contact.phone === 'string' && contact.phone.trim()) data.contactInfo.phone = contact.phone.trim()
+    if (typeof contact.email === 'string' && contact.email.trim()) data.contactInfo.email = contact.email.trim()
+  }
+
+  // 工作经历：time / company / role / desc（desc 由工作亮点拼接）
+  if (Array.isArray(resume.careers) && Array.isArray(data.careerList)) {
+    const careers = resume.careers as ResumelikeData[]
+    data.careerList = careers.slice(0, data.careerList.length).map((career) => {
+      const details = Array.isArray(career.details)
+        ? career.details.filter((item: unknown) => typeof item === 'string' && item.trim())
+        : []
+      return {
+        time: String(career.time || ''),
+        company: String(career.company || ''),
+        role: String(career.role || ''),
+        desc: details.join('；'),
+      }
+    })
+  }
+
+  // 工作年限：从基础信息「工作经验」行提取，同步到站点 stats 的设计经验项
+  if (Array.isArray(resume.basicInfo) && Array.isArray(data.stats)) {
+    const expRow = (resume.basicInfo as ResumelikeData[]).find((row) => {
+      const label = String(row?.label || '').replace(/\s/g, '')
+      return label.includes('工作经验') || label.includes('工作年限')
+    })
+    const match = expRow ? String(expRow.value || '').match(/\d+/) : null
+    if (match) {
+      const years = match[0]
+      const stat = (data.stats as ResumelikeData[]).find((item) => String(item?.label || '').includes('设计经验'))
+      if (stat) stat.num = years
+    }
+  }
+}
+
 async function readVisits(): Promise<VisitStore> {
   try {
     const parsed = JSON.parse(await fs.readFile(VISITS_FILE, 'utf8')) as Partial<VisitStore>
@@ -259,14 +306,14 @@ function collectionPdfName(collection: { id?: string }) {
   return `${COLLECTION_PDF_PREFIX}${id}.pdf`
 }
 
-function fitPdfRect(width: number, height: number) {
-  const pageW = 841.89
-  const pageH = 595.28
-  const margin = 28
-  const scale = Math.min((pageW - margin * 2) / width, (pageH - margin * 2) / height)
-  const w = width * scale
-  const h = height * scale
-  return { x: (pageW - w) / 2, y: (pageH - h) / 2, w, h }
+function getPdfPageSize(width: number, height: number) {
+  const maxSide = 1600
+  const scale = Math.min(1, maxSide / Math.max(width, height))
+  return {
+    width: width * scale,
+    height: height * scale,
+    orientation: width >= height ? ('landscape' as const) : ('portrait' as const),
+  }
 }
 
 async function loadPdfImage(src: string) {
@@ -279,17 +326,7 @@ async function loadPdfImage(src: string) {
     input = Buffer.from(await response.arrayBuffer())
   } else {
     const clean = src.split('?')[0]!
-    const match = clean.match(/^\/(?:images|icons)\/(.+)\.(png|jpe?g)$/i)
-    let filePath = path.join(PUBLIC_DIR, clean.replace(/^\/+/, ''))
-    if (match) {
-      const optimized = path.join(PUBLIC_DIR, 'images-opt', `${match[1]}-800.webp`)
-      try {
-        await fs.access(optimized)
-        filePath = optimized
-      } catch {
-        // 未生成 WebP 时使用原图
-      }
-    }
+    const filePath = path.join(PUBLIC_DIR, clean.replace(/^\/+/, ''))
     try {
       await fs.access(filePath)
     } catch {
@@ -301,7 +338,7 @@ async function loadPdfImage(src: string) {
   const sharp = (await import('sharp')).default
   const { data, info } = await sharp(input)
     .rotate()
-    .jpeg({ quality: 84 })
+    .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
     .toBuffer({ resolveWithObject: true })
   return {
     dataUrl: `data:image/jpeg;base64,${data.toString('base64')}`,
@@ -326,7 +363,13 @@ async function buildCollectionPdf(collection: { id?: string; title?: string; tit
   if (!images.length) return null
 
   const { jsPDF } = await import('jspdf')
-  const pdf = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4', compress: true })
+  const firstPage = getPdfPageSize(images[0]!.width, images[0]!.height)
+  const pdf = new jsPDF({
+    orientation: firstPage.orientation,
+    unit: 'pt',
+    format: [firstPage.width, firstPage.height],
+    compress: true,
+  })
   pdf.setProperties({
     title: collection.titleEn || collection.title || 'Portfolio',
     subject: collection.title || 'UI/UX Portfolio',
@@ -334,19 +377,9 @@ async function buildCollectionPdf(collection: { id?: string; title?: string; tit
   })
 
   images.forEach((image, index) => {
-    if (index > 0) pdf.addPage()
-    const rect = fitPdfRect(image.width, image.height)
-    if (index === 0) {
-      pdf.setFillColor(6, 8, 11)
-      pdf.rect(0, 0, 841.89, 595.28, 'F')
-    }
-    pdf.addImage(image.dataUrl, 'JPEG', rect.x, rect.y, rect.w, rect.h)
-    if (index > 0) {
-      pdf.setFont('helvetica', 'normal')
-      pdf.setFontSize(8)
-      pdf.setTextColor(150)
-      pdf.text(`${index + 1} / ${images.length}`, 813.89, 581.28, { align: 'right' })
-    }
+    const page = getPdfPageSize(image.width, image.height)
+    if (index > 0) pdf.addPage([page.width, page.height], page.orientation)
+    pdf.addImage(image.dataUrl, 'JPEG', 0, 0, page.width, page.height)
   })
 
   return Buffer.from(pdf.output('arraybuffer'))
@@ -376,6 +409,455 @@ async function generateCollectionPdfs() {
     .map((name) => fs.rm(path.join(FILES_DIR, name), { force: true })))
 
   return { generated: active.size, files: [...active].map((name) => `/files/${name}`) }
+}
+
+interface ResumeInfoRow {
+  label?: string
+  value?: string
+}
+
+interface ResumeCareer {
+  time?: string
+  company?: string
+  role?: string
+  details?: string[]
+}
+
+interface ResumePayload {
+  name?: string
+  jobTitle?: string
+  avatar?: string
+  qr?: string
+  qrLabel?: string
+  summary?: string
+  basicInfo?: ResumeInfoRow[]
+  contact?: { phone?: string; email?: string }
+  skills?: string[]
+  careers?: ResumeCareer[]
+}
+
+const XML_ESCAPE: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&apos;',
+}
+
+function escapeXml(value: unknown) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => XML_ESCAPE[char]!)
+}
+
+function wrapLines(value: unknown, maxChars: number) {
+  const text = String(value ?? '').trim()
+  if (!text) return []
+  const lines: string[] = []
+  for (const paragraph of text.split(/\n+/)) {
+    let line = ''
+    for (const char of paragraph) {
+      line += char
+      if (line.length >= maxChars) {
+        lines.push(line)
+        line = ''
+      }
+    }
+    if (line) lines.push(line)
+  }
+  return lines
+}
+
+function svgTextLines(lines: string[], x: number, y: number, lineHeight: number, fontSize: number, fill: string, extra = '') {
+  return lines
+    .map((line, index) => `<text x="${x}" y="${y + index * lineHeight}" font-size="${fontSize}" fill="${fill}" font-family="'PingFang SC','Microsoft YaHei',sans-serif" ${extra}>${escapeXml(line)}</text>`)
+    .join('')
+}
+
+async function resumeAsset(src: string, size: number, fit: 'cover' | 'contain' = 'cover', background = '#0a1b2c') {
+  if (typeof src !== 'string' || !src.trim()) return ''
+  let input: string | Buffer
+
+  if (/^https?:\/\//i.test(src)) {
+    const response = await fetch(src)
+    if (!response.ok) return ''
+    input = Buffer.from(await response.arrayBuffer())
+  } else {
+    const filePath = path.join(PUBLIC_DIR, String(src).split('?')[0]!.replace(/^\/+/, ''))
+    try {
+      await fs.access(filePath)
+    } catch {
+      return ''
+    }
+    input = filePath
+  }
+
+  const sharp = (await import('sharp')).default
+  const buffer = await sharp(input)
+    .rotate()
+    .resize(size, size, { fit, position: 'attention', background })
+    .png()
+    .toBuffer()
+  return `data:image/png;base64,${buffer.toString('base64')}`
+}
+
+function shorten(value: unknown, max: number) {
+  const text = String(value ?? '')
+  return text.length > max ? `${text.slice(0, max)}…` : text
+}
+
+async function transparenitizeWhite(buffer: Buffer) {
+  const sharp = (await import('sharp')).default
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const channels = info.channels
+  for (let i = 0; i < data.length; i += channels) {
+    const r = data[i]!
+    const g = data[i + 1]!
+    const b = data[i + 2]!
+    const brightness = (r + g + b) / 3
+    const saturation = Math.max(r, g, b) - Math.min(r, g, b)
+    if (brightness > 212 && saturation < 42) {
+      data[i + 3] = 0
+    } else if (brightness > 184 && saturation < 58) {
+      data[i + 3] = Math.min(data[i + 3]!, Math.round(((214 - brightness) / 30) * 255))
+    }
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels } }).png().toBuffer()
+}
+
+async function resumeAssetData(src: string, width?: number, height?: number, removeWhite = false) {
+  if (typeof src !== 'string' || !src.trim()) return ''
+  let input: string | Buffer
+
+  if (/^https?:\/\//i.test(src)) {
+    const response = await fetch(src)
+    if (!response.ok) return ''
+    input = Buffer.from(await response.arrayBuffer())
+  } else {
+    const filePath = path.join(PUBLIC_DIR, String(src).split('?')[0]!.replace(/^\/+/, ''))
+    try {
+      await fs.access(filePath)
+    } catch {
+      return ''
+    }
+    input = filePath
+  }
+
+  const sharp = (await import('sharp')).default
+  let pipeline = sharp(input).rotate()
+  if (width && height) pipeline = pipeline.resize(width, height, { fit: 'fill' })
+  let buffer = await pipeline.png().toBuffer()
+  if (removeWhite) buffer = await transparenitizeWhite(buffer)
+  return `data:image/png;base64,${buffer.toString('base64')}`
+}
+
+async function resumeIconSet() {
+  const sharp = (await import('sharp')).default
+  const input = path.join(PUBLIC_DIR, 'resume-elements/icons.png')
+  try {
+    await fs.access(input)
+  } catch {
+    return [] as string[]
+  }
+  const metadata = await sharp(input).metadata()
+  const cellW = Math.floor((metadata.width || 1080) / 3)
+  const cellH = Math.floor((metadata.height || 1080) / 2)
+  const size = Math.min(Math.round(cellW * 0.84), Math.round(cellH * 0.56))
+
+  const jobs: Promise<string>[] = []
+  for (let row = 0; row < 2; row += 1) {
+    for (let col = 0; col < 3; col += 1) {
+      const left = col * cellW + Math.round((cellW - size) / 2)
+      const top = row * cellH + Math.round(cellH * 0.22)
+      jobs.push(
+        sharp(input)
+          .extract({ left, top, width: size, height: size })
+          .png()
+          .toBuffer()
+          .then(async (buffer) => {
+            const clean = await transparenitizeWhite(buffer)
+            return `data:image/png;base64,${clean.toString('base64')}`
+          }),
+      )
+    }
+  }
+  return Promise.all(jobs)
+}
+
+interface ResumeAssets {
+  template: string
+  icons: string[]
+}
+
+type ResumeTheme = 'dark' | 'light'
+
+interface ResumeThemeTokens {
+  title: string
+  summary: string
+  body: string
+  skill: string
+  detail: string
+  muted: string
+  gold: string
+  chipFill: string
+  chipStroke: string
+  chipText: string
+  chipTextStrong: string
+  divider: string
+  dividerAccent: string
+  badgeFill: string
+  qrFrame: string
+  qrInner: string
+  qrPaper: string
+  qrBtnText: string
+  dot: string
+  skillDot: string
+}
+
+const RESUME_THEMES: Record<ResumeTheme, ResumeThemeTokens> = {
+  dark: {
+    title: '#ffffff',
+    summary: '#b7c9d9',
+    body: '#e6eef5',
+    skill: '#d7e4ee',
+    detail: '#c5d6e4',
+    muted: '#9fb4c6',
+    gold: '#e6c265',
+    chipFill: '#16304a',
+    chipStroke: '#8e7440',
+    chipText: '#e4c878',
+    chipTextStrong: '#e8c877',
+    divider: '#2a4a66',
+    dividerAccent: '#2b7fb0',
+    badgeFill: '#102740',
+    qrFrame: '#0b2740',
+    qrInner: '#9ff4ff',
+    qrPaper: '#f4f7f9',
+    qrBtnText: '#081000',
+    dot: '#d8b45a',
+    skillDot: '#d8b45a',
+  },
+  light: {
+    title: '#1f2937',
+    summary: '#5b6472',
+    body: '#374151',
+    skill: '#414b5a',
+    detail: '#4b5563',
+    muted: '#6b7280',
+    gold: '#b2861f',
+    chipFill: '#f7f3e8',
+    chipStroke: '#d8bd7a',
+    chipText: '#7a5c14',
+    chipTextStrong: '#6f5210',
+    divider: '#e5e8ec',
+    dividerAccent: '#c9a44c',
+    badgeFill: '#f7f3e8',
+    qrFrame: '#ffffff',
+    qrInner: '#d8bd7a',
+    qrPaper: '#ffffff',
+    qrBtnText: '#2b2008',
+    dot: '#b2861f',
+    skillDot: '#c9a44c',
+  },
+}
+
+function buildResumeSvg(resume: ResumePayload, avatar: string, qr: string, assets: ResumeAssets, theme: ResumeTheme = 'dark') {
+  const t = RESUME_THEMES[theme]
+  const isLight = theme === 'light'
+  const worksTitleShift = isLight ? 0 : -2
+  const qrShift = isLight ? 0 : -24
+  const name = String(resume.name || '个人简历')
+  const jobTitle = String(resume.jobTitle || '')
+  const summaryLines = wrapLines(resume.summary, 34).slice(0, 3)
+  const basicRows = (resume.basicInfo || []).slice(0, 6).filter((row) => row?.label || row?.value)
+  const contact = resume.contact || {}
+  const skills = (resume.skills || []).slice(0, 6).filter(Boolean)
+  const careers = (resume.careers || []).slice(0, 3).filter(Boolean)
+
+  const iconPaths: Record<string, string> = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+    phone: '<path d="M20.5 16.4v2.7a2 2 0 0 1-2.2 2 17 17 0 0 1-7.4-2.6 15 15 0 0 1-4.6-4.6A17 17 0 0 1 3.6 6.5a2 2 0 0 1 2-2.2h2.7a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.45 2.1L9 11.6a13 13 0 0 0 5 5l1.1-1.1a2 2 0 0 1 2.1-.45c.8.3 1.6.5 2.5.6a2 2 0 0 1 1.8 1.75Z"/>',
+    mail: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/>',
+    layers: '<path d="m12 2.8 9 4.8-9 4.8-9-4.8 9-4.8Z"/><path d="m3 12.4 9 4.8 9-4.8"/><path d="m3 17 9 4.8 9-4.8"/>',
+    briefcase: '<rect x="2.5" y="7" width="19" height="13.5" rx="2"/><path d="M8.5 7V5.2A2.2 2.2 0 0 1 10.7 3h2.6a2.2 2.2 0 0 1 2.2 2.2V7"/><path d="M2.5 12.5h19"/>',
+  }
+  const icon = (type: keyof typeof iconPaths, x: number, y: number, size: number, opacity = 1) => {
+    const path = iconPaths[type]
+    if (!path) return ''
+    const scale = (size / 24).toFixed(4)
+    return `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${t.gold}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}">${path}</g>`
+  }
+  // 深浅是两套独立样式：模板底图已自带分隔线，深色版不再叠加代码绘制的横线；浅色版保留自己的排版线。
+  const rule = (x1: number, y1: number, x2: number, y2: number, stroke = t.divider, width = 1) =>
+    isLight
+      ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" />`
+      : ''
+
+  const skillsY = 320
+  const skillRows = skills.map((skill) => wrapLines(skill, 34).slice(0, 2))
+  let skillCursor = 360
+  const skillMarkup = skillRows.map((lines) => {
+    const safeLines = lines.length ? lines : ['']
+    const markup = `
+      <circle cx="370" cy="${skillCursor - 5}" r="3" fill="${t.skillDot}" />
+      ${svgTextLines(safeLines, 386, skillCursor, 19, 14.5, t.skill)}`
+    skillCursor += safeLines.length * 19 + 6
+    return markup
+  }).join('')
+
+  const careerYs = [688, 888, 1071]
+  const careerMarkup = careers.map((career, index) => {
+    const careerCursor = careerYs[index] ?? careerYs[careerYs.length - 1]! + (index - careerYs.length + 1) * 190
+    const details = (career.details || []).slice(0, 5).filter(Boolean)
+    return `
+      <rect x="350" y="${careerCursor - 28}" width="128" height="28" rx="14" fill="${t.chipFill}" stroke="${t.chipStroke}" />
+      <text x="414" y="${careerCursor - 9}" font-size="13" fill="${t.chipText}" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(career.time)}</text>
+      <text x="540" y="${careerCursor}" font-size="19" font-weight="700" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(shorten(career.company, 14))}</text>
+      <rect x="880" y="${careerCursor - 28}" width="80" height="28" rx="14" fill="${t.chipFill}" stroke="${t.chipStroke}" />
+      <text x="920" y="${careerCursor - 9}" font-size="12" fill="${t.chipText}" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(career.role)}</text>
+      ${details.map((detail, detailIndex) => `
+        <circle cx="543" cy="${careerCursor + 27 + detailIndex * 22 - 4}" r="3" fill="${t.dot}" />
+        <text x="558" y="${careerCursor + 27 + detailIndex * 22}" font-size="12" fill="${t.detail}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(shorten(detail, 34))}</text>
+      `).join('')}`
+  }).join('')
+
+  const basicMarkup = basicRows.map((row, index) => {
+    const y = 430 + index * 40
+    return `
+      <text x="64" y="${y}" font-size="15" fill="${t.muted}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(row.label)}：</text>
+      <text x="158" y="${y}" font-size="15" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(row.value)}</text>
+      ${rule(62, y + 12, 300, y + 12)}`
+  }).join('')
+
+  const lightBackdrop = `
+    <rect x="0" y="0" width="1000" height="1400" fill="url(#paper)" />
+    <rect x="20" y="20" width="960" height="1360" rx="14" fill="none" stroke="#e3e6ea" stroke-width="1.5" />
+    <rect x="26" y="346" width="292" height="270" rx="12" fill="#ffffff" stroke="#e5e8ec" stroke-width="1.5" />
+    <rect x="26" y="690" width="292" height="168" rx="12" fill="#ffffff" stroke="#e5e8ec" stroke-width="1.5" />
+    <rect x="26" y="884" width="292" height="352" rx="12" fill="#ffffff" stroke="#e5e8ec" stroke-width="1.5" />
+    <rect x="338" y="250" width="632" height="316" rx="12" fill="#ffffff" stroke="#e5e8ec" stroke-width="1.5" />
+    <rect x="338" y="598" width="632" height="628" rx="12" fill="#ffffff" stroke="#e5e8ec" stroke-width="1.5" />
+    <circle cx="157" cy="173" r="112" fill="none" stroke="url(#gold)" stroke-width="2.5" />
+  `
+  const lightTimeline = `
+    <line x1="508" y1="688" x2="508" y2="1130" stroke="#dfe3e8" stroke-width="2" />
+    ${careerYs.map((cy) => `<circle cx="508" cy="${cy}" r="8" fill="url(#gold)" stroke="#ffffff" stroke-width="3" />`).join('')}
+  `
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#f4df9a" />
+        <stop offset="0.5" stop-color="#c9a44c" />
+        <stop offset="1" stop-color="#8c6c2e" />
+      </linearGradient>
+      <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#9ff4ff" />
+        <stop offset="0.5" stop-color="#22b6e8" />
+        <stop offset="1" stop-color="#0b5f9c" />
+      </linearGradient>
+      <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffffff" />
+        <stop offset="1" stop-color="#fafbfc" />
+      </linearGradient>
+      <clipPath id="avatarClip"><circle cx="157" cy="173" r="104" /></clipPath>
+    </defs>
+
+    ${isLight ? lightBackdrop : `${assets.template ? `<image href="${assets.template}" x="0" y="0" width="1000" height="1400" preserveAspectRatio="none" />` : ''}`}
+    ${isLight ? lightTimeline : ''}
+
+    ${avatar ? `<image href="${avatar}" x="53" y="69" width="208" height="208" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)" />` : ''}
+
+    <text x="360" y="100" font-size="58" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(name)}</text>
+    <line x1="556" y1="52" x2="556" y2="116" stroke="#c9a44c" stroke-width="2" opacity="0.85" />
+    <rect x="640" y="54" width="292" height="46" rx="23" fill="${t.badgeFill}" stroke="#c9a44c" stroke-width="1.5" />
+    <text x="786" y="84" font-size="19" fill="${t.chipTextStrong}" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">求职岗位：${escapeXml(jobTitle)}</text>
+    ${svgTextLines(summaryLines, 372, 158, 27, 16.5, t.summary)}
+    ${rule(360, 270, 960, 270, t.divider, 2)}
+
+    ${icon('user', 40, 363, 28)}
+    <text x="82" y="385" font-size="23" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">基础信息</text>
+    ${rule(62, 389, 300, 389, '#2a4a66')}
+    ${basicMarkup}
+
+    ${icon('phone', 40, 692, 28)}
+    <text x="82" y="714" font-size="23" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">联系方式</text>
+    ${rule(62, 718, 300, 718)}
+    ${icon('phone', 62, 776, 20, 0.9)}
+    <text x="94" y="796" font-size="17" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.phone)}</text>
+    ${icon('mail', 62, 816, 20, 0.9)}
+    <text x="94" y="836" font-size="16" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.email)}</text>
+
+    ${icon('layers', 40, 902 + worksTitleShift, 28)}
+    <text x="82" y="${924 + worksTitleShift}" font-size="23" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">作品展示</text>
+    ${rule(62, 928 + worksTitleShift, 300, 928 + worksTitleShift)}
+    <rect x="58" y="${986 + qrShift}" width="184" height="184" rx="22" fill="${t.qrFrame}" stroke="url(#gold)" stroke-width="3" />
+    <rect x="64" y="${992 + qrShift}" width="172" height="172" rx="18" fill="none" stroke="${t.qrInner}" stroke-width="1" opacity="0.55" />
+    <rect x="72" y="${1000 + qrShift}" width="156" height="156" rx="12" fill="${t.qrPaper}" />
+    ${qr ? `<image href="${qr}" x="72" y="${1000 + qrShift}" width="156" height="156" preserveAspectRatio="xMidYMid meet" />` : ''}
+    <rect x="52" y="1176" width="196" height="38" rx="19" fill="url(#gold)" />
+    <text x="150" y="1202" font-size="15" font-weight="700" fill="${t.qrBtnText}" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(resume.qrLabel || '扫码查看作品集')} ›</text>
+
+    ${icon('layers', 348, 253, 30)}
+    <text x="390" y="281" font-size="28" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">专业技能</text>
+    ${rule(520, 271, 960, 271, t.dividerAccent, 2.5)}
+    ${skillMarkup}
+
+    ${icon('briefcase', 348, 594, 30)}
+    <text x="390" y="622" font-size="28" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">工作经历</text>
+    ${rule(520, 609, 960, 609, t.dividerAccent, 2.5)}
+    ${careerMarkup}
+  </svg>`
+}
+
+async function renderResumeSet(resume: ResumePayload, theme: ResumeTheme, assets: ResumeAssets) {
+  const sharp = (await import('sharp')).default
+  const assetBg = theme === 'light' ? '#ffffff' : '#0a1b2c'
+  const [avatar, qr] = await Promise.all([
+    resumeAsset(resume.avatar || '', 220, 'cover', assetBg),
+    resumeAsset(resume.qr || '', 220, 'contain', assetBg),
+  ])
+  const png = await sharp(Buffer.from(buildResumeSvg(resume, avatar, qr, assets, theme)))
+    .png()
+    .toBuffer()
+
+  const { jsPDF } = await import('jspdf')
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4', compress: true })
+  pdf.setProperties({
+    title: `${resume.name || '个人简历'} · 个人简历${theme === 'light' ? '（浅色）' : ''}`,
+    subject: 'UI/UX 设计师个人简历',
+    author: 'XWT',
+  })
+  pdf.addImage(`data:image/png;base64,${png.toString('base64')}`, 'PNG', 0, 0, 595.28, 841.89)
+  return { png, pdf: Buffer.from(pdf.output('arraybuffer')) }
+}
+
+export async function generateResumeFiles() {
+  const data = await readData()
+  const resume = (data.resume || {}) as ResumePayload
+  const [template, icons] = await Promise.all([
+    resumeAssetData('/resume-elements/template.png', 1000, 1400),
+    resumeIconSet(),
+  ])
+  const assets: ResumeAssets = { template, icons }
+
+  const [dark, light] = await Promise.all([
+    renderResumeSet(resume, 'dark', assets),
+    renderResumeSet(resume, 'light', assets),
+  ])
+
+  await fs.mkdir(FILES_DIR, { recursive: true })
+  await Promise.all([
+    fs.writeFile(path.join(FILES_DIR, 'resume.png'), dark.png),
+    fs.writeFile(path.join(FILES_DIR, 'resume.pdf'), dark.pdf),
+    fs.writeFile(path.join(FILES_DIR, 'resume-light.png'), light.png),
+    fs.writeFile(path.join(FILES_DIR, 'resume-light.pdf'), light.pdf),
+  ])
+
+  return {
+    png: '/files/resume.png',
+    pdf: '/files/resume.pdf',
+    lightPng: '/files/resume-light.png',
+    lightPdf: '/files/resume-light.pdf',
+  }
 }
 
 const middleware: Connect.NextHandleFunction = async (req, res, next) => {
@@ -495,6 +977,11 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
       return send(res, 200, { ok: true, ...result })
     }
 
+    if (pathname === '/api/resume/render' && req.method === 'POST') {
+      const files = await generateResumeFiles()
+      return send(res, 200, { ok: true, files: Object.values(files) })
+    }
+
     // 后台只拉线上数量：令牌保存在服务端环境变量，不下发到浏览器
     if (pathname === '/api/visits/online' && req.method === 'GET') {
       if (!VISITS_TOKEN) {
@@ -539,6 +1026,7 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
     if (pathname === '/api/content/reset' && req.method === 'POST') {
       const fresh = JSON.parse(await fs.readFile(DEFAULT_FILE, 'utf8'))
       await writeData(fresh)
+      if (fresh.resume) await generateResumeFiles()
       return send(res, 200, { ok: true, message: '已恢复默认内容' })
     }
 
@@ -550,7 +1038,9 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
       if (!('value' in payload)) return send(res, 400, { error: '缺少 value 字段' })
       const data = await readData()
       data[section] = payload.value
+      if (section === 'resume') syncResumeToSite(data)
       await writeData(data)
+      if (section === 'resume') await generateResumeFiles()
       return send(res, 200, { ok: true, section, savedAt: new Date().toISOString() })
     }
 

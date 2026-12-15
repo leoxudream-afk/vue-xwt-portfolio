@@ -31,6 +31,11 @@ const filledStats = computed(() => statsDraft.value.filter((s) => s.label.trim()
 const unitOptions = computed(() => [...new Set(statsDraft.value.map((s) => s.unit).filter(Boolean))])
 const contactFilled = computed(() => [contactDraft.phone, contactDraft.wechat, contactDraft.email].filter(Boolean).length)
 
+// 工作年限由个人简历同步，此处只读展示
+function isSyncedStat(stat: Stat) {
+  return stat.label.includes('设计经验') || stat.label.includes('工作经验')
+}
+
 function resetDrafts() {
   statsDraft.value = JSON.parse(JSON.stringify(content.value?.stats || []))
   tagsDraft.value = [...(content.value?.tags || [])]
@@ -50,8 +55,13 @@ async function saveTags() {
 }
 
 async function saveContact() {
-  const ok = await store.save('contactInfo', { ...contactDraft })
-  ok ? ElMessage.success('联系方式已保存') : ElMessage.error(store.state.error || '保存失败')
+  // 电话与邮箱来自个人简历同步，此处只保存微信号，保留其当前值
+  const ok = await store.save('contactInfo', {
+    phone: contactDraft.phone,
+    email: contactDraft.email,
+    wechat: contactDraft.wechat,
+  })
+  ok ? ElMessage.success('微信号已保存') : ElMessage.error(store.state.error || '保存失败')
 }
 
 function addTag() {
@@ -121,26 +131,33 @@ onMounted(async () => {
         </div>
         <div class="panel-body">
           <div class="stat-rows">
-            <div v-for="(stat, index) in statsDraft" :key="index" class="stat-row">
+            <div
+              v-for="(stat, index) in statsDraft"
+              :key="index"
+              class="stat-row"
+              :class="{ 'stat-synced': isSyncedStat(stat) }"
+            >
               <span class="row-index mono">{{ String(index + 1).padStart(2, '0') }}</span>
               <div class="field narrow">
                 <label class="field-label">数值</label>
-                <el-input v-model.number="stat.num" type="number" />
+                <el-input v-model.number="stat.num" type="number" :disabled="isSyncedStat(stat)" />
               </div>
               <div class="field narrow">
                 <label class="field-label">单位</label>
-                <el-select v-model="stat.unit" filterable allow-create default-first-option placeholder="年+" class="full-width">
+                <el-select v-model="stat.unit" filterable allow-create default-first-option placeholder="年+" class="full-width" :disabled="isSyncedStat(stat)">
                   <el-option v-for="unit in unitOptions" :key="unit" :label="unit" :value="unit" />
                 </el-select>
               </div>
               <div class="field grow">
                 <label class="field-label">说明</label>
-                <el-input v-model="stat.label" placeholder="UI/UX设计经验" />
+                <el-input v-model="stat.label" placeholder="UI/UX设计经验" :disabled="isSyncedStat(stat)" />
               </div>
-              <button class="remove" title="删除" @click="statsDraft.splice(index, 1)"><X :size="16" /></button>
+              <span v-if="isSyncedStat(stat)" class="sync-chip" title="来自个人简历的工作年限">同步</span>
+              <button v-else class="remove" title="删除" @click="statsDraft.splice(index, 1)"><X :size="16" /></button>
             </div>
             <div v-if="!statsDraft.length" class="empty-hint">暂无数据亮点，点击下方按钮添加</div>
           </div>
+          <p class="synced-hint"><Info :size="13" /> 标记「同步」的项来自个人简历，请在简历页修改工作年限。</p>
           <button class="add-row" @click="statsDraft.push({ num: 0, unit: '', label: '' })">
             <Plus :size="15" /> 添加数据亮点
           </button>
@@ -200,25 +217,26 @@ onMounted(async () => {
     <div v-else class="tab-panel" role="tabpanel">
       <section class="panel editor-panel">
         <div class="panel-head">
-          <div><h2 class="panel-title">编辑联系方式</h2><p class="panel-subtitle">首页联系板块展示的信息</p></div>
+          <div><h2 class="panel-title">联系方式</h2><p class="panel-subtitle">首页联系板块展示的信息</p></div>
           <button class="el-button el-button--primary el-button--small" :disabled="store.state.saving" @click="saveContact">
-            <Save :size="14" /> 保存
+            <Save :size="14" /> 保存微信
           </button>
         </div>
         <div class="panel-body contact-grid">
           <div class="field">
-            <label class="field-label"><Phone :size="13" /> 手机号</label>
-            <el-input v-model="contactDraft.phone" placeholder="18200000000" />
+            <label class="field-label"><Phone :size="13" /> 手机号 <span class="sync-inline">来自个人简历</span></label>
+            <el-input :model-value="contactDraft.phone" readonly class="readonly-input" />
           </div>
           <div class="field">
             <label class="field-label"><MessageCircle :size="13" /> 微信号</label>
             <el-input v-model="contactDraft.wechat" placeholder="微信号" />
           </div>
           <div class="field">
-            <label class="field-label"><Mail :size="13" /> 邮箱</label>
-            <el-input v-model="contactDraft.email" placeholder="name@example.com" />
+            <label class="field-label"><Mail :size="13" /> 邮箱 <span class="sync-inline">来自个人简历</span></label>
+            <el-input :model-value="contactDraft.email" readonly class="readonly-input" />
           </div>
         </div>
+        <p class="synced-hint contact-hint"><Info :size="13" /> 手机号与邮箱由个人简历同步，只在此处维护微信号。</p>
       </section>
 
       <section class="panel preview-panel">
@@ -309,6 +327,13 @@ onMounted(async () => {
 .field-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
 .remove { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
 .remove:hover { border-color: rgba(255, 100, 112, 0.5); color: var(--danger); }
+.stat-synced .field-label { color: var(--accent); }
+.sync-chip { display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 10px; border: 1px solid var(--accent-line); border-radius: 20px; background: var(--accent-soft); color: var(--accent); font-size: 10px; }
+.sync-inline { margin-left: 4px; padding: 1px 6px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 400; }
+.synced-hint { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; color: var(--faint); font-size: 11px; }
+.synced-hint svg { flex: none; color: var(--accent); }
+.contact-hint { margin-top: 14px; }
+.readonly-input :deep(.el-input__wrapper) { background: rgba(255, 255, 255, 0.03); box-shadow: none inset; }
 .add-row { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 9px 14px; border: 1px dashed var(--line-strong); border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: border-color 0.18s, color 0.18s; }
 .add-row:hover { border-color: var(--accent); color: var(--accent); }
 .empty-hint { padding: 20px; color: var(--faint); font-size: 12px; text-align: center; }

@@ -12,6 +12,7 @@ import {
   UserRound,
   Images,
   Image,
+  FileText,
   Layers3,
   Settings2,
 } from '@lucide/vue'
@@ -46,6 +47,12 @@ const routes: RouteRecordRaw[] = [
     name: 'profile',
     component: () => import('./views/Profile.vue'),
     meta: { title: '个人档案', eyebrow: 'Profile', icon: UserRound, group: '站点信息' },
+  },
+  {
+    path: '/resume',
+    name: 'resume',
+    component: () => import('./views/Resume.vue'),
+    meta: { title: '个人简历', eyebrow: 'Resume', icon: FileText, group: '站点信息' },
   },
   {
     path: '/assets',
@@ -102,7 +109,7 @@ const routes: RouteRecordRaw[] = [
 export const navGroups = [
   { label: '工作台', routes: ['dashboard'] },
   { label: '内容管理', routes: ['works', 'collections', 'annual'] },
-  { label: '站点信息', routes: ['profile', 'assets', 'categories', 'entries', 'strengths', 'career'] },
+  { label: '站点信息', routes: ['profile', 'resume', 'assets', 'categories', 'entries', 'strengths', 'career'] },
   { label: '系统', routes: ['media', 'settings'] },
 ]
 
