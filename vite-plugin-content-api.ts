@@ -664,6 +664,7 @@ function buildResumeSvg(resume: ResumePayload, avatar: string, qr: string, asset
   const isLight = theme === 'light'
   const worksTitleShift = isLight ? 0 : -2
   const qrShift = isLight ? 0 : -24
+  const contactShift = isLight ? 0 : -16
   const name = String(resume.name || '个人简历')
   const jobTitle = String(resume.jobTitle || '')
   const summaryLines = wrapLines(resume.summary, 34).slice(0, 3)
@@ -781,10 +782,10 @@ function buildResumeSvg(resume: ResumePayload, avatar: string, qr: string, asset
     ${icon('phone', 40, 692, 28)}
     <text x="82" y="714" font-size="23" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">联系方式</text>
     ${rule(62, 718, 300, 718)}
-    ${icon('phone', 62, 776, 20, 0.9)}
-    <text x="94" y="796" font-size="17" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.phone)}</text>
-    ${icon('mail', 62, 816, 20, 0.9)}
-    <text x="94" y="836" font-size="16" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.email)}</text>
+    ${icon('phone', 62, 776 + contactShift, 20, 0.9)}
+    <text x="94" y="${796 + contactShift}" font-size="17" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.phone)}</text>
+    ${icon('mail', 62, 816 + contactShift, 20, 0.9)}
+    <text x="94" y="${836 + contactShift}" font-size="16" fill="${t.body}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">${escapeXml(contact.email)}</text>
 
     ${icon('layers', 40, 902 + worksTitleShift, 28)}
     <text x="82" y="${924 + worksTitleShift}" font-size="23" font-weight="700" fill="${t.title}" font-family="'PingFang SC','Microsoft YaHei',sans-serif">作品展示</text>

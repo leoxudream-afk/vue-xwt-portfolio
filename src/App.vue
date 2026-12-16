@@ -51,7 +51,7 @@ const BASE_TITLE = 'XWT · 政企数字化 UI/UX 作品集'
 const categoryId = ref('')
 const detailType = ref('')
 const detailId = ref('')
-const validCategoryIds = new Set(workCategories.map((item) => item.id))
+const validCategoryIds = new Set(workCategories.filter((item) => item.visible !== false).map((item) => item.id))
 const syncRoute = () => {
   const workMatch = window.location.hash.match(/^#\/work\/(\d+)$/)
   const collectionMatch = window.location.hash.match(/^#\/collection\/([a-z0-9-]+)$/)

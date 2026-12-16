@@ -77,7 +77,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { personalWorks } from '../data/portfolio.js'
+import { personalWorks, workCategories } from '../data/portfolio.js'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import { smoothScroll } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
@@ -91,7 +91,10 @@ function fallbackToOriginal(event) {
 }
 
 // 优先展示的入口排到最前，并作为默认选中项
-const works = [...personalWorks].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+const visibleCategoryIds = new Set(workCategories.filter((item) => item.visible !== false).map((item) => item.id))
+const works = [...personalWorks]
+  .filter((item) => visibleCategoryIds.has(item.category))
+  .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
 const activeId = ref(works[0]?.id ?? '')
 const track = ref(null)
 const current = ref(0)

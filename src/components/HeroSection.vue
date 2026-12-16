@@ -354,6 +354,7 @@ onUnmounted(() => {
   position: absolute;
   bottom: clamp(24px, 2.7vh, 36px);
   left: 0;
+  perspective: 1200px;
 }
 .work-gallery:active {
   cursor: grabbing;
@@ -366,23 +367,66 @@ onUnmounted(() => {
 }
 .work-card {
   position: relative;
+  isolation: isolate;
   flex-shrink: 0;
   width: var(--card-width);
   border-radius: clamp(10px, 1vw, 14px);
-  overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, opacity 0.35s;
   cursor: pointer;
+  opacity: 0.9;
   background: var(--surface-2);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.42),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: rotateY(-3deg) rotateX(1.5deg) translateZ(0);
+  transform-style: preserve-3d;
+}
+.work-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px -8px -10px 8px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(14px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+.work-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -20px 34px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
 }
 .work-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transform: translateY(-10px) rotateY(0deg) rotateX(0deg) translateZ(26px) scale(1.015);
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.55),
+    0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.work-card:hover::before {
+  opacity: 0.8;
+  transform: translateY(10px) scale(0.97);
 }
 .card-media {
+  position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  border-radius: clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px) 0 0;
   background: var(--surface-2);
+}
+.card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), transparent 38%, rgba(0, 0, 0, 0.16));
+  pointer-events: none;
 }
 .work-card img {
   width: 100%;
@@ -401,6 +445,7 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 8px;
   padding: 9px 11px;
+  border-radius: 0 0 clamp(10px, 1vw, 14px) clamp(10px, 1vw, 14px);
   background: var(--surface-2);
   color: #fff;
   border-top: 1px solid rgba(255, 255, 255, 0.07);

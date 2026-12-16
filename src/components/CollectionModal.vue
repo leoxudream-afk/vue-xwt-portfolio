@@ -1,9 +1,9 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { X, ArrowUp, Link2, Check, ExternalLink, Download, ArrowUpRight } from '@lucide/vue'
+import { X, ArrowUp, Link2, Check, ExternalLink, Download } from '@lucide/vue'
 import { smoothScroll } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
-import { galleryWorks, portfolioCollections } from '../data/portfolio.js'
+import { portfolioCollections } from '../data/portfolio.js'
 import { getAccessCodes, downloadCollectionPdf } from '../utils/portfolio-pdf.js'
 
 const props = defineProps({
@@ -29,9 +29,6 @@ function fallbackToOriginal(event) {
   el.srcset = ''
   el.src = el.dataset.original || el.src
 }
-
-const visibleWorks = galleryWorks.filter((item) => item.visible !== false)
-const relatedWorks = computed(() => visibleWorks.slice(0, 2))
 
 async function copyLink() {
   try {
@@ -181,39 +178,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </template>
       </div>
 
-      <section class="related-section">
-        <header class="related-head">
-          <p>NEXT PROJECTS</p>
-          <h2>继续看后面两个项目</h2>
-        </header>
-        <div class="related-grid">
-          <a
-            v-for="item in relatedWorks"
-            :key="item.id"
-            :href="`#/work/${item.id}`"
-            class="related-card"
-          >
-            <div class="related-thumb">
-              <img
-                :src="imgSrc(item.img)"
-                :srcset="imgSrcSet(item.img)"
-                sizes="(max-width: 768px) 94vw, 560px"
-                :data-original="item.img"
-                :alt="`${item.title}项目封面`"
-                loading="lazy"
-                decoding="async"
-                @error="fallbackToOriginal"
-              />
-            </div>
-            <div class="related-copy">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.year }} · {{ item.org || item.role || '项目详情' }}</span>
-            </div>
-            <ArrowUpRight :size="18" class="related-arrow" />
-          </a>
-        </div>
-      </section>
-
       <footer class="zc-footer">
         <span>UI DESIGN BY XWT</span>
         <span>{{ view.titleEn }} · {{ view.year }}</span>
@@ -277,9 +241,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .zc-page {
   position: relative;
   min-height: 100vh;
+  padding-top: 0;
   overflow: hidden;
-  background: #06080b;
-  color: #fff;
+  background: var(--bg-dark);
+  color: var(--text-main);
 }
 .zc-backdrop {
   position: fixed;
@@ -300,18 +265,20 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   pointer-events: none;
 }
 .zc-topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 20;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 56px;
-  padding: 0 clamp(16px, 4vw, 48px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(6, 8, 11, 0.78);
-  backdrop-filter: blur(14px);
+  height: var(--nav-height);
+  padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
+  border-bottom: 1px solid var(--border-weak);
+  background: rgba(3, 8, 18, 0.72);
+  backdrop-filter: blur(20px);
 }
 .zc-back {
   color: rgba(255, 255, 255, 0.68);
@@ -319,11 +286,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   text-decoration: none;
 }
 .zc-back:hover {
-  color: #c8ff00;
+  color: var(--accent-fg);
 }
 .zc-top-title {
   overflow: hidden;
   max-width: 50%;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -340,10 +308,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--card-border);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.75);
+  background: var(--surface-2);
+  color: var(--text-main);
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
@@ -352,9 +320,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 }
 .zc-icon:hover,
 .zc-top:hover {
-  border-color: #c8ff00;
-  background: rgba(200, 255, 0, 0.12);
-  color: #c8ff00;
+  border-color: var(--accent-fg);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 .zc-wrap {
   position: relative;
@@ -365,33 +333,37 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px)) 80px;
 }
 .zc-intro {
-  padding: 54px 0 30px;
+  padding: clamp(40px, 6vw, 82px) 0 30px;
 }
 .zc-kicker {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
-  color: #c8ff00;
+  color: var(--accent-fg);
   font-family: var(--mono, monospace);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 .zc-featured {
   padding: 3px 8px;
-  border: 1px solid rgba(200, 255, 0, 0.4);
+  border: 1px solid var(--accent-border);
   border-radius: 99px;
-  background: rgba(200, 255, 0, 0.1);
+  background: var(--accent-soft);
   font-size: 9px;
   letter-spacing: 0.1em;
 }
 .zc-intro h1 {
   margin: 0 0 16px;
-  font-size: clamp(34px, 5vw, 62px);
-  line-height: 1.1;
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
 }
 .zc-line {
-  max-width: 760px;
+  width: 100%;
+  max-width: none;
   margin: 0 0 12px;
   font-size: 14px;
   line-height: 1.9;
@@ -414,16 +386,19 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   font-size: 10px;
 }
 .zc-hero {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-radius: 4px;
-  background: #111;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+  background: transparent;
 }
 .zc-hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
 }
 .zc-media-list {
   display: flex;
@@ -434,14 +409,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 .zc-media {
   display: block;
   width: 100%;
-  border-radius: 3px;
+  border-radius: 10px;
   background: #111;
 }
 .zc-pdf {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
+  border: 1px solid var(--border-weak);
+  border-radius: 10px;
   background: #fff;
 }
 .zc-pdf iframe {
@@ -459,78 +434,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   gap: 6px;
   padding: 8px 13px;
   border-radius: 99px;
-  background: #c8ff00;
+  background: var(--accent-fg);
   color: #081000;
   font-size: 11px;
   font-weight: 600;
-}
-.related-section {
-  margin-top: 72px;
-  padding-top: 34px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.related-head p {
-  margin: 0 0 8px;
-  color: #c8ff00;
-  font-family: var(--mono, monospace);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.related-head h2 {
-  margin: 0 0 24px;
-  font-size: 22px;
-}
-.related-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.related-card {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 16px;
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #fff;
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.related-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(200, 255, 0, 0.5);
-}
-.related-thumb {
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  background: #111;
-}
-.related-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.related-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-}
-.related-copy strong {
-  overflow: hidden;
-  font-size: 14px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.related-copy span {
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 11px;
-}
-.related-arrow {
-  color: #c8ff00;
 }
 .zc-download-mask {
   position: fixed;
@@ -577,8 +484,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   height: 44px;
   margin: 0 auto 14px;
   border-radius: 12px;
-  background: rgba(200, 255, 0, 0.12);
-  color: #c8ff00;
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 .zc-download-dialog h2 {
   margin: 0 0 8px;
@@ -611,7 +518,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   text-align: center;
 }
 .zc-code-input:focus {
-  border-color: #c8ff00;
+  border-color: var(--accent-fg);
 }
 .zc-code-error {
   margin: 10px 0 0;
@@ -625,7 +532,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 12px;
   border: 0;
   border-radius: 9px;
-  background: #c8ff00;
+  background: var(--accent-fg);
   color: #081000;
   font-size: 13px;
   font-weight: 700;
@@ -647,9 +554,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   justify-content: space-between;
   gap: 16px;
   margin-top: 64px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.35);
+  padding-top: 24px;
+  border-top: 1px solid var(--border-weak);
+  color: var(--text-weak);
   font-family: var(--mono, monospace);
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -670,10 +577,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   text-align: center;
 }
 .zc-empty a {
-  color: #c8ff00;
+  color: var(--accent-fg);
   font-size: 13px;
 }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .zc-intro {
     padding-top: 34px;
   }
@@ -684,8 +591,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     right: 12px;
     bottom: 18px;
   }
-  .related-grid {
-    grid-template-columns: 1fr;
+}
+@media (max-width: 600px) {
+  .zc-top-title {
+    display: none;
   }
 }
 </style>

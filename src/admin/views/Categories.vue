@@ -31,7 +31,7 @@ const drawer = ref(false)
 const editingId = ref('')
 const capabilitiesText = ref('')
 const draft = reactive<Category>({
-  id: '', no: '', badge: '', title: '', titleEn: '', slogan: '', intro: '', cover: '', works: [], capabilities: [],
+  id: '', no: '', badge: '', title: '', titleEn: '', slogan: '', intro: '', cover: '', works: [], capabilities: [], visible: true,
 })
 const badgeOptions = computed(() => {
   const all = [
@@ -42,12 +42,19 @@ const badgeOptions = computed(() => {
   return [...new Set(all.filter(Boolean))]
 })
 
+function generateCategoryId() {
+  const used = new Set(categories.value.map((item) => item.id))
+  let index = 1
+  while (used.has(`category-${String(index).padStart(2, '0')}`)) index += 1
+  return `category-${String(index).padStart(2, '0')}`
+}
+
 function openCreate() {
   editingId.value = ''
   const maxNo = categories.value.reduce((max, item) => Math.max(max, Number(item.no) || 0), 0)
   Object.assign(draft, {
-    id: '', no: String(maxNo + 1).padStart(2, '0'), badge: '', title: '',
-    titleEn: '', slogan: '', intro: '', cover: '/images/', works: [], capabilities: [],
+    id: generateCategoryId(), no: String(maxNo + 1).padStart(2, '0'), badge: '', title: '',
+    titleEn: '', slogan: '', intro: '', cover: '/images/', works: [], capabilities: [], visible: true,
   })
   capabilitiesText.value = ''
   drawer.value = true
@@ -56,6 +63,7 @@ function openCreate() {
 function openEdit(category: Category) {
   editingId.value = category.id
   Object.assign(draft, JSON.parse(JSON.stringify(category)))
+  draft.visible = category.visible !== false
   capabilitiesText.value = category.capabilities.join('\n')
   drawer.value = true
 }
@@ -100,6 +108,15 @@ async function remove(category: Category) {
   const ok = await store.save('workCategories', categories.value.filter((item) => item.id !== category.id))
   if (ok) ElMessage.success('栏目已删除')
   else ElMessage.error(store.state.error || '删除失败')
+}
+
+async function toggleVisible(category: Category, value: boolean) {
+  const next = categories.value.map((item) =>
+    item.id === category.id ? { ...item, visible: value } : item,
+  )
+  const ok = await store.save('workCategories', next)
+  if (ok) ElMessage.success(`「${category.title}」已${value ? '显示' : '隐藏'}`)
+  else ElMessage.error(store.state.error || '保存失败')
 }
 
 onMounted(() => store.load())
@@ -184,6 +201,14 @@ onMounted(() => store.load())
               <div class="chip-list"><span v-for="item in row.capabilities.slice(0, 2)" :key="item" class="chip">{{ item }}</span></div>
             </template>
           </el-table-column>
+          <el-table-column label="展示" width="90" align="center">
+            <template #default="{ row }">
+              <el-switch
+                :model-value="row.visible !== false"
+                @change="toggleVisible(row, $event)"
+              />
+            </template>
+          </el-table-column>
           <el-table-column label="操作" width="110" align="right">
             <template #default="{ row }">
               <div class="row-actions">
@@ -201,12 +226,17 @@ onMounted(() => store.load())
       <div class="field-grid">
         <div>
           <label class="field-label">栏目 ID *</label>
-          <el-input v-model="draft.id" :disabled="!!editingId" placeholder="admin" />
-          <div class="field-hint">仅小写字母、数字和连字符；对应前台路径 #/works/{id}，创建后不可修改。</div>
+          <el-input v-model="draft.id" disabled placeholder="自动生成" />
+          <div class="field-hint">新建时自动生成，仅小写字母、数字和连字符；对应前台路径 #/works/{id}，创建后不可修改。</div>
         </div>
         <div>
           <label class="field-label">编号</label>
           <el-input v-model="draft.no" placeholder="01" />
+        </div>
+        <div class="field-full">
+          <label class="field-label">前台展示</label>
+          <el-switch v-model="draft.visible" active-text="显示" inactive-text="隐藏" />
+          <div class="field-hint">关闭后首页入口与栏目页将不再展示该栏目。</div>
         </div>
         <div>
           <label class="field-label">中文名称 *</label>

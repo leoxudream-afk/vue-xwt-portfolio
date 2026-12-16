@@ -29,60 +29,6 @@
       </nav>
     </header>
 
-    <!-- 栏目 Hero（作品集栏目不用，直接用内容区标题） -->
-    <section
-      v-if="!isCollection"
-      class="cat-hero"
-    >
-      <div
-        class="cat-hero-bg"
-        :style="{ backgroundImage: `url(${category.cover})` }"
-      ></div>
-      <div class="cat-hero-shade"></div>
-
-      <div class="cat-hero-inner">
-        <p class="cat-eyebrow">
-          <span>COLLECTION {{ category.no }}</span>
-          <span class="eyebrow-line"></span>
-          <span>{{ category.badge }}</span>
-        </p>
-        <h1 class="cat-title">{{ category.title }}</h1>
-        <p class="cat-title-en">{{ category.titleEn }}</p>
-        <p class="cat-slogan">{{ category.slogan }}</p>
-        <p class="cat-intro">{{ category.intro }}</p>
-
-        <div class="capabilities">
-          <span
-            v-for="cap in category.capabilities"
-            :key="cap"
-            class="capability"
-            >{{ cap }}</span
-          >
-        </div>
-      </div>
-
-      <div class="cat-hero-stats">
-        <template v-if="isSpecial">
-          <div>
-            <strong>{{ String(annualCount).padStart(2, '0') }}</strong>
-            <span>年度作品</span>
-          </div>
-          <div>
-            <strong>{{ String(videoCount).padStart(2, '0') }}</strong>
-            <span>动态影像</span>
-          </div>
-        </template>
-        <div>
-          <strong>{{ isSpecial ? annualYears : isCollection ? '03' : years }}</strong>
-          <span>{{ isCollection ? '媒介类型' : '年份跨度' }}</span>
-        </div>
-        <div v-if="!isSpecial">
-          <strong>政企</strong>
-          <span>服务领域</span>
-        </div>
-      </div>
-    </section>
-
     <!-- 年度作品集（特别栏目） -->
     <template v-if="isSpecial">
       <section
@@ -154,7 +100,6 @@
           <p class="works-kicker">PORTFOLIO COLLECTIONS</p>
           <h2>作品集</h2>
         </div>
-        <p class="works-hint">点击作品集查看完整图文、视频与方案</p>
       </div>
 
       <div class="collection-grid">
@@ -320,11 +265,15 @@
         <p>{{ mediaItem.desc }}</p>
       </div>
     </div>
+    <button class="cat-top" title="回到顶部" @click="backToTop">
+      <ArrowUp :size="17" />
+    </button>
   </div>
 </template>
 
 <script setup>
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
+import { ArrowUp } from '@lucide/vue'
 import { workCategories, galleryWorks, annualShowcase, siteAssets, portfolioCollections } from '../data/portfolio.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
@@ -340,7 +289,7 @@ const props = defineProps({
   categoryId: { type: String, required: true },
 })
 
-const categories = workCategories
+const categories = workCategories.filter((item) => item.visible !== false)
 const category = computed(
   () => categories.find((c) => c.id === props.categoryId) || categories[0],
 )
@@ -383,6 +332,7 @@ const nextCategory = computed(() => {
   return categories[(i + 1) % categories.length]
 })
 
+const backToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 const openWork = (work) => {
   window.location.hash = `#/work/${work.id}`
 }
@@ -417,9 +367,9 @@ watch([isSpecial, isCollection], () => {
 
 /* ========== 顶部导航 ========== */
 .cat-topbar {
-  --top-bg: rgba(10, 10, 10, 0.55);
+  --top-bg: rgba(3, 8, 18, 0.72);
   --top-text: #ffffffe6;
-  --top-border: rgba(255, 255, 255, 0.08);
+  --top-border: var(--border-weak);
   position: fixed;
   top: 0;
   left: 0;
@@ -439,6 +389,27 @@ html.light .cat-topbar {
   --top-bg: rgba(255, 255, 255, 0.7);
   --top-text: #111;
   --top-border: rgba(0, 0, 0, 0.08);
+}
+.cat-top {
+  position: fixed;
+  right: 20px;
+  bottom: 34px;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.cat-top:hover {
+  border-color: var(--accent-fg);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 .back-home {
   display: inline-flex;
@@ -697,7 +668,7 @@ html.light .cat-hero-stats {
 .work-item {
   background: var(--bg-card);
   border: 1px solid var(--card-border);
-  border-radius: 20px;
+  border-radius: var(--radius, 16px);
   overflow: hidden;
   cursor: pointer;
   transition:
@@ -706,9 +677,9 @@ html.light .cat-hero-stats {
     box-shadow 0.35s;
 }
 .work-item:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: var(--accent-border);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
 }
 .work-cover {
   position: relative;
@@ -890,7 +861,7 @@ html.light .cat-hero-stats {
 }
 .annual-cover {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #030812;
 }
@@ -1103,14 +1074,18 @@ html.light .cat-hero-stats {
 .collection-card {
   overflow: hidden;
   border: 1px solid var(--card-border);
-  border-radius: 18px;
+  border-radius: var(--radius, 16px);
   background: var(--bg-card);
   cursor: pointer;
-  transition: transform 0.3s, border-color 0.3s;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
 }
 .collection-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
 }
 .collection-cover {
   position: relative;
@@ -1227,6 +1202,15 @@ html.light .cat-hero-stats {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .back-text {
+    display: none;
+  }
+  .cat-top {
+    right: 12px;
+    bottom: 18px;
   }
 }
 </style>

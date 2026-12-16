@@ -45,6 +45,7 @@ export interface Category {
   cover: string
   works: number[]
   capabilities: string[]
+  visible?: boolean
 }
 
 export interface Career {

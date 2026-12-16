@@ -77,11 +77,13 @@
             :key="i"
             class="career-item"
           >
-            <div
-              class="career-marker"
-              aria-hidden="true"
-            ></div>
-            <time>{{ item.time }}</time>
+            <time>
+              <span
+                class="career-marker"
+                aria-hidden="true"
+              ></span>
+              {{ item.time }}
+            </time>
             <h4>{{ item.company }}</h4>
             <strong>{{ item.role }}</strong>
             <p>{{ item.desc }}</p>
@@ -336,12 +338,14 @@ html.light .experience-section {
   width: 9px;
   height: 9px;
   position: absolute;
-  top: -5px;
+  top: -29px;
   left: 0;
   transform: rotate(45deg);
   box-shadow: 0 0 18px var(--accent-border);
 }
 .career-item time {
+  position: relative;
+  display: block;
   color: var(--accent-fg);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
@@ -387,11 +391,34 @@ html.light .experience-section {
     font-size: 32px;
   }
   .timeline {
+    position: relative;
     grid-template-columns: 1fr;
     gap: 0;
+    border-top: 0;
+    padding-left: 22px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    bottom: 8px;
+    left: 4px;
+    width: 1px;
+    background: var(--experience-line);
   }
   .career-item {
-    padding: 24px 0 0 0;
+    padding: 24px 0 26px;
+  }
+  .career-item:last-child {
+    padding-bottom: 0;
+  }
+  .career-marker {
+    top: 50%;
+    left: -22px;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .career-item p {
+    max-width: 100%;
   }
 }
 </style>

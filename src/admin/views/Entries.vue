@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, AppWindow, Star } from '@lucide/vue'
+import { Plus, Pencil, Trash2, ArrowUp, ArrowDown, AppWindow, Star, Video } from '@lucide/vue'
 import { useContentStore } from '../store'
 import ImageField from '../components/ImageField.vue'
 import type { PersonalWork } from '../api'
@@ -9,6 +9,13 @@ import type { PersonalWork } from '../api'
 const store = useContentStore()
 const entries = computed<PersonalWork[]>(() => store.state.content?.personalWorks || [])
 const categories = computed(() => store.state.content?.workCategories || [])
+const heroVideo = ref('')
+type EntryTab = 'entries' | 'video'
+const tabs: { key: EntryTab; label: string }[] = [
+  { key: 'entries', label: '作品入口' },
+  { key: 'video', label: '首页视频' },
+]
+const activeTab = ref<EntryTab>('entries')
 
 const drawer = ref(false)
 const editingId = ref('')
@@ -89,7 +96,19 @@ async function move(index: number, direction: -1 | 1) {
   await store.save('personalWorks', next)
 }
 
-onMounted(() => store.load())
+async function saveHeroVideo(value?: string) {
+  if (typeof value === 'string') heroVideo.value = value
+  const current = store.state.content?.siteAssets
+  if (!current) return ElMessage.error('站点资源尚未加载')
+  const ok = await store.save('siteAssets', { ...current, heroVideo: heroVideo.value })
+  if (ok) ElMessage.success('首页背景视频已更新，刷新前台即可查看')
+  else ElMessage.error(store.state.error || '保存失败')
+}
+
+onMounted(async () => {
+  await store.load()
+  heroVideo.value = store.state.content?.siteAssets?.heroVideo || ''
+})
 </script>
 
 <template>
@@ -100,11 +119,46 @@ onMounted(() => store.load())
         <h1 class="page-title">首页作品入口</h1>
         <p class="page-desc">首页「个人作品」板块的分类引导卡片，点击后跳转到对应栏目。</p>
       </div>
-      <div class="page-actions">
+      <div class="page-actions" v-if="activeTab === 'entries'">
         <button class="el-button el-button--primary el-button--small" @click="openCreate"><Plus :size="15" /> 新建入口</button>
       </div>
     </div>
 
+    <div class="editor-tabs" role="tablist" aria-label="首页配置分类">
+      <button
+        v-for="tab in tabs"
+        :key="tab.key"
+        class="editor-tab"
+        :class="{ active: activeTab === tab.key }"
+        role="tab"
+        :aria-selected="activeTab === tab.key"
+        @click="activeTab = tab.key"
+      >{{ tab.label }}</button>
+    </div>
+
+    <section v-if="activeTab === 'video'" class="panel hero-video-panel">
+      <div class="panel-head">
+        <div class="hero-video-heading">
+          <span class="hero-video-icon"><Video :size="17" /></span>
+          <div>
+            <h2 class="panel-title">首页背景视频</h2>
+            <p class="panel-subtitle">上传或从素材库选择后自动保存，刷新前台即可生效</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body video-editor">
+        <ImageField
+          :model-value="heroVideo"
+          video
+          accept="video/*"
+          label="视频文件"
+          hint="支持 MP4 / WebM / MOV；选择后自动保存"
+          @update:model-value="saveHeroVideo"
+        />
+      </div>
+    </section>
+
+    <template v-if="activeTab === 'entries'">
     <div class="grid grid-3">
       <article
         v-for="(entry, index) in entries"
@@ -146,6 +200,7 @@ onMounted(() => store.load())
     </div>
 
     <div v-if="!entries.length" class="panel empty"><AppWindow :size="28" /><span>暂无作品入口</span></div>
+    </template>
 
     <el-drawer v-model="drawer" :title="editingId ? '编辑作品入口' : '新建作品入口'" size="min(520px, 100%)" destroy-on-close>
       <div class="field-grid">
@@ -232,4 +287,13 @@ onMounted(() => store.load())
 .featured-copy .field-label { margin-bottom: 0; }
 .featured-copy span { color: var(--muted); font-size: 11px; }
 .full-width { width: 100%; }
+.hero-video-panel { margin-bottom: 18px; }
+.hero-video-heading { display: flex; align-items: center; gap: 12px; }
+.hero-video-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--accent-line); border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+.editor-tabs { display: flex; gap: 4px; width: fit-content; padding: 4px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+.editor-tab { padding: 9px 20px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: background 0.18s, color 0.18s; }
+.editor-tab:hover { color: var(--text); }
+.editor-tab.active { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.video-editor :deep(.picker) { height: min(52vh, 380px); }
+.video-editor :deep(.preview) { object-fit: contain; }
 </style>

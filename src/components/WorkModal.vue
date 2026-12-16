@@ -95,35 +95,32 @@
       </section>
 
       <section class="related-section">
-        <header class="related-head">
-          <p>NEXT PROJECTS</p>
-          <h2>继续看后面两个项目</h2>
-        </header>
-        <div class="related-grid">
-          <a
-            v-for="item in relatedWorks"
-            :key="item.id"
-            :href="`#/work/${item.id}`"
-            class="related-card"
-          >
-            <div class="related-thumb">
+        <div class="related-strip">
+          <button class="related-nav" aria-label="向左滑动项目图片" @click="scrollRelated(-1)">
+            <ArrowLeft :size="20" />
+          </button>
+          <div ref="relatedTrack" class="related-track">
+            <a
+              v-for="item in relatedWorks"
+              :key="item.id"
+              :href="`#/work/${item.id}`"
+              class="related-thumb"
+            >
               <img
                 :src="imgSrc(item.img)"
                 :srcset="imgSrcSet(item.img)"
-                sizes="(max-width: 768px) 94vw, 560px"
+                sizes="(max-width: 768px) 46vw, 260px"
                 :data-original="item.img"
                 :alt="`${item.title}项目封面`"
                 loading="lazy"
                 decoding="async"
                 @error="fallbackToOriginal"
               />
-            </div>
-            <div class="related-copy">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.year }} · {{ item.org || item.role || '项目详情' }}</span>
-            </div>
-            <ArrowUpRight :size="18" class="related-arrow" />
-          </a>
+            </a>
+          </div>
+          <button class="related-nav" aria-label="向右滑动项目图片" @click="scrollRelated(1)">
+            <ArrowRight :size="20" />
+          </button>
         </div>
       </section>
 
@@ -132,6 +129,9 @@
         <span>{{ work.year }} · {{ work.title }}</span>
       </footer>
     </div>
+    <button class="work-top" title="回到顶部" @click="backToTop">
+      <ArrowUp :size="17" />
+    </button>
   </article>
 
   <section v-else class="work-empty">
@@ -141,8 +141,8 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { ExternalLink, ArrowUpRight } from '@lucide/vue'
+import { computed, ref } from 'vue'
+import { ExternalLink, ArrowUpRight, ArrowLeft, ArrowRight, ArrowUp } from '@lucide/vue'
 import { galleryWorks, workCategories } from '../data/portfolio.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
@@ -162,17 +162,18 @@ const visibleWorks = galleryWorks.filter((item) => item.visible !== false)
 const work = computed(
   () => visibleWorks.find((item) => String(item.id) === String(props.workId)) || null,
 )
-const currentIndex = computed(() =>
-  work.value ? visibleWorks.findIndex((item) => item.id === work.value.id) : -1,
+const relatedTrack = ref(null)
+const relatedWorks = computed(() =>
+  visibleWorks.filter((item) => !work.value || item.id !== work.value.id),
 )
-
-const relatedWorks = computed(() => {
-  if (!visibleWorks.length) return []
-  const start = currentIndex.value < 0 ? 0 : currentIndex.value
-  return [1, 2]
-    .map((step) => visibleWorks[(start + step) % visibleWorks.length])
-    .filter(Boolean)
-})
+const scrollRelated = (direction) => {
+  const el = relatedTrack.value
+  if (!el) return
+  const card = el.querySelector('.related-thumb')
+  const step = card ? card.getBoundingClientRect().width + 14 : el.clientWidth * 0.6
+  el.scrollBy({ left: direction * step, behavior: 'smooth' })
+}
+const backToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
 const category = computed(() =>
   work.value ? workCategories.find((item) => item.works?.includes(work.value.id)) : null,
@@ -199,33 +200,36 @@ const hasStory = computed(() =>
 <style scoped>
 .work-page {
   min-height: 100vh;
+  padding-top: 0;
   background: var(--bg-dark);
   color: var(--text-main);
 }
 .work-topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 20;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  height: var(--nav-height);
   padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(6, 8, 11, 0.82);
-  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-weak);
+  background: rgba(3, 8, 18, 0.72);
+  backdrop-filter: blur(20px);
 }
 .work-back,
 .work-home {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 12px;
   text-decoration: none;
   transition: color 0.18s;
 }
 .work-back:hover,
 .work-home:hover {
-  color: #c8ff00;
+  color: var(--accent-fg);
 }
 .work-top-title {
   overflow: hidden;
@@ -238,9 +242,9 @@ const hasStory = computed(() =>
 }
 .work-wrap {
   width: 100%;
-  max-width: 1180px;
+  max-width: var(--container-max, 1480px);
   margin: 0 auto;
-  padding: 0 24px 80px;
+  padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px)) 80px;
 }
 .work-intro {
   padding: clamp(40px, 6vw, 82px) 0 28px;
@@ -250,26 +254,28 @@ const hasStory = computed(() =>
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
-  color: #c8ff00;
+  color: var(--accent-fg);
   font-family: var(--mono, monospace);
   font-size: 11px;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 .work-kicker span {
   padding: 4px 10px;
-  border: 1px solid rgba(200, 255, 0, 0.34);
+  border: 1px solid var(--accent-border);
   border-radius: 99px;
-  background: rgba(200, 255, 0, 0.1);
+  background: var(--accent-soft);
 }
 .work-intro h1 {
   margin: 0 0 18px;
   font-size: clamp(34px, 5vw, 68px);
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 .work-subtitle {
-  max-width: 720px;
+  width: 100%;
+  max-width: none;
   margin: 0;
   color: rgba(255, 255, 255, 0.52);
   font-size: 14px;
@@ -279,9 +285,9 @@ const hasStory = computed(() =>
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-weak);
+  border-radius: var(--radius, 16px);
+  background: var(--surface-2);
 }
 .meta-cell {
   display: flex;
@@ -303,16 +309,20 @@ const hasStory = computed(() =>
   font-weight: 600;
 }
 .work-cover {
-  margin: 32px 0 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #111;
+  width: fit-content;
+  max-width: 100%;
+  margin: 32px auto 0;
+  overflow: visible;
+  background: transparent;
 }
 .work-cover img {
   display: block;
-  width: 100%;
-  max-height: 70vh;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 12px;
 }
 .work-story {
   display: flex;
@@ -324,7 +334,7 @@ const hasStory = computed(() =>
 }
 .story-item h2 {
   margin: 0 0 12px;
-  color: #c8ff00;
+  color: var(--accent-fg);
   font-size: 16px;
   font-weight: 700;
 }
@@ -356,8 +366,8 @@ const hasStory = computed(() =>
   height: 22px;
   margin-top: 3px;
   border-radius: 50%;
-  background: rgba(200, 255, 0, 0.12);
-  color: #c8ff00;
+  background: var(--accent-soft);
+  color: var(--accent-fg);
   font-size: 11px;
   font-weight: 700;
 }
@@ -367,10 +377,10 @@ const hasStory = computed(() =>
   gap: 8px;
   margin-top: 32px;
   padding: 11px 18px;
-  border: 1px solid #c8ff00;
+  border: 1px solid var(--accent-fg);
   border-radius: 99px;
-  background: rgba(200, 255, 0, 0.1);
-  color: #c8ff00;
+  background: var(--accent-soft);
+  color: var(--accent-fg);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -380,7 +390,9 @@ const hasStory = computed(() =>
 }
 .work-gallery h2 {
   margin: 0 0 18px;
-  font-size: 18px;
+  color: var(--accent-fg);
+  font-size: 16px;
+  font-weight: 700;
 }
 .gallery-list {
   display: flex;
@@ -398,68 +410,60 @@ const hasStory = computed(() =>
   padding-top: 34px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.related-head p {
-  margin: 0 0 8px;
-  color: #c8ff00;
-  font-family: var(--mono, monospace);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.related-head h2 {
-  margin: 0 0 24px;
-  font-size: 22px;
-}
-.related-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.related-card {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) 20px;
+.related-strip {
+  display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-main);
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
 }
-.related-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(200, 255, 0, 0.5);
+.related-nav {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--accent-fg);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.related-nav:hover {
+  border-color: var(--accent-fg);
+  background: var(--accent-soft);
+}
+.related-track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.related-track::-webkit-scrollbar {
+  display: none;
 }
 .related-thumb {
+  display: block;
+  flex: 0 0 190px;
+  width: 190px;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #111;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.related-thumb:hover {
+  transform: translateY(-3px);
+  opacity: 0.88;
 }
 .related-thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.related-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-}
-.related-copy strong {
-  overflow: hidden;
-  font-size: 14px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.related-copy span {
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 11px;
-}
-.related-arrow {
-  color: #c8ff00;
 }
 .work-footer {
   display: flex;
@@ -467,11 +471,32 @@ const hasStory = computed(() =>
   gap: 16px;
   margin-top: 64px;
   padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.32);
+  border-top: 1px solid var(--border-weak);
+  color: var(--text-weak);
   font-family: var(--mono, monospace);
   font-size: 10px;
   letter-spacing: 0.08em;
+}
+.work-top {
+  position: fixed;
+  right: 20px;
+  bottom: 34px;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.work-top:hover {
+  border-color: var(--accent-fg);
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 .work-empty {
   display: grid;
@@ -483,7 +508,7 @@ const hasStory = computed(() =>
   text-align: center;
 }
 .work-empty a {
-  color: #c8ff00;
+  color: var(--accent-fg);
   font-size: 13px;
 }
 @media (max-width: 900px) {
@@ -496,8 +521,14 @@ const hasStory = computed(() =>
   .meta-cell:nth-child(-n + 2) {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .related-grid {
-    grid-template-columns: 1fr;
+  .related-track {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .related-thumb {
+    flex: 0 0 42%;
+    width: auto;
   }
 }
 @media (max-width: 600px) {
@@ -509,6 +540,10 @@ const hasStory = computed(() =>
   }
   .meta-cell {
     padding: 16px;
+  }
+  .work-top {
+    right: 12px;
+    bottom: 18px;
   }
 }
 </style>
