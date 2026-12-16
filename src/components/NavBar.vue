@@ -37,13 +37,6 @@
     </nav>
 
     <div class="right-component">
-      <button
-        class="theme-toggle"
-        @click="toggleTheme"
-        :aria-label="isLight ? '切换到深色' : '切换到浅色'"
-      >
-        {{ isLight ? '🌙' : '☀️' }}
-      </button>
       <a
         href="#contact"
         class="contact-btn"
@@ -74,7 +67,6 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { siteAssets } from '../data/portfolio.js'
 import { smoothScroll } from '../utils/motion.js'
 
-const isLight = ref(false)
 const activeId = ref('experience')
 const scrolled = ref(false)
 const menuOpen = ref(false)
@@ -116,15 +108,7 @@ const scrollToSection = (id) => {
   smoothScroll(window, { top, behavior: 'smooth' })
 }
 
-const toggleTheme = () => {
-  isLight.value = !isLight.value
-  document.documentElement.classList.toggle('light', isLight.value)
-  localStorage.setItem('theme', isLight.value ? 'light' : 'dark')
-}
-
 onMounted(() => {
-  // 主题 class 已在 App.vue 初始化（localStorage 或系统偏好），这里只同步按钮图标状态
-  isLight.value = document.documentElement.classList.contains('light')
   window.addEventListener('scroll', scrollFn)
   handleScroll()
 })

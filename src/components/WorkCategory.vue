@@ -27,14 +27,6 @@
           {{ cat.badge }}
         </a>
       </nav>
-
-      <button
-        class="top-theme"
-        @click="toggleTheme"
-        :aria-label="isLight ? '切换到深色' : '切换到浅色'"
-      >
-        {{ isLight ? '🌙' : '☀️' }}
-      </button>
     </header>
 
     <!-- 栏目 Hero（作品集栏目不用，直接用内容区标题） -->
@@ -290,18 +282,6 @@
       >
     </footer>
 
-    <WorkModal
-      :visible="modalVisible"
-      :work="selectedWork"
-      @close="modalVisible = false"
-    />
-
-    <CollectionModal
-      :visible="collectionVisible"
-      :collection="selectedCollection"
-      @close="collectionVisible = false"
-    />
-
     <!-- 年度作品集灯箱：图片放大 / 视频播放 -->
     <div
       v-if="mediaItem"
@@ -346,8 +326,6 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { workCategories, galleryWorks, annualShowcase, siteAssets, portfolioCollections } from '../data/portfolio.js'
-import WorkModal from './WorkModal.vue'
-import CollectionModal from './CollectionModal.vue'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
 function fallbackToOriginal(event) {
@@ -405,29 +383,12 @@ const nextCategory = computed(() => {
   return categories[(i + 1) % categories.length]
 })
 
-const isLight = ref(false)
-const toggleTheme = () => {
-  isLight.value = !isLight.value
-  document.documentElement.classList.toggle('light', isLight.value)
-  localStorage.setItem('theme', isLight.value ? 'light' : 'dark')
-}
-onMounted(() => {
-  // 与 NavBar 一致：读取 App.vue 已初始化的主题 class，保证系统偏好首次访问也正确
-  isLight.value = document.documentElement.classList.contains('light')
-})
-
-const modalVisible = ref(false)
-const selectedWork = ref(null)
 const openWork = (work) => {
-  selectedWork.value = work
-  modalVisible.value = true
+  window.location.hash = `#/work/${work.id}`
 }
 
-const collectionVisible = ref(false)
-const selectedCollection = ref(null)
 const openCollection = (item) => {
-  selectedCollection.value = item
-  collectionVisible.value = true
+  window.location.hash = `#/collection/${item.id}`
 }
 
 const mediaItem = ref(null)
@@ -438,18 +399,12 @@ const closeMedia = () => {
   mediaItem.value = null
 }
 const onKeydown = (e) => {
-  if (e.key === 'Escape') {
-    closeMedia()
-    modalVisible.value = false
-    collectionVisible.value = false
-  }
+  if (e.key === 'Escape') closeMedia()
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 watch([isSpecial, isCollection], () => {
   mediaItem.value = null
-  modalVisible.value = false
-  collectionVisible.value = false
 })
 </script>
 

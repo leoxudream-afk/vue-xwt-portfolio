@@ -1,154 +1,155 @@
 <template>
-  <div
-    v-if="visible"
-    class="modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="work-modal-title"
-    @click="close"
-  >
-    <div
-      class="modal-content"
-      @click.stop
-    >
-      <button
-        ref="closeBtn"
-        class="modal-close"
-        aria-label="关闭详情"
-        @click="close"
-      >
-        ×
-      </button>
+  <article v-if="work" class="work-page">
+    <header class="work-topbar">
+      <a :href="backHref" class="work-back">← 返回{{ backLabel }}</a>
+      <span class="work-top-title">{{ work.title }}</span>
+      <a href="#/" class="work-home">返回首页</a>
+    </header>
 
-      <div class="modal-scroll-wrap">
+    <div class="work-wrap">
+      <section class="work-intro">
+        <p class="work-kicker">
+          <span v-if="work.tags && work.tags.length">{{ work.tags[0] }}</span>
+          CASE STUDY
+        </p>
+        <h1>{{ work.title }}</h1>
+        <p class="work-subtitle">{{ work.desc }}</p>
+      </section>
+
+      <section class="work-meta">
+        <div class="meta-cell">
+          <span>客户</span>
+          <strong>{{ work.org || '—' }}</strong>
+        </div>
+        <div class="meta-cell">
+          <span>项目类别</span>
+          <strong>{{ (work.tags || []).slice(0, 2).join(' / ') || '—' }}</strong>
+        </div>
+        <div class="meta-cell">
+          <span>项目开始时间</span>
+          <strong>{{ work.year || '—' }}</strong>
+        </div>
+        <div class="meta-cell">
+          <span>项目结束时间</span>
+          <strong>{{ work.endYear || work.year || '至今' }}</strong>
+        </div>
+      </section>
+
+      <figure class="work-cover">
         <img
-          v-if="work?.img"
           :src="imgSrc(work.img)"
           :srcset="imgSrcSet(work.img)"
-          sizes="(max-width: 768px) 92vw, 860px"
+          sizes="(max-width: 768px) 94vw, 1180px"
           :data-original="work.img"
           :alt="`${work.title}项目封面`"
-          class="cover-img"
           decoding="async"
           @error="fallbackToOriginal"
         />
-        <h3
-          v-if="work"
-          id="work-modal-title"
-          class="work-title"
+      </figure>
+
+      <section v-if="hasStory" class="work-story">
+        <section
+          v-for="item in storySections"
+          :key="item.key"
+          class="story-item"
         >
-          {{ work.title }}
-        </h3>
+          <h2>{{ item.label }}</h2>
+          <ol v-if="item.key === 'decisions'" class="decision-list">
+            <li v-for="(decision, index) in work.decisions" :key="index">
+              <span class="decision-no">{{ index + 1 }}</span>
+              <span>{{ decision }}</span>
+            </li>
+          </ol>
+          <p v-else>{{ work[item.key] }}</p>
+        </section>
+      </section>
 
-        <div
-          v-if="work"
-          class="work-detail"
-        >
-          <div
-            class="tag-group"
-            v-if="work.tags && work.tags.length"
-          >
-            <span
-              class="tag"
-              v-for="tag in work.tags"
-              :key="tag"
-              >{{ tag }}</span
-            >
-          </div>
-          <div
-            class="info-line"
-            v-if="work.year || work.role"
-          >
-            <span v-if="work.year">{{ work.year }}</span>
-            <span
-              v-if="work.role"
-              class="work-role"
-              >｜{{ work.role }}</span
-            >
-          </div>
-          <div
-            v-if="work.roleDetail"
-            class="role-collab"
-          >
-            <span class="role-collab-label">角色与协作</span>
-            <span class="role-collab-text">{{ work.roleDetail }}</span>
-          </div>
+      <a
+        v-if="work.link"
+        class="work-link"
+        :href="work.link"
+        :target="work.link.startsWith('#/') ? '_self' : '_blank'"
+        :rel="work.link.startsWith('#/') ? undefined : 'noopener noreferrer'"
+      >
+        <ExternalLink :size="15" />
+        <span>访问项目</span>
+        <ArrowUpRight :size="13" />
+      </a>
 
-          <div class="desc">{{ work.desc }}</div>
+      <section v-if="work.gallery && work.gallery.length" class="work-gallery">
+        <h2>项目详情图</h2>
+        <div class="gallery-list">
+          <img
+            v-for="(pic, index) in work.gallery"
+            :key="index"
+            :src="imgSrc(pic)"
+            :srcset="imgSrcSet(pic)"
+            sizes="(max-width: 768px) 94vw, 1180px"
+            :data-original="pic"
+            :alt="`${work.title}界面详情图 ${index + 1}`"
+            loading="lazy"
+            decoding="async"
+            @error="fallbackToOriginal"
+          />
+        </div>
+      </section>
 
-          <div
-            v-if="hasStory"
-            class="case-story"
-          >
-            <section
-              v-for="item in storySections"
-              :key="item.key"
-              class="story-item"
-            >
-              <h4 class="story-label">{{ item.label }}</h4>
-              <template v-if="item.key === 'decisions'">
-                <ol class="decision-list">
-                  <li
-                    v-for="(decision, index) in work.decisions"
-                    :key="index"
-                  >
-                    <span class="decision-no">{{ index + 1 }}</span>
-                    <span class="decision-text">{{ decision }}</span>
-                  </li>
-                </ol>
-              </template>
-              <p
-                v-else
-                class="story-text"
-              >{{ work[item.key] }}</p>
-            </section>
-          </div>
-
+      <section class="related-section">
+        <header class="related-head">
+          <p>NEXT PROJECTS</p>
+          <h2>继续看后面两个项目</h2>
+        </header>
+        <div class="related-grid">
           <a
-            v-if="work.link"
-            class="work-link"
-            :href="work.link"
-            :target="work.link.startsWith('#/') ? '_self' : '_blank'"
-            :rel="work.link.startsWith('#/') ? undefined : 'noopener noreferrer'"
+            v-for="item in relatedWorks"
+            :key="item.id"
+            :href="`#/work/${item.id}`"
+            class="related-card"
           >
-            <ExternalLink :size="15" />
-            <span>访问项目</span>
-            <ArrowUpRight :size="13" />
-          </a>
-
-          <div
-            class="gallery"
-            v-if="work.gallery && work.gallery.length"
-          >
-            <p class="gallery-title">项目详情图（上下滑动查看）</p>
-            <div class="gallery-list">
+            <div class="related-thumb">
               <img
-                v-for="(pic, index) in work.gallery"
-                :key="index"
-                :src="imgSrc(pic)"
-                :srcset="imgSrcSet(pic)"
-                sizes="(max-width: 768px) 92vw, 860px"
-                :data-original="pic"
-                :alt="`${work.title}界面详情图 ${index + 1}`"
-                class="gallery-img"
+                :src="imgSrc(item.img)"
+                :srcset="imgSrcSet(item.img)"
+                sizes="(max-width: 768px) 94vw, 560px"
+                :data-original="item.img"
+                :alt="`${item.title}项目封面`"
                 loading="lazy"
                 decoding="async"
                 @error="fallbackToOriginal"
               />
             </div>
-          </div>
+            <div class="related-copy">
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.year }} · {{ item.org || item.role || '项目详情' }}</span>
+            </div>
+            <ArrowUpRight :size="18" class="related-arrow" />
+          </a>
         </div>
-      </div>
+      </section>
+
+      <footer class="work-footer">
+        <span>UI DESIGN BY XWT</span>
+        <span>{{ work.year }} · {{ work.title }}</span>
+      </footer>
     </div>
-  </div>
+  </article>
+
+  <section v-else class="work-empty">
+    <h1>没有找到这个项目</h1>
+    <a href="#/">← 返回首页</a>
+  </section>
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
+import { computed } from 'vue'
 import { ExternalLink, ArrowUpRight } from '@lucide/vue'
+import { galleryWorks, workCategories } from '../data/portfolio.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
-// WebP 缺失时（如后台刚上传尚未跑优化脚本）回退到原始图片
+const props = defineProps({
+  workId: { type: [String, Number], default: '' },
+})
+
 function fallbackToOriginal(event) {
   const el = event.target
   if (el.dataset.fallbackDone) return
@@ -157,14 +158,27 @@ function fallbackToOriginal(event) {
   el.src = el.dataset.original || el.src
 }
 
-const props = defineProps({
-  visible: { type: Boolean, default: false },
-  work: { type: Object, default: null },
-})
-const emit = defineEmits(['close'])
+const visibleWorks = galleryWorks.filter((item) => item.visible !== false)
+const work = computed(
+  () => visibleWorks.find((item) => String(item.id) === String(props.workId)) || null,
+)
+const currentIndex = computed(() =>
+  work.value ? visibleWorks.findIndex((item) => item.id === work.value.id) : -1,
+)
 
-const closeBtn = ref(null)
-let lastFocused = null
+const relatedWorks = computed(() => {
+  if (!visibleWorks.length) return []
+  const start = currentIndex.value < 0 ? 0 : currentIndex.value
+  return [1, 2]
+    .map((step) => visibleWorks[(start + step) % visibleWorks.length])
+    .filter(Boolean)
+})
+
+const category = computed(() =>
+  work.value ? workCategories.find((item) => item.works?.includes(work.value.id)) : null,
+)
+const backHref = computed(() => (category.value ? `#/works/${category.value.id}` : '#/'))
+const backLabel = computed(() => (category.value ? `${category.value.title}` : '首页'))
 
 const storySections = [
   { key: 'context', label: '业务背景' },
@@ -175,283 +189,326 @@ const storySections = [
 ]
 const hasStory = computed(() =>
   storySections.some((item) => {
-    if (!props.work) return false
-    const value = props.work[item.key]
+    if (!work.value) return false
+    const value = work.value[item.key]
     return Array.isArray(value) ? value.length > 0 : Boolean(value)
   }),
 )
-const close = () => {
-  emit('close')
-}
-
-function onKeydown(event) {
-  if (event.key === 'Escape') close()
-}
-watch(
-  () => props.visible,
-  async (visible) => {
-    document.body.style.overflow = visible ? 'hidden' : ''
-    if (visible) {
-      lastFocused = document.activeElement
-      window.addEventListener('keydown', onKeydown)
-      await nextTick()
-      closeBtn.value?.focus()
-    } else {
-      window.removeEventListener('keydown', onKeydown)
-      lastFocused?.focus?.()
-      lastFocused = null
-    }
-  },
-)
-onUnmounted(() => {
-  document.body.style.overflow = ''
-  window.removeEventListener('keydown', onKeydown)
-})
 </script>
 
 <style scoped>
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.9);
+.work-page {
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text-main);
+}
+.work-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 40px;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 8, 11, 0.82);
+  backdrop-filter: blur(14px);
+}
+.work-back,
+.work-home {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.work-back:hover,
+.work-home:hover {
+  color: #c8ff00;
+}
+.work-top-title {
   overflow: hidden;
-}
-html.light .modal-overlay {
-  background: rgba(0, 0, 0, 0.55);
-}
-.modal-content {
-  position: relative;
-  max-width: 900px;
-  width: 100%;
-  height: 85vh;
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-html.light .modal-content {
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
-}
-.modal-scroll-wrap {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.cover-img {
-  width: 100%;
-  max-height: 60vh;
-  object-fit: contain;
-  border-radius: 8px;
-}
-.work-title {
-  margin-top: 16px;
-  color: var(--text-main);
-  margin-bottom: 12px;
-  text-align: center;
-  letter-spacing: 0.02em;
-  font-size: clamp(25px, 1.7vw, 32px);
-  font-weight: 700;
-  line-height: 1.12;
-}
-.work-detail {
-  margin-top: 16px;
-  text-align: left;
-}
-.tag-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.tag {
-  padding: 4px 10px;
-  background: var(--accent-soft);
-  color: var(--accent-fg);
+  max-width: 50%;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 12px;
-  border-radius: 999px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.info-line {
-  font-size: 12px;
-  color: var(--text-sub);
-  margin-bottom: 12px;
+.work-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
 }
-.work-role {
-  color: var(--text-main);
+.work-intro {
+  padding: clamp(40px, 6vw, 82px) 0 28px;
 }
-.role-collab {
+.work-kicker {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--accent-border);
-  border-radius: 8px;
-  background: var(--accent-soft);
-}
-.role-collab-label {
-  flex: 0 0 auto;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: #000;
+  margin: 0 0 18px;
+  color: #c8ff00;
+  font-family: var(--mono, monospace);
   font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.work-kicker span {
+  padding: 4px 10px;
+  border: 1px solid rgba(200, 255, 0, 0.34);
+  border-radius: 99px;
+  background: rgba(200, 255, 0, 0.1);
+}
+.work-intro h1 {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 5vw, 68px);
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
-.role-collab-text {
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-main);
-}
-.desc {
+.work-subtitle {
+  max-width: 720px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.52);
   font-size: 14px;
-  line-height: 1.7;
-  color: var(--text-main);
-  margin-bottom: 20px;
+  line-height: 1.9;
 }
-.case-story {
+.work-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.meta-cell {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 24px;
-  padding: 20px 0 4px;
-  border-top: 1px solid var(--border-weak, rgba(255, 255, 255, 0.1));
+  gap: 10px;
+  padding: 22px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
-.story-item {
-  position: relative;
-  padding-left: 18px;
+.meta-cell:last-child {
+  border-right: 0;
 }
-.story-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1px;
-  width: 3px;
-  height: 16px;
-  border-radius: 2px;
-  background: var(--accent);
+.meta-cell span {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 11px;
 }
-.story-label {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--accent-fg);
-}
-.story-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
+.meta-cell strong {
   color: var(--text-main);
-  text-align: justify;
+  font-size: 15px;
+  font-weight: 600;
+}
+.work-cover {
+  margin: 32px 0 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #111;
+}
+.work-cover img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+}
+.work-story {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.story-item h2 {
+  margin: 0 0 12px;
+  color: #c8ff00;
+  font-size: 16px;
+  font-weight: 700;
+}
+.story-item p,
+.decision-list li {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.9;
 }
 .decision-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .decision-list li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--text-main);
-  text-align: justify;
+  gap: 12px;
 }
 .decision-no {
-  flex: 0 0 20px;
-  height: 20px;
+  flex: 0 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 2px;
+  height: 22px;
+  margin-top: 3px;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-fg);
+  background: rgba(200, 255, 0, 0.12);
+  color: #c8ff00;
   font-size: 11px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.decision-text {
-  flex: 1;
 }
 .work-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  margin-bottom: 20px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-fg);
+  margin-top: 32px;
+  padding: 11px 18px;
+  border: 1px solid #c8ff00;
+  border-radius: 99px;
+  background: rgba(200, 255, 0, 0.1);
+  color: #c8ff00;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.18s, box-shadow 0.18s;
 }
-.work-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(57, 255, 130, 0.18);
+.work-gallery {
+  margin-top: 56px;
 }
-.work-link svg:last-child {
-  margin-left: 2px;
-}
-.gallery-title {
-  font-size: 14px;
-  color: var(--text-weak);
-  margin-bottom: 12px;
+.work-gallery h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
 }
 .gallery-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
-.gallery-img {
+.gallery-list img {
+  display: block;
   width: 100%;
-  border-radius: 8px;
+  border-radius: 10px;
   object-fit: contain;
 }
-.modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  border-radius: 50%;
+.related-section {
+  margin-top: 72px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.related-head p {
+  margin: 0 0 8px;
+  color: #c8ff00;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.related-head h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.related-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-main);
-  font-size: 24px;
-  cursor: pointer;
-  line-height: 1;
-  z-index: 2;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
 }
-html.light .modal-close {
-  background: rgba(0, 0, 0, 0.08);
+.related-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 255, 0, 0.5);
 }
-.modal-close:hover {
-  background: var(--accent);
-  color: #000;
+.related-thumb {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: #111;
 }
-@media (max-width: 768px) {
-  .modal-overlay {
-    padding: 16px;
+.related-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.related-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.related-copy strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.related-copy span {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+}
+.related-arrow {
+  color: #c8ff00;
+}
+.work-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.32);
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.work-empty {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: 18px;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  text-align: center;
+}
+.work-empty a {
+  color: #c8ff00;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .work-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .modal-content {
-    height: 90vh;
+  .meta-cell:nth-child(2) {
+    border-right: 0;
+  }
+  .meta-cell:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .work-wrap {
+    padding: 0 18px 60px;
+  }
+  .work-top-title {
+    display: none;
+  }
+  .meta-cell {
+    padding: 16px;
   }
 }
 </style>

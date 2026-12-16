@@ -109,19 +109,12 @@
         </figure>
       </div>
     </div>
-
-    <WorkModal
-      :visible="modalVisible"
-      :work="selectedWork"
-      @close="modalVisible = false"
-    />
   </section>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { galleryWorks, siteAssets, stats } from '../data/portfolio.js'
-import WorkModal from './WorkModal.vue'
 import { prefersReducedMotion } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
@@ -149,9 +142,6 @@ const galleryRef = ref(null)
 const videoRef = ref(null)
 const soundOn = ref(false)
 
-const modalVisible = ref(false)
-const selectedWork = ref(null)
-
 let autoTimer = null
 let isHovering = false
 const AUTO_SPEED = 0.5
@@ -168,8 +158,7 @@ const toggleSound = () => {
 }
 
 const selectWork = (work) => {
-  selectedWork.value = work
-  modalVisible.value = true
+  window.location.hash = `#/work/${work.id}`
 }
 
 const startAutoPlay = () => {

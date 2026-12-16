@@ -1,6 +1,16 @@
 <template>
+  <WorkModal
+    v-if="detailType === 'work'"
+    :key="`work-${detailId}`"
+    :work-id="detailId"
+  />
+  <CollectionModal
+    v-else-if="detailType === 'collection'"
+    :key="`collection-${detailId}`"
+    :collection-id="detailId"
+  />
   <WorkCategory
-    v-if="categoryId"
+    v-else-if="categoryId"
     :key="categoryId"
     :category-id="categoryId"
   />
@@ -25,31 +35,54 @@ import PersonalWorks from './components/PersonalWorks.vue'
 import StrengthsSection from './components/StrengthsSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import WorkCategory from './components/WorkCategory.vue'
-import { workCategories } from './data/portfolio.js'
+import WorkModal from './components/WorkModal.vue'
+import CollectionModal from './components/CollectionModal.vue'
+import { galleryWorks, portfolioCollections, workCategories } from './data/portfolio.js'
 import { trackVisit } from './utils/track-visits'
 
 import { ref, onMounted } from 'vue'
 
-// 主题初始化：默认深色，仅当用户手动切换过才用 localStorage 的值
-if (localStorage.getItem('theme') === 'light') {
-  document.documentElement.classList.add('light')
-}
+// 前台暂时固定深色：清除历史浅色选择，避免 localStorage 残留把页面切成浅色
+localStorage.removeItem('theme')
+document.documentElement.classList.remove('light')
 
-// hash 路由：#/works/:id 显示栏目二级页，其余显示首页
-// 合法 ID 从数据读取，后台新增/删除栏目后前台自动生效
+// hash 路由：作品 / 作品集详情为二级页，栏目页保留 #/works/:id，其余为首页
 const BASE_TITLE = 'XWT · 政企数字化 UI/UX 作品集'
 const categoryId = ref('')
+const detailType = ref('')
+const detailId = ref('')
 const validCategoryIds = new Set(workCategories.map((item) => item.id))
 const syncRoute = () => {
-  const match = window.location.hash.match(/^#\/works\/([a-z0-9-]+)$/)
-  const id = match?.[1]
-  const next = id && validCategoryIds.has(id) ? id : ''
-  if (next !== categoryId.value) {
-    categoryId.value = next
+  const workMatch = window.location.hash.match(/^#\/work\/(\d+)$/)
+  const collectionMatch = window.location.hash.match(/^#\/collection\/([a-z0-9-]+)$/)
+  const categoryMatch = window.location.hash.match(/^#\/works\/([a-z0-9-]+)$/)
+  const nextType = workMatch ? 'work' : collectionMatch ? 'collection' : ''
+  const nextDetailId = workMatch?.[1] || collectionMatch?.[1] || ''
+  const id = categoryMatch?.[1]
+  const nextCategory = id && validCategoryIds.has(id) ? id : ''
+  if (
+    nextType !== detailType.value ||
+    nextDetailId !== detailId.value ||
+    nextCategory !== categoryId.value
+  ) {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
-  const category = next ? workCategories.find((item) => item.id === next) : null
-  document.title = category ? `${category.title} · XWT 作品集` : BASE_TITLE
+  detailType.value = nextType
+  detailId.value = nextDetailId
+  categoryId.value = nextCategory
+
+  if (nextType === 'work') {
+    const work = galleryWorks.find((item) => String(item.id) === nextDetailId)
+    document.title = work ? `${work.title} · 项目详情 · XWT` : BASE_TITLE
+  } else if (nextType === 'collection') {
+    const collection = portfolioCollections.find((item) => item.id === nextDetailId)
+    document.title = collection ? `${collection.title} · 作品集详情 · XWT` : BASE_TITLE
+  } else {
+    const category = nextCategory
+      ? workCategories.find((item) => item.id === nextCategory)
+      : null
+    document.title = category ? `${category.title} · XWT 作品集` : BASE_TITLE
+  }
 }
 syncRoute()
 trackVisit()
