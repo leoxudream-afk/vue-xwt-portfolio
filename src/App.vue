@@ -163,33 +163,37 @@ body::-webkit-scrollbar {
 
 /* ========== 深色主题（默认） ========== */
 :root {
-  --accent: #c8ff00; /* 强调色：当背景/描边用 */
-  --accent-fg: #c8ff00; /* 强调色：当文字用（深色下同 accent） */
-  --accent-soft: rgba(201, 255, 26, 0.08);
-  --accent-border: rgba(201, 255, 26, 0.35);
+  /* 前台配色规范（依据 XWT.docx 暗金方案）：暖黑底、象牙白标题、香槟金品牌色 */
+  --accent: #c5a46b; /* 品牌填充：主按钮 / 精选标记 / 时间轴节点 */
+  --accent-fg: #c5a46b; /* 强调文字与图标 */
+  --accent-hover: #dcc18f;
+  --accent-soft: rgba(197, 164, 107, 0.12);
+  --accent-border: rgba(197, 164, 107, 0.38);
 
+  --bg-base: #10100f; /* 页面底色：首屏与内容区 */
+  --bg-raised: #151513; /* 分区背景：经历与页脚 */
+  --bg-card: #191917; /* 项目与能力卡片 */
+  --card-bg: #191917;
+  --card-hover: #22221f;
   --bg-dark:
-    radial-gradient(circle at 8% 8%, #0848563b, #0000 34%),
-    radial-gradient(circle at 94% 72%, #4108372e, #0000 38%), #030812;
-  --bg-dark2:
-    linear-gradient(90deg, #0000 0 58%, #ffffff05 58% 58.1%, #0000 58.1%) 0 0 / 100% 100%,
-    linear-gradient(#ffffff04 1px, #0000 1px) 0 0 / 100% 72px, #030812;
-  --bg-card: linear-gradient(145deg, #ffffff06, #0000 58%), #070e16e6;
-  --surface-2: rgba(255, 255, 255, 0.05);
+    radial-gradient(circle at 15% 10%, rgba(197, 164, 107, 0.075), transparent 48%), var(--bg-base);
+  --bg-dark2: var(--bg-raised);
+  --surface-2: rgba(242, 240, 235, 0.05);
 
   --mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-  --text-main: #ffffff;
-  --text-sub: #888;
-  --text-weak: #ffffff66;
+  --text-main: #f2f0eb; /* 标题 */
+  --text-body: #c2bfb8; /* 正文 */
+  --text-sub: #c2bfb8;
+  --text-weak: #99958d; /* 辅助信息 */
 
-  --line: #adc7d72e;
-  --experience-line: #adc7d72e;
-  --border-weak: rgba(255, 255, 255, 0.06);
-  --card-border: rgba(211, 230, 237, 0.18);
+  --line: #35332e;
+  --experience-line: #35332e;
+  --border-weak: #35332e;
+  --card-border: #35332e;
 
-  --tag-bg: #ffffff06;
-  --tag-border: #d7e9ef2e;
+  --tag-bg: #191917;
+  --tag-border: #35332e;
 
   --radius: 16px;
 
@@ -217,34 +221,39 @@ body::-webkit-scrollbar {
 
 /* ========== 浅色主题 ========== */
 html.light {
-  --accent: #c8ff00;
-  --accent-fg: #4a5c00; /* 浅色底上 accent 文字用深橄榄绿，保证对比度 */
-  --accent-soft: rgba(120, 160, 0, 0.14);
-  --accent-border: rgba(120, 160, 0, 0.4);
+  --accent: #c5a46b; /* 明暗主题共用香槟金填充 */
+  --accent-fg: #74531f; /* 浅色底上的强调文字单独加深 */
+  --accent-hover: #593b10;
+  --accent-soft: rgba(197, 164, 107, 0.12);
+  --accent-border: rgba(197, 164, 107, 0.38);
 
-  --bg-dark:
-    radial-gradient(circle at 8% 8%, #d9f4fb, #0000 34%),
-    radial-gradient(circle at 94% 72%, #f7e6f2, #0000 38%), #f5f5f5;
-  --bg-dark2: #e9e9e9;
+  --bg-base: #f7f5f0;
+  --bg-raised: #f0ede6;
   --bg-card: #ffffff;
-  --surface-2: rgba(0, 0, 0, 0.04);
+  --card-bg: #ffffff;
+  --card-hover: #efeae0;
+  --bg-dark:
+    radial-gradient(circle at 15% 10%, rgba(197, 164, 107, 0.075), transparent 48%), var(--bg-base);
+  --bg-dark2: var(--bg-raised);
+  --surface-2: rgba(16, 16, 15, 0.04);
 
-  --text-main: #1a1a1a;
-  --text-sub: #555;
-  --text-weak: #000000a8; /* 提升浅色模式弱文字对比度至 4.5:1+ */
+  --text-main: #24221e;
+  --text-body: #514d45;
+  --text-sub: #514d45;
+  --text-weak: #716c63;
 
-  --line: #0000001a;
-  --experience-line: #0000001a;
-  --border-weak: rgba(0, 0, 0, 0.08);
-  --card-border: rgba(0, 0, 0, 0.12);
+  --line: #ded9cf;
+  --experience-line: #ded9cf;
+  --border-weak: #ded9cf;
+  --card-border: #ded9cf;
 
-  --tag-bg: rgba(0, 0, 0, 0.04);
-  --tag-border: rgba(0, 0, 0, 0.12);
+  --tag-bg: #ffffff;
+  --tag-border: #ded9cf;
 }
 
 body {
   font-family: -apple-system, 'PingFang SC', sans-serif;
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-main);
   line-height: 1.6;
   padding-top: var(--nav-height);

@@ -243,7 +243,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   min-height: 100vh;
   padding-top: 0;
   overflow: hidden;
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-main);
 }
 .zc-backdrop {
@@ -261,7 +261,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(3, 8, 14, 0.7), rgba(3, 8, 14, 0.88) 60%, #06080b);
+  background: linear-gradient(180deg, rgba(11, 10, 9, 0.7), rgba(11, 10, 9, 0.88) 60%, #10100f);
   pointer-events: none;
 }
 .zc-topbar {
@@ -277,7 +277,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   height: var(--nav-height);
   padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
   border-bottom: 1px solid var(--border-weak);
-  background: rgba(3, 8, 18, 0.72);
+  background: rgba(11, 10, 9, 0.72);
   backdrop-filter: blur(20px);
 }
 .zc-back {
@@ -410,7 +410,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   display: block;
   width: 100%;
   border-radius: 10px;
-  background: #111;
+  background: #151513;
 }
 .zc-pdf {
   position: relative;
@@ -435,7 +435,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 8px 13px;
   border-radius: 99px;
   background: var(--accent-fg);
-  color: #081000;
+  color: #10100f;
   font-size: 11px;
   font-weight: 600;
 }
@@ -455,7 +455,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 28px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
-  background: #0b1219;
+  background: #151513;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
   text-align: center;
 }
@@ -533,7 +533,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border: 0;
   border-radius: 9px;
   background: var(--accent-fg);
-  color: #081000;
+  color: #10100f;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -554,8 +554,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   justify-content: space-between;
   gap: 16px;
   margin-top: 64px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-weak);
+  padding: 24px;
+  border: 1px solid var(--border-weak);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.96)),
+    url('/images/bg-gold-contours.webp') center / cover no-repeat, var(--bg-base);
   color: var(--text-weak);
   font-family: var(--mono, monospace);
   font-size: 10px;
@@ -572,7 +576,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   min-height: 100vh;
   place-content: center;
   gap: 18px;
-  background: #06080b;
+  background: #10100f;
   color: #fff;
   text-align: center;
 }

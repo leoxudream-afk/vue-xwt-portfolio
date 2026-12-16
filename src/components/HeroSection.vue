@@ -244,6 +244,9 @@ onUnmounted(() => {
 <style scoped>
 .hero-section {
   --card-width: clamp(140px, 12vw, 200px);
+  background:
+    linear-gradient(180deg, rgba(16, 16, 15, 0.5), rgba(16, 16, 15, 0.82)),
+    url('/images/bg-gold-contours.webp') center / cover no-repeat, var(--bg-base);
   position: relative;
   width: 100%;
   height: 94vh;
@@ -258,6 +261,7 @@ onUnmounted(() => {
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  background: url('/images/bg-gold-contours.webp') center / cover no-repeat;
 }
 .hero-media video {
   object-fit: cover;
@@ -267,17 +271,14 @@ onUnmounted(() => {
   display: block;
   transform: scale(1.006);
 }
-/* 视频上始终加暗色遮罩，保证白字可读 */
+/* 视频上叠加暖石墨遮罩，统一首屏素材与整站暖色系，同时保证文字可读 */
 .hero-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.45),
-    rgba(0, 0, 0, 0.12) 42%,
-    rgba(0, 0, 0, 0.58)
-  );
+  background:
+    linear-gradient(90deg, rgba(16, 16, 15, 0.58), rgba(16, 16, 15, 0.16) 55%, rgba(197, 164, 107, 0.06)),
+    linear-gradient(180deg, rgba(16, 16, 15, 0.5), rgba(16, 16, 15, 0.1) 42%, rgba(16, 16, 15, 0.64));
 }
 .hero-copy {
   z-index: 2;
@@ -374,7 +375,7 @@ onUnmounted(() => {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, opacity 0.35s;
   cursor: pointer;
   opacity: 0.9;
-  background: var(--surface-2);
+  background: var(--bg-card);
   box-shadow:
     0 14px 34px rgba(0, 0, 0, 0.42),
     0 2px 8px rgba(0, 0, 0, 0.3);
@@ -405,6 +406,7 @@ onUnmounted(() => {
 }
 .work-card:hover {
   opacity: 1;
+  background: var(--card-hover);
   transform: translateY(-10px) rotateY(0deg) rotateX(0deg) translateZ(26px) scale(1.015);
   box-shadow:
     0 26px 54px rgba(0, 0, 0, 0.55),

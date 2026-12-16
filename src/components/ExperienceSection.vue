@@ -110,10 +110,9 @@ const careers = careerList
 
 <style scoped>
 .experience-section {
-  /* 微妙偏蓝底，与相邻作品的网格底、优势的深底形成柔和区分 */
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(8, 72, 86, 0.22), transparent 46%),
-    #040a12;
+    linear-gradient(180deg, rgba(16, 16, 15, 0.88), rgba(16, 16, 15, 0.96)),
+    url('/images/bg-matte-gold.webp') center / cover no-repeat, var(--bg-base);
   padding: var(--section-pad-y) var(--section-pad-x);
 }
 html.light .experience-section {

@@ -120,11 +120,11 @@ onUnmounted(() => {
 
 <style scoped>
 .nav-bar {
-  --nav-bg: rgba(10, 10, 10, 0.72);
-  --nav-text: #ffffffe6;
-  --nav-item-default-bg: rgba(255, 255, 255, 0.12);
-  --nav-item-border: rgba(255, 255, 255, 0.35);
-  --nav-border-weak: rgba(255, 255, 255, 0.06);
+  --nav-bg: rgba(16, 16, 15, 0.72);
+  --nav-text: #f2f0eb;
+  --nav-item-default-bg: rgba(242, 240, 235, 0.08);
+  --nav-item-border: rgba(197, 164, 107, 0.28);
+  --nav-border-weak: rgba(53, 51, 46, 0.7);
 
   position: fixed;
   top: 0;
@@ -308,15 +308,15 @@ html:not(.light) .nav-links a:hover {
   background: rgba(255, 255, 255, 0.96);
   border-color: rgba(0, 0, 0, 0.1);
 }
-.light .mobile-nav a { color: #111; }
+.light .mobile-nav a { color: #24221e; }
 
 /* ========== 浅色模式 ========== */
 .light .nav-bar {
-  --nav-bg: rgba(255, 255, 255, 0.82);
-  --nav-text: #111111e6;
-  --nav-item-default-bg: rgba(0, 0, 0, 0.06);
-  --nav-item-border: rgba(0, 0, 0, 0.35);
-  --nav-border-weak: rgba(0, 0, 0, 0.06);
+  --nav-bg: rgba(247, 245, 240, 0.82);
+  --nav-text: #24221e;
+  --nav-item-default-bg: rgba(16, 16, 15, 0.05);
+  --nav-item-border: rgba(116, 83, 31, 0.3);
+  --nav-border-weak: rgba(222, 217, 207, 0.8);
   box-shadow:
     0 20px 56px #00000014,
     inset 0 1px #ffffffcc,

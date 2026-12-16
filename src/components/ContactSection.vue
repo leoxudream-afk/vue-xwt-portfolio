@@ -119,10 +119,8 @@ const lineStart = 'START'.split('')
 .contact-section {
   isolation: isolate;
   background:
-    radial-gradient(circle at 18% 78%, #0544504d, #0000 34%),
-    radial-gradient(circle at 83% 20%, #748f1a33, #0000 28%),
-    radial-gradient(circle at 82% 86%, #5e711021, #0000 25%),
-    linear-gradient(118deg, #020709 0%, #07070b 54%, #080508 100%);
+    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.95)),
+    url('/images/bg-gold-particles.webp') center / cover no-repeat, var(--bg-base);
   min-height: auto;
   padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
@@ -130,10 +128,10 @@ const lineStart = 'START'.split('')
 }
 html.light .contact-section {
   background:
-    radial-gradient(circle at 18% 78%, #cfe9ee, transparent 34%),
-    radial-gradient(circle at 83% 20%, #eef5c8, transparent 28%),
-    radial-gradient(circle at 82% 86%, #e8edc9, transparent 25%),
-    linear-gradient(118deg, #f7f7f7 0%, #efefef 54%, #f5f5f5 100%);
+    radial-gradient(circle at 18% 78%, rgba(241, 212, 173, 0.5), transparent 34%),
+    radial-gradient(circle at 83% 20%, rgba(227, 168, 87, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 86%, rgba(176, 128, 80, 0.14), transparent 25%),
+    linear-gradient(118deg, #faf4ea 0%, #f0e6d8 54%, #f7efe4 100%);
 }
 
 .contact-section-glow {

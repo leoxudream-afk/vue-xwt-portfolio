@@ -70,8 +70,8 @@ function fallbackToOriginal(event) {
 .strengths-section {
   isolation: isolate;
   background:
-    radial-gradient(circle at 8% 8%, #0848563b, transparent 34%),
-    radial-gradient(circle at 94% 72%, #4108372e, transparent 38%), #030812;
+    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.94)),
+    url('/images/bg-gold-particles.webp') center / cover no-repeat, var(--bg-base);
   min-height: 100svh;
   padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
@@ -159,12 +159,12 @@ html.light .strengths-section {
   transform: translateY(-8px);
   background: var(--accent);
   border-color: var(--accent);
-  color: #030812;
+  color: #10100f;
 }
 .strength-card:hover .meta span {
   background: rgba(3, 8, 18, 0.14);
   border-color: rgba(3, 8, 18, 0.24);
-  color: #030812;
+  color: #10100f;
 }
 .strength-card:hover .meta small {
   color: rgba(3, 8, 18, 0.47);
@@ -224,7 +224,7 @@ html.light .strengths-section {
   transition: color 0.26s;
 }
 .strength-card:hover h3 span {
-  color: #030812;
+  color: #10100f;
 }
 
 .details {
@@ -256,21 +256,21 @@ html.light .strengths-section {
 /* 三色标签是固定视觉语言，深浅通用 */
 .tag-0 {
   background: #fff;
-  color: #111;
+  color: #151513;
   top: 0;
   left: 0;
   z-index: 1;
 }
 .tag-1 {
-  background: #111;
+  background: #151513;
   color: #fff;
   top: 36px;
   left: 80px;
   z-index: 2;
 }
 .tag-2 {
-  background: #eaff70;
-  color: #111;
+  background: var(--accent);
+  color: var(--bg-base);
   top: 72px;
   left: 20px;
   z-index: 1;

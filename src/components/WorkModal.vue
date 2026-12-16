@@ -201,7 +201,7 @@ const hasStory = computed(() =>
 .work-page {
   min-height: 100vh;
   padding-top: 0;
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-main);
 }
 .work-topbar {
@@ -217,7 +217,7 @@ const hasStory = computed(() =>
   height: var(--nav-height);
   padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
   border-bottom: 1px solid var(--border-weak);
-  background: rgba(3, 8, 18, 0.72);
+  background: rgba(11, 10, 9, 0.72);
   backdrop-filter: blur(20px);
 }
 .work-back,
@@ -452,7 +452,7 @@ const hasStory = computed(() =>
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 10px;
-  background: #111;
+  background: #151513;
   transition: transform 0.2s, opacity 0.2s;
 }
 .related-thumb:hover {
@@ -470,8 +470,12 @@ const hasStory = computed(() =>
   justify-content: space-between;
   gap: 16px;
   margin-top: 64px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-weak);
+  padding: 24px;
+  border: 1px solid var(--border-weak);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.96)),
+    url('/images/bg-gold-contours.webp') center / cover no-repeat, var(--bg-base);
   color: var(--text-weak);
   font-family: var(--mono, monospace);
   font-size: 10px;
@@ -503,7 +507,7 @@ const hasStory = computed(() =>
   min-height: 100vh;
   place-content: center;
   gap: 18px;
-  background: var(--bg-dark);
+  background: var(--bg-base);
   color: var(--text-main);
   text-align: center;
 }

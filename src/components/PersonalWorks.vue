@@ -164,7 +164,9 @@ const handleCardClick = (work) => {
 <style scoped>
 .works-section {
   padding: var(--section-pad-y) var(--section-pad-x);
-  background: var(--bg-dark2);
+  background:
+    linear-gradient(180deg, rgba(16, 16, 15, 0.9), rgba(16, 16, 15, 0.96)),
+    url('/images/bg-matte-gold.webp') center / cover no-repeat, var(--bg-base);
 }
 
 .section-inner {
