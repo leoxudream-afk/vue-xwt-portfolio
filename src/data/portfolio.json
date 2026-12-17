@@ -724,15 +724,8 @@
       "tag": "B端管理平台",
       "title": "企业级后台系统",
       "desc": "消防安全管理平台 / 业务管理系统 / 流程审批与台账管理",
-      "img": "/images/Enterprise Backend System.png"
-    },
-    {
-      "id": "02",
-      "category": "mobile",
-      "tag": "移动端产品",
-      "title": "APP与小程序设计",
-      "desc": "企业APP / 政务小程序 / 移动办公与巡检应用",
-      "img": "/images/Mobile App Mini Program Design.png"
+      "img": "/images/02.png",
+      "featured": false
     },
     {
       "id": "03",
@@ -740,7 +733,17 @@
       "tag": "数据可视化",
       "title": "可视化大屏与看板",
       "desc": "运营数据大屏 / 监控指挥看板 / 统计分析面板",
-      "img": "/images/Data Visualization Dashboard.png"
+      "img": "/images/03.png",
+      "featured": false
+    },
+    {
+      "id": "02",
+      "category": "mobile",
+      "tag": "移动端产品",
+      "title": "APP与小程序设计",
+      "desc": "企业APP / 政务小程序 / 移动办公与巡检应用",
+      "img": "/images/04.png",
+      "featured": false
     }
   ],
   "stats": [

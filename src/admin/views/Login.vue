@@ -181,7 +181,6 @@ async function submit() {
 .brand-logo {
   width: 76px;
   height: auto;
-  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 12px rgba(200, 179, 141, 0.3));
 }
 
 .brand-name {

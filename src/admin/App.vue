@@ -318,7 +318,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   width: 62px;
   height: auto;
   flex: none;
-  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 10px rgba(200, 179, 141, 0.28));
 }
 .is-collapsed .brand { justify-content: center; padding: 0; }
 .is-collapsed .brand-logo { width: 46px; }
