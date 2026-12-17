@@ -91,6 +91,10 @@ export interface SiteAssets {
   avatar: string
   contactQr: string
   heroVideo: string
+  brandName: string
+  brandNameImage: string
+  heroSubtitle: string
+  heroSubtitleImage: string
   loginBackground?: string
 }
 

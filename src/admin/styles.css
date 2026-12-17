@@ -1,21 +1,21 @@
 :root {
-  --bg: #05080b;
-  --bg-deep: #020507;
-  --surface: #0a1014;
-  --panel: #0d151a;
-  --panel-2: #111c22;
-  --panel-3: #16232b;
-  --line: rgba(153, 190, 205, 0.1);
-  --line-strong: rgba(153, 190, 205, 0.2);
-  --text: #e9f1f5;
-  --muted: #8d9ca6;
-  --faint: #5a6a75;
-  --accent: #c8ff00;
-  --accent-dim: #9fcc00;
-  --accent-soft: rgba(200, 255, 0, 0.09);
-  --accent-line: rgba(200, 255, 0, 0.32);
-  --cyan: #3de2ff;
-  --cyan-soft: rgba(61, 226, 255, 0.08);
+  --bg: #0a0a0b;
+  --bg-deep: #060608;
+  --surface: #101012;
+  --panel: #161618;
+  --panel-2: #1d1d20;
+  --panel-3: #242427;
+  --line: #ffffff21;
+  --line-strong: #c8b38d50;
+  --text: #f5f5f7;
+  --muted: #c3c3c9;
+  --faint: #a2a2ab;
+  --accent: #c8b38d;
+  --accent-dim: #a79570;
+  --accent-soft: #c8b38d14;
+  --accent-line: #c8b38d50;
+  --cyan: #c8b38d;
+  --cyan-soft: #c8b38d14;
   --danger: #ff6470;
   --success: #48dc8f;
   --warning: #ffc857;
@@ -26,28 +26,28 @@
   --font: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --el-color-primary: #c8ff00;
-  --el-color-primary-light-3: #d5ff4d;
-  --el-color-primary-light-5: #e0ff80;
-  --el-color-primary-light-7: #eaffb3;
-  --el-color-primary-light-8: #f0ffcc;
-  --el-color-primary-light-9: #f7ffe6;
-  --el-color-primary-dark-2: #9fcc00;
-  --el-bg-color: #0d151a;
-  --el-bg-color-page: #05080b;
-  --el-bg-color-overlay: #111c22;
-  --el-text-color-primary: #e9f1f5;
-  --el-text-color-regular: #bdc9d1;
-  --el-text-color-secondary: #8d9ca6;
-  --el-text-color-placeholder: #5a6a75;
-  --el-border-color: #24313a;
-  --el-border-color-light: #1b262e;
-  --el-border-color-lighter: #162027;
-  --el-fill-color: #16232b;
-  --el-fill-color-light: #111c22;
-  --el-fill-color-lighter: #0e171c;
-  --el-fill-color-blank: #0a1014;
-  --el-mask-color: rgba(2, 5, 7, 0.8);
+  --el-color-primary: #c8b38d;
+  --el-color-primary-light-3: #d8c8a8;
+  --el-color-primary-light-5: #e2d7c2;
+  --el-color-primary-light-7: #ebe4d7;
+  --el-color-primary-light-8: #f2ede5;
+  --el-color-primary-light-9: #f8f5f0;
+  --el-color-primary-dark-2: #a79570;
+  --el-bg-color: #161618;
+  --el-bg-color-page: #0a0a0b;
+  --el-bg-color-overlay: #1d1d20;
+  --el-text-color-primary: #f5f5f7;
+  --el-text-color-regular: #c3c3c9;
+  --el-text-color-secondary: #a2a2ab;
+  --el-text-color-placeholder: #7f7f86;
+  --el-border-color: #323236;
+  --el-border-color-light: #27272b;
+  --el-border-color-lighter: #1d1d20;
+  --el-fill-color: #1d1d20;
+  --el-fill-color-light: #161618;
+  --el-fill-color-lighter: #101012;
+  --el-fill-color-blank: #0a0a0b;
+  --el-mask-color: rgba(6, 6, 8, 0.8);
   --el-border-radius-base: 9px;
   --el-border-radius-small: 7px;
   --el-font-family: var(--font);
@@ -288,7 +288,7 @@ button {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), rgba(200, 255, 0, 0.08) 45%, transparent);
+  background: linear-gradient(90deg, var(--accent), rgba(200, 179, 141, 0.08) 45%, transparent);
   opacity: 0.75;
 }
 
@@ -330,7 +330,7 @@ button {
   border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
-  box-shadow: 0 0 18px rgba(200, 255, 0, 0.08);
+  box-shadow: 0 0 18px rgba(200, 179, 141, 0.08);
 }
 
 .stat-value {
@@ -505,11 +505,11 @@ button {
 
 .el-button--primary:not(.is-plain) {
   color: #0a1000;
-  box-shadow: 0 0 20px rgba(200, 255, 0, 0.14);
+  box-shadow: 0 0 20px rgba(200, 179, 141, 0.14);
 }
 
 .el-button--primary:not(.is-plain):hover {
-  box-shadow: 0 0 28px rgba(200, 255, 0, 0.26);
+  box-shadow: 0 0 28px rgba(200, 179, 141, 0.26);
 }
 
 .el-button--primary.is-plain {
@@ -517,7 +517,7 @@ button {
   --el-button-bg-color: var(--accent-soft);
   --el-button-border-color: var(--accent-line);
   --el-button-hover-text-color: var(--accent);
-  --el-button-hover-bg-color: rgba(200, 255, 0, 0.18);
+  --el-button-hover-bg-color: rgba(200, 179, 141, 0.18);
   --el-button-hover-border-color: var(--accent);
 }
 
@@ -550,7 +550,7 @@ button {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
   --el-table-header-bg-color: #0e181e;
-  --el-table-row-hover-bg-color: rgba(200, 255, 0, 0.035);
+  --el-table-row-hover-bg-color: rgba(200, 179, 141, 0.035);
   --el-table-border-color: var(--line);
   --el-table-text-color: var(--text);
   --el-table-header-text-color: var(--muted);

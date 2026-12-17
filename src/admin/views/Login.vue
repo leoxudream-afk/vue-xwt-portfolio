@@ -148,7 +148,7 @@ async function submit() {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(200, 255, 0, 0.12), transparent 55%),
+    radial-gradient(ellipse at 50% -10%, rgba(200, 179, 141, 0.12), transparent 55%),
     radial-gradient(ellipse at 80% 100%, rgba(0, 120, 140, 0.14), transparent 50%),
     linear-gradient(180deg, rgba(5, 9, 12, 0.85), rgba(3, 6, 8, 0.95));
 }
@@ -181,7 +181,7 @@ async function submit() {
 .brand-logo {
   width: 76px;
   height: auto;
-  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 12px rgba(200, 255, 0, 0.3));
+  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 12px rgba(200, 179, 141, 0.3));
 }
 
 .brand-name {

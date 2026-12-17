@@ -302,9 +302,13 @@ async function applyBackground(path: string) {
   const current = store.state.content?.siteAssets
   const assets = {
     logo: current?.logo ?? '',
+    brandName: current?.brandName ?? '',
+    brandNameImage: current?.brandNameImage ?? '',
     avatar: current?.avatar ?? '',
     contactQr: current?.contactQr ?? '',
     heroVideo: current?.heroVideo ?? '',
+    heroSubtitle: current?.heroSubtitle ?? '',
+    heroSubtitleImage: current?.heroSubtitleImage ?? '',
     loginBackground: path,
   }
   return store.save('siteAssets', assets)

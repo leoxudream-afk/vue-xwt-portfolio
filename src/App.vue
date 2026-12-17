@@ -133,6 +133,18 @@ onMounted(() => {
 </script>
 
 <style>
+@font-face {
+  font-family: XInter;
+  src: url('/fonts/Inter.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: XHan;
+  src: url('/fonts/Han.otf') format('opentype');
+  font-weight: 250 900;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -163,37 +175,36 @@ body::-webkit-scrollbar {
 
 /* ========== 深色主题（默认） ========== */
 :root {
-  /* 前台配色规范（依据 XWT.docx 暗金方案）：暖黑底、象牙白标题、香槟金品牌色 */
-  --accent: #c5a46b; /* 品牌填充：主按钮 / 精选标记 / 时间轴节点 */
-  --accent-fg: #c5a46b; /* 强调文字与图标 */
-  --accent-hover: #dcc18f;
-  --accent-soft: rgba(197, 164, 107, 0.12);
-  --accent-border: rgba(197, 164, 107, 0.38);
+  /* 前台配色规范（XWT V7 包内 xwt.css 暗钛金）：与后台共用同一组色值 */
+  --accent: #c8b38d;
+  --accent-fg: #c8b38d;
+  --accent-hover: #e2d2b5;
+  --accent-soft: #c8b38d14;
+  --accent-border: #c8b38d50;
 
-  --bg-base: #10100f; /* 页面底色：首屏与内容区 */
-  --bg-raised: #151513; /* 分区背景：经历与页脚 */
-  --bg-card: #191917; /* 项目与能力卡片 */
-  --card-bg: #191917;
-  --card-hover: #22221f;
-  --bg-dark:
-    radial-gradient(circle at 15% 10%, rgba(197, 164, 107, 0.075), transparent 48%), var(--bg-base);
+  --bg-base: #0a0a0b;
+  --bg-raised: #101012;
+  --bg-card: #161618;
+  --card-bg: #161618;
+  --card-hover: #1d1d20;
+  --bg-dark: var(--bg-base);
   --bg-dark2: var(--bg-raised);
-  --surface-2: rgba(242, 240, 235, 0.05);
+  --surface-2: #1d1d20;
 
   --mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-  --text-main: #f2f0eb; /* 标题 */
-  --text-body: #c2bfb8; /* 正文 */
-  --text-sub: #c2bfb8;
-  --text-weak: #99958d; /* 辅助信息 */
+  --text-main: #f5f5f7;
+  --text-body: #c3c3c9;
+  --text-sub: #c3c3c9;
+  --text-weak: #a2a2ab;
 
-  --line: #35332e;
-  --experience-line: #35332e;
-  --border-weak: #35332e;
-  --card-border: #35332e;
+  --line: #ffffff21;
+  --experience-line: #c8b38d45;
+  --border-weak: #ffffff21;
+  --card-border: #323236;
 
-  --tag-bg: #191917;
-  --tag-border: #35332e;
+  --tag-bg: #161618;
+  --tag-border: #323236;
 
   --radius: 16px;
 
@@ -252,7 +263,7 @@ html.light {
 }
 
 body {
-  font-family: -apple-system, 'PingFang SC', sans-serif;
+  font-family: XInter, XHan, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   background: var(--bg-base);
   color: var(--text-main);
   line-height: 1.6;
@@ -273,7 +284,7 @@ img {
 
 /* 键盘可达：仅键盘聚焦时显示焦点环，不抹掉浏览器默认可访问性 */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-hover);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -303,5 +314,271 @@ img {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ========== XWT V7 设计包细节 ========== */
+#app .section-heading h2 {
+  font-family: XInter, XHan, 'PingFang SC', sans-serif;
+  font-size: clamp(34px, 3.6vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+#app .section-heading p {
+  color: #e2cda7;
+  letter-spacing: 0.13em;
+  font-size: 14px;
+}
+#home .hero-copy h1 {
+  font-weight: 700;
+  letter-spacing: -0.048em;
+}
+#home .hero-copy h1 span:first-child {
+  color: #e2cda7;
+  letter-spacing: 0.01em;
+}
+#home .hero-copy h1 span + span {
+  font-size: 0.91em;
+  line-height: 1.13;
+}
+#home .hero-copy p {
+  color: #f2f2f3;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+#home .hero-shade {
+  background:
+    linear-gradient(90deg, rgba(6, 9, 17, 0.72) 0%, rgba(8, 11, 19, 0.24) 55%, transparent 78%),
+    linear-gradient(transparent 45%, rgba(8, 10, 17, 0.62));
+}
+#app .work-page .work-intro h1 {
+  font-size: clamp(27px, 3.4vw, 56px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#app .work-page .story-item h2 {
+  color: #dec499;
+  letter-spacing: 0.035em;
+}
+#app .work-page .story-item p,
+#app .work-page .decision-list li {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.82;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+}
+#app .work-page .source-note {
+  color: #c3bfba;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#app .decision-no,
+#app .meta-cell,
+#app .reel .meter {
+  font-variant-numeric: tabular-nums;
+}
+#app .strength-card {
+  background: radial-gradient(ellipse at 98% 104%, #c8b38d0e, transparent 60%), var(--bg-card);
+  border-color: #303034;
+}
+#app .strength-card:hover {
+  transform: none;
+  border-color: #c8b38da0;
+  background: var(--card-hover);
+}
+#app .strength-card .tag-item::before {
+  content: '–  ';
+  color: var(--accent-fg);
+}
+@media (max-width: 768px) {
+  #app .section-heading h2 {
+    font-size: 32px;
+  }
+}
+
+/* V7 首屏轮播：横向大卡片、叠加文字与进度条 */
+#home .work-gallery {
+  --card-width: clamp(265px, min(28vw, 39vh), 440px);
+  bottom: max(64px, 128px - 6vh);
+}
+#home .work-card {
+  aspect-ratio: auto;
+}
+#home .card-media {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(90deg, #17191e 0%, #17191e 48%, #0d0e11 100%);
+}
+#home .card-media::before {
+  content: attr(data-no) ' — ' attr(data-en);
+  top: 8%;
+  left: 8%;
+  color: #c8b38d;
+  font: 600 10px XInter, Arial, sans-serif;
+  letter-spacing: 0.12em;
+}
+#home .card-media::after {
+  content: attr(data-title);
+  top: 38%;
+  left: 8%;
+  right: auto;
+  bottom: auto;
+  color: #faf9f5;
+  font-size: clamp(15px, 1.23vw, 20px);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#home .card-media img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+#home .card-caption {
+  position: absolute;
+  left: 8%;
+  top: 55%;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  gap: 0;
+}
+#home .card-caption span {
+  display: block;
+  color: #d7d8dc;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 400;
+  white-space: normal;
+}
+#home .card-caption small {
+  display: none;
+}
+#home .card-caption span::after {
+  content: '↗';
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 10px;
+  border: 1px solid #c8b38d88;
+  border-radius: 50%;
+  color: #e2cda7;
+  font-size: 13px;
+  vertical-align: middle;
+}
+#home .work-card.center {
+  box-shadow: 0 0 0 1.5px #e0c594, 0 10px 36px #0008;
+}
+#home .work-card.center:hover {
+  box-shadow: 0 0 0 2px #ffe2ab, 0 18px 32px #0009;
+}
+#home .gallery-arrow {
+  position: absolute;
+  top: calc(50% + 120px);
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff4d;
+  border-radius: 50%;
+  background: #0a0a0bcc;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+#home .gallery-arrow.prev { left: 24px; }
+#home .gallery-arrow.next { right: 24px; }
+#home .gallery-meter {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #d7d8dc;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#home .gallery-meter i {
+  display: block;
+  width: clamp(80px, 10vw, 150px);
+  height: 2px;
+  background: #ffffff35;
+}
+#home .gallery-meter b {
+  display: block;
+  height: 100%;
+  background: #e2c795;
+  transition: width 0.34s;
+}
+@media (max-width: 768px) {
+  #home .work-gallery {
+    --card-width: clamp(213px, 69vw, 318px);
+    bottom: 72px;
+  }
+  #home .gallery-arrow { top: calc(50% + 90px); }
+  #home .gallery-meter { bottom: 24px; }
+}
+
+/* V7 背景：正文纯暗钛金，联系区使用包内 wave */
+#home .hero-section {
+  background: var(--bg-base);
+}
+#app .works-section {
+  background: var(--bg-base);
+}
+#app .experience-section,
+#app .strengths-section {
+  background: var(--bg-raised);
+}
+#app .contact-section {
+  background:
+    linear-gradient(#0a0a0b55, #0a0a0b55),
+    url('/images/v7-wave.webp') center / cover no-repeat, var(--bg-base);
+}
+</style>
+
+<style src="./v7.css"></style>
+
+<style>
+/* V7 包代码接入后的局部修正：保留卡片的文字层与人物主视觉 */
+#home .tile .card-media,
+#home .tile .card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: none;
+}
+#home .tile .card-media::before,
+#home .tile .card-media::after,
+#home .tile .card-caption {
+  content: none;
+  display: none;
+}
+/* 详情页封面：完整展示，比例跟随原图 */
+#app .work-cover {
+  width: 100%;
+  max-width: 100%;
+  margin: 32px 0 0;
+}
+#app .work-cover img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
 }
 </style>

@@ -12,7 +12,13 @@
         alt="品牌logo"
         class="brand-mark"
       />
-      <span>XWT</span>
+      <img
+        v-if="siteAssets.brandNameImage"
+        :src="siteAssets.brandNameImage"
+        alt="品牌名称"
+        class="brand-name-image"
+      />
+      <span v-else>{{ siteAssets.brandName || 'XWT' }}</span>
     </a>
 
     <nav class="nav-links">
@@ -26,13 +32,13 @@
         href="#works"
         :class="{ 'nav-active': activeId === 'works' }"
         @click.prevent="scrollToSection('works')"
-        >服务内容</a
+        >精选作品</a
       >
       <a
         href="#strengths"
         :class="{ 'nav-active': activeId === 'strengths' }"
         @click.prevent="scrollToSection('strengths')"
-        >个人优势</a
+        >设计能力</a
       >
     </nav>
 
@@ -55,8 +61,8 @@
 
     <nav v-if="menuOpen" class="mobile-nav">
       <a href="#experience" @click.prevent="goMobile('experience')">工作经历</a>
-      <a href="#works" @click.prevent="goMobile('works')">服务内容</a>
-      <a href="#strengths" @click.prevent="goMobile('strengths')">个人优势</a>
+      <a href="#works" @click.prevent="goMobile('works')">精选作品</a>
+      <a href="#strengths" @click.prevent="goMobile('strengths')">设计能力</a>
       <a href="#contact" @click.prevent="goMobile('contact')">联系方式</a>
     </nav>
   </header>
@@ -120,10 +126,10 @@ onUnmounted(() => {
 
 <style scoped>
 .nav-bar {
-  --nav-bg: rgba(16, 16, 15, 0.72);
-  --nav-text: #f2f0eb;
-  --nav-item-default-bg: rgba(242, 240, 235, 0.08);
-  --nav-item-border: rgba(197, 164, 107, 0.28);
+  --nav-bg: #0a0a0bef;
+  --nav-text: #dadbe0;
+  --nav-item-default-bg: #ffffff0b;
+  --nav-item-border: #c8b38d99;
   --nav-border-weak: rgba(53, 51, 46, 0.7);
 
   position: fixed;
@@ -165,24 +171,25 @@ onUnmounted(() => {
   text-decoration: none;
 }
 .brand-mark {
-  background: var(--accent);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  background: none;
+  border-radius: 0;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+.brand-name-image {
+  display: block;
+  width: auto;
+  height: 24px;
+  max-width: 140px;
+  object-fit: contain;
 }
 .brand span {
-  letter-spacing: 0.035em;
-  font-family:
-    DIN Pro,
-    Arial,
-    Helvetica,
-    sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-family: XInter, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 750;
 }
 
 .nav-links {
@@ -212,8 +219,16 @@ onUnmounted(() => {
 }
 
 .nav-links a.nav-active {
-  background: transparent;
-  border: 1px solid var(--nav-item-border);
+  background: none;
+  border: none;
+  color: #e2d2b5;
+  text-decoration: underline;
+  text-underline-offset: 9px;
+  text-decoration-thickness: 2px;
+}
+.nav-bar.at-intro .nav-links a.nav-active {
+  color: var(--nav-text);
+  text-decoration: none;
 }
 
 .nav-links a:hover {

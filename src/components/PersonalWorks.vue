@@ -7,7 +7,7 @@
       <header class="section-heading">
         <div class="heading-copy">
           <p>个人作品</p>
-          <h2>Personal Works <span>↘</span></h2>
+          <h2>Selected Work</h2>
         </div>
         <div class="carousel-nav">
           <button aria-label="上一组" :disabled="atStart" @click="prev"><ChevronLeft :size="18" /></button>
@@ -165,8 +165,8 @@ const handleCardClick = (work) => {
 .works-section {
   padding: var(--section-pad-y) var(--section-pad-x);
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.9), rgba(16, 16, 15, 0.96)),
-    url('/images/bg-matte-gold.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.9), rgba(16, 16, 15, 0.52) 62%, rgba(16, 16, 15, 0.7)),
+    url('/images/bg-matte-gold.webp') center right / cover no-repeat, var(--bg-base);
 }
 
 .section-inner {
@@ -238,13 +238,6 @@ const handleCardClick = (work) => {
   font-size: clamp(42px, 4.4vw, 72px);
   font-weight: 300;
   line-height: 0.95;
-}
-.section-heading h2 span {
-  color: var(--accent-fg);
-  margin-left: 9px;
-  font-size: 0.42em;
-  display: inline-block;
-  transform: translateY(-0.08em);
 }
 
 .works-grid {
@@ -485,9 +478,6 @@ const handleCardClick = (work) => {
   }
   .section-heading h2 {
     font-size: clamp(24px, 7vw, 32px);
-  }
-  .section-heading h2 span {
-    margin-left: 4px;
   }
   .section-heading {
     gap: 8px;

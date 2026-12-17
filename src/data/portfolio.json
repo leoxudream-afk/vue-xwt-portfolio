@@ -307,33 +307,9 @@
       "roleDetail": "团队 4 人（产品 1、设计 1、前端 2）；我负责移动端信息架构与界面设计，与烟站业务负责人梳理全链路流程。"
     },
     {
-      "id": 2,
-      "title": "智慧文旅运营管理平台",
-      "img": "/images/work-03.png",
-      "tags": [
-        "文旅",
-        "移动端",
-        "大屏"
-      ],
-      "year": "2024",
-      "role": "产品设计 / 视觉设计",
-      "org": "康旅小镇 · 玛御谷温泉小镇",
-      "desc": "面向温泉文旅小镇的一体化运营平台，移动端承载住宿、门票、活动等游客服务，大屏侧汇总客流、营收与设备状态，让运营方在一张屏上掌握全域经营情况。",
-      "visible": true,
-      "context": "小镇住宿、门票、活动与客流、营收、设备监控分属不同系统，运营方每天要手动汇总多张报表。",
-      "challenge": "移动端面向游客、大屏面向管理者，信息密度与阅读距离完全不同，但数据口径必须一致。",
-      "decisions": [
-        "先统一指标字典再分别设计两端——避免同一个营收出现两个数字。",
-        "移动端以\"行程\"为主线组织服务，预订与核销收进最少步骤——缩短游客路径。",
-        "大屏用客流、营收、设备三区分层，明细靠下钻——一眼可读、按需深入。"
-      ],
-      "outcome": "运营晨会从多表拼凑转为看一张屏，移动端核销稳定支撑节假日高峰。",
-      "roleDetail": "我负责双端界面与视觉规范，与小镇运营方及前端协作。"
-    },
-    {
       "id": 3,
       "title": "大屏医疗设备评审系统",
-      "img": "/images/work-04.png",
+      "img": "/images/v7/cover-02.webp",
       "tags": [
         "医疗",
         "后台系统",
@@ -352,7 +328,37 @@
         "大屏只呈现进度与汇总，精确操作留在后台并共用数据源——各取所需而不失一致。"
       ],
       "outcome": "评审全过程在线留痕，意见与分数可逐项回溯，历史案例回放验证节点与归档一一对应。",
-      "roleDetail": "我负责后台与大屏界面设计，与医院设备科和评审专家代表协作。"
+      "roleDetail": "我负责后台与大屏界面设计，与医院设备科和评审专家代表协作。",
+      "gallery": [
+        "/images/v7/original-02.webp"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "智慧文旅运营管理平台",
+      "img": "/images/v7/cover-01.webp",
+      "tags": [
+        "文旅",
+        "移动端",
+        "大屏"
+      ],
+      "year": "2024",
+      "role": "产品设计 / 视觉设计",
+      "org": "康旅小镇 · 玛御谷温泉小镇",
+      "desc": "面向温泉文旅小镇的一体化运营平台，移动端承载住宿、门票、活动等游客服务，大屏侧汇总客流、营收与设备状态，让运营方在一张屏上掌握全域经营情况。",
+      "visible": true,
+      "context": "小镇住宿、门票、活动与客流、营收、设备监控分属不同系统，运营方每天要手动汇总多张报表。",
+      "challenge": "移动端面向游客、大屏面向管理者，信息密度与阅读距离完全不同，但数据口径必须一致。",
+      "decisions": [
+        "先统一指标字典再分别设计两端——避免同一个营收出现两个数字。",
+        "移动端以\"行程\"为主线组织服务，预订与核销收进最少步骤——缩短游客路径。",
+        "大屏用客流、营收、设备三区分层，明细靠下钻——一眼可读、按需深入。"
+      ],
+      "outcome": "运营晨会从多表拼凑转为看一张屏，移动端核销稳定支撑节假日高峰。",
+      "roleDetail": "我负责双端界面与视觉规范，与小镇运营方及前端协作。",
+      "gallery": [
+        "/images/v7/original-01.webp"
+      ]
     },
     {
       "id": 4,
@@ -398,7 +404,7 @@
     {
       "id": 5,
       "title": "财务共享服务管理应用",
-      "img": "/images/work-06.png",
+      "img": "/images/v7/cover-03.webp",
       "tags": [
         "财务",
         "B端",
@@ -417,12 +423,15 @@
         "审批节点可视化，单据位置与责任人一眼可见——把流程状态显性化。"
       ],
       "outcome": "单据转入统一工作台，重复录入减少，跨部门审批不再依赖线下催办。",
-      "roleDetail": "我负责工作台界面与表单设计，与共享中心财务及流程顾问协作。"
+      "roleDetail": "我负责工作台界面与表单设计，与共享中心财务及流程顾问协作。",
+      "gallery": [
+        "/images/v7/original-03.webp"
+      ]
     },
     {
       "id": 6,
       "title": "宇舟检测项目 · 工程质量检测业务管理系统",
-      "img": "/images/work-07.png",
+      "img": "/images/v7/cover-04.webp",
       "tags": [
         "工程检测",
         "后台系统",
@@ -441,12 +450,15 @@
         "明细留在后台、大屏只做汇总，共用数据源——精确与概览分离。"
       ],
       "outcome": "检测流程全程在线留痕，报告时效与节点责任均可追溯。",
-      "roleDetail": "我负责业务后台与大屏设计，与检测机构流程负责人协作。"
+      "roleDetail": "我负责业务后台与大屏设计，与检测机构流程负责人协作。",
+      "gallery": [
+        "/images/v7/original-04.webp"
+      ]
     },
     {
       "id": 7,
       "title": "青农活动 · 全民运动 健身不止",
-      "img": "/images/work-08.png",
+      "img": "/images/v7/cover-05.webp",
       "tags": [
         "小程序",
         "活动",
@@ -465,12 +477,15 @@
         "激励做成可累积、可展示的成就——给分享一个明确理由。"
       ],
       "outcome": "参与路径收敛为单一入口，打卡与答题形成日常习惯，用户自发分享成为主要传播来源。",
-      "roleDetail": "我负责小程序交互与界面设计，与活动运营方协作。"
+      "roleDetail": "我负责小程序交互与界面设计，与活动运营方协作。",
+      "gallery": [
+        "/images/v7/original-05.webp"
+      ]
     },
     {
       "id": 8,
       "title": "高血压自我管理助手系统",
-      "img": "/images/work-09.png",
+      "img": "/images/v7/cover-06.webp",
       "tags": [
         "医疗",
         "健康管理",
@@ -489,12 +504,15 @@
         "饮食、运动与用药提醒按天推送、可一键记录——把专业建议变成日常动作。"
       ],
       "outcome": "患者可在手机端完成日常监测与随访，数据沉淀为连续曲线，医生端能快速识别异常波动。",
-      "roleDetail": "我负责双端界面与适老化设计，与卫健委及临床医生协作。"
+      "roleDetail": "我负责双端界面与适老化设计，与卫健委及临床医生协作。",
+      "gallery": [
+        "/images/v7/original-06.webp"
+      ]
     },
     {
       "id": 9,
       "title": "雷电风险评估",
-      "img": "/images/work-10.png",
+      "img": "/images/v7/cover-07.webp",
       "tags": [
         "气象",
         "移动端",
@@ -513,12 +531,15 @@
         "预警等级与应对建议同步推送——让数据变成可执行的指令。"
       ],
       "outcome": "一线人员可随时查看风险等级并采取对应措施，多轮预警验证中等级与建议保持一致。",
-      "roleDetail": "我负责移动端界面与信息分层，与气象服务团队及一线安全员协作。"
+      "roleDetail": "我负责移动端界面与信息分层，与气象服务团队及一线安全员协作。",
+      "gallery": [
+        "/images/v7/original-07.webp"
+      ]
     },
     {
       "id": 10,
       "title": "云南省公共充电基础设施建设运营监管平台",
-      "img": "/images/work-11.png",
+      "img": "/images/v7/cover-08.webp",
       "tags": [
         "新能源",
         "监管",
@@ -537,12 +558,15 @@
         "点选场站即可下钻明细，三级递进——兼顾宏观监管与具体处置。"
       ],
       "outcome": "全省充电网络形成统一监管视图，建设进度与故障点位可快速定位，已用于监管例会的现场决策。",
-      "roleDetail": "团队 4 人（产品 1、设计 1、前端 1、GIS 1）；我负责大屏信息架构与可视化设计，与省监管平台产品、地图数据团队协作。"
+      "roleDetail": "团队 4 人（产品 1、设计 1、前端 1、GIS 1）；我负责大屏信息架构与可视化设计，与省监管平台产品、地图数据团队协作。",
+      "gallery": [
+        "/images/v7/original-08.webp"
+      ]
     },
     {
       "id": 11,
       "title": "昆明经开区干部管理综合系统",
-      "img": "/images/work-12.png",
+      "img": "/images/v7/cover-09.webp",
       "tags": [
         "政务",
         "后台系统",
@@ -561,12 +585,15 @@
         "用统一的列表加详情模式承载大量字段——降低管理成本。"
       ],
       "outcome": "人事信息集中到统一系统，考核与培训形成连续记录，跨部门协作不再依赖线下传递材料。",
-      "roleDetail": "我负责后台信息架构与界面设计，与经开区管委会人事部门协作。"
+      "roleDetail": "我负责后台信息架构与界面设计，与经开区管委会人事部门协作。",
+      "gallery": [
+        "/images/v7/original-09.webp"
+      ]
     },
     {
       "id": 12,
       "title": "昆明市数智工会信息平台",
-      "img": "/images/work-13.png",
+      "img": "/images/v7/cover-10.webp",
       "gallery": [
         "/images/work-13-1.png"
       ],
@@ -593,7 +620,7 @@
     {
       "id": 13,
       "title": "玉溪市全民义务植树数字化管理平台",
-      "img": "/images/work-14.png",
+      "img": "/images/v7/cover-11.webp",
       "tags": [
         "政务",
         "数字化",
@@ -612,12 +639,15 @@
         "两端通过树木编号关联——公众参与与管理数据一一对应。"
       ],
       "outcome": "每棵树从认领到养护形成完整记录，认领数据与养护台账可一一对应。",
-      "roleDetail": "我负责公众端与管理端界面设计，与义务植树网运营方协作。"
+      "roleDetail": "我负责公众端与管理端界面设计，与义务植树网运营方协作。",
+      "gallery": [
+        "/images/v7/original-11.webp"
+      ]
     },
     {
       "id": 14,
       "title": "曲靖第六自来水厂智慧工厂管理平台",
-      "img": "/images/work-15.png",
+      "img": "/images/v7/cover-12.webp",
       "tags": [
         "水务",
         "智慧工厂",
@@ -636,7 +666,10 @@
         "能耗数据单独成区支撑节能决策——兼顾运行与成本。"
       ],
       "outcome": "水厂运行状态集中可视，异常响应更快，预警触发与处置记录可闭环追溯。",
-      "roleDetail": "我负责大屏信息架构与可视化设计，与水厂运维团队及设备系统方协作。"
+      "roleDetail": "我负责大屏信息架构与可视化设计，与水厂运维团队及设备系统方协作。",
+      "gallery": [
+        "/images/v7/original-12.webp"
+      ]
     },
     {
       "id": 15,
@@ -682,7 +715,7 @@
       "tag": "作品集",
       "title": "完整作品集",
       "desc": "图片 / 视频 / PDF 方案呈现",
-      "img": "/images/01-1-封面.png",
+      "img": "/images/section0.jpg",
       "featured": false
     },
     {
@@ -737,7 +770,7 @@
         "后台界面与表单组件设计",
         "高保真交付与开发对接"
       ],
-      "img": "/icons/icon-b-admin-design.png",
+      "img": "/images/1.svg",
       "wide": false
     },
     {
@@ -749,7 +782,7 @@
         "图表组件视觉设计",
         "大屏适配与动效设计"
       ],
-      "img": "/icons/icon-data-visual.png",
+      "img": "/images/2.svg",
       "wide": false
     },
     {
@@ -761,7 +794,7 @@
         "巡检类功能界面设计",
         "多端组件规范输出"
       ],
-      "img": "/icons/icon-mobile-app.png",
+      "img": "/images/3.svg",
       "wide": false
     },
     {
@@ -773,7 +806,7 @@
         "项目功能清单梳理",
         "投标材料配图制作"
       ],
-      "img": "/icons/icon-bid-document.png",
+      "img": "/images/4.svg",
       "wide": true
     },
     {
@@ -785,7 +818,7 @@
         "Vue3基础业务开发",
         "ElementPlus组件应用"
       ],
-      "img": "/icons/icon-vue-frontend.png",
+      "img": "/images/5.svg",
       "wide": true
     }
   ],
@@ -892,7 +925,7 @@
       "titleEn": "PORTFOLIO COLLECTIONS",
       "slogan": "把每一次设计，整理成可以被翻阅的故事",
       "intro": "按项目整理的完整作品集，支持图片、视频与 PDF 方案呈现。",
-      "cover": "/images/01-1-封面.png",
+      "cover": "/images/section0.jpg",
       "works": [],
       "capabilities": [
         "多图叙事",
@@ -903,10 +936,14 @@
     }
   ],
   "siteAssets": {
-    "logo": "/logo.svg",
-    "avatar": "/images/experience-ip.png",
+    "logo": "/images/nav1.svg",
+    "brandName": "XWT",
+    "brandNameImage": "/images/XWT.png",
+    "avatar": "/images/v7-avatar.webp",
     "contactQr": "/images-opt/contact-qr-480.webp",
     "heroVideo": "/images/hero-bg-4k-3.mp4",
+    "heroSubtitle": "业务系统 · 移动应用 · 数据可视化",
+    "heroSubtitleImage": "",
     "loginBackground": "/hero-bg-4k-3.mp4"
   },
   "portfolioCollections": [

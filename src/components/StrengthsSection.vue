@@ -6,7 +6,7 @@
     <div class="section-inner">
       <header class="section-heading">
         <p>个人优势</p>
-        <h2>Personal strengths <span>↘</span></h2>
+        <h2>Expertise</h2>
       </header>
 
       <div class="strengths-grid">
@@ -70,8 +70,8 @@ function fallbackToOriginal(event) {
 .strengths-section {
   isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.94)),
-    url('/images/bg-gold-particles.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.88), rgba(16, 16, 15, 0.52) 58%, rgba(16, 16, 15, 0.64)),
+    url('/images/bg-gold-particles.webp') center right / cover no-repeat, var(--bg-base);
   min-height: 100svh;
   padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
@@ -117,13 +117,6 @@ html.light .strengths-section {
   font-weight: 300;
   line-height: 0.95;
 }
-.section-heading h2 span {
-  color: var(--accent-fg);
-  margin-left: 9px;
-  font-size: 0.42em;
-  display: inline-block;
-  transform: translateY(-0.08em);
-}
 
 .strengths-grid {
   flex: 1;
@@ -159,15 +152,15 @@ html.light .strengths-section {
   transform: translateY(-8px);
   background: var(--accent);
   border-color: var(--accent);
-  color: #10100f;
+  color: #0a0a0b;
 }
 .strength-card:hover .meta span {
-  background: rgba(3, 8, 18, 0.14);
-  border-color: rgba(3, 8, 18, 0.24);
-  color: #10100f;
+  background: rgba(10, 10, 11, 0.14);
+  border-color: rgba(10, 10, 11, 0.24);
+  color: #0a0a0b;
 }
 .strength-card:hover .meta small {
-  color: rgba(3, 8, 18, 0.47);
+  color: rgba(10, 10, 11, 0.47);
 }
 
 .meta {
@@ -224,7 +217,7 @@ html.light .strengths-section {
   transition: color 0.26s;
 }
 .strength-card:hover h3 span {
-  color: #10100f;
+  color: #0a0a0b;
 }
 
 .details {
@@ -256,13 +249,13 @@ html.light .strengths-section {
 /* 三色标签是固定视觉语言，深浅通用 */
 .tag-0 {
   background: #fff;
-  color: #151513;
+  color: #101012;
   top: 0;
   left: 0;
   z-index: 1;
 }
 .tag-1 {
-  background: #151513;
+  background: #101012;
   color: #fff;
   top: 36px;
   left: 80px;

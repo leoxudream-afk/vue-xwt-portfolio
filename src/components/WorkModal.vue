@@ -109,13 +109,18 @@
               <img
                 :src="imgSrc(item.img)"
                 :srcset="imgSrcSet(item.img)"
-                sizes="(max-width: 768px) 46vw, 260px"
+                sizes="(max-width: 768px) 40vw, 280px"
                 :data-original="item.img"
                 :alt="`${item.title}项目封面`"
                 loading="lazy"
                 decoding="async"
                 @error="fallbackToOriginal"
               />
+              <span class="related-copy">
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.year }} · {{ (item.tags || [])[0] || '案例' }}</small>
+              </span>
+              <ArrowUpRight :size="16" class="related-link-arrow" />
             </a>
           </div>
           <button class="related-nav" aria-label="向右滑动项目图片" @click="scrollRelated(1)">
@@ -217,7 +222,7 @@ const hasStory = computed(() =>
   height: var(--nav-height);
   padding: 0 var(--section-pad-x, clamp(20px, 5vw, 72px));
   border-bottom: 1px solid var(--border-weak);
-  background: rgba(11, 10, 9, 0.72);
+  background: rgba(10, 10, 11, 0.72);
   backdrop-filter: blur(20px);
 }
 .work-back,
@@ -446,24 +451,55 @@ const hasStory = computed(() =>
   display: none;
 }
 .related-thumb {
-  display: block;
-  flex: 0 0 190px;
-  width: 190px;
-  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 clamp(260px, 36vw, 380px);
+  min-width: 0;
+  min-height: 96px;
+  padding: 8px 14px 8px 8px;
   overflow: hidden;
-  border-radius: 10px;
-  background: #151513;
-  transition: transform 0.2s, opacity 0.2s;
+  border: 1px solid var(--border-weak);
+  border-radius: 12px;
+  background: var(--bg-card);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
 }
 .related-thumb:hover {
   transform: translateY(-3px);
-  opacity: 0.88;
+  border-color: var(--accent-border);
+  background: var(--card-hover);
 }
 .related-thumb img {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex: 0 0 42%;
+  width: 42%;
+  height: 80px;
+  border-radius: 8px;
   object-fit: cover;
+}
+.related-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.related-copy strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.related-copy small {
+  color: var(--text-weak);
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+.related-link-arrow {
+  flex: none;
+  color: var(--accent-fg);
 }
 .work-footer {
   display: flex;
@@ -474,8 +510,8 @@ const hasStory = computed(() =>
   border: 1px solid var(--border-weak);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.96)),
-    url('/images/bg-gold-contours.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.84), rgba(16, 16, 15, 0.54) 60%, rgba(16, 16, 15, 0.7)),
+    url('/images/bg-gold-contours.webp') center right / cover no-repeat, var(--bg-base);
   color: var(--text-weak);
   font-family: var(--mono, monospace);
   font-size: 10px;

@@ -65,9 +65,9 @@ onMounted(() => store.load())
   gap: 14px;
   padding: 16px 20px;
   margin-bottom: 18px;
-  border: 1px solid rgba(200, 255, 0, 0.22);
+  border: 1px solid rgba(200, 179, 141, 0.22);
   border-radius: 14px;
-  background: linear-gradient(100deg, rgba(200, 255, 0, 0.07), rgba(16, 25, 38, 0.5));
+  background: linear-gradient(100deg, rgba(200, 179, 141, 0.07), rgba(16, 25, 38, 0.5));
 }
 .sync-icon {
   display: inline-flex;
@@ -77,8 +77,8 @@ onMounted(() => store.load())
   height: 36px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(200, 255, 0, 0.12);
-  color: #c8ff00;
+  background: rgba(200, 179, 141, 0.12);
+  color: #c8b38d;
 }
 .sync-copy { display: flex; flex-direction: column; gap: 3px; }
 .sync-copy strong { color: #e8f5c0; font-size: 13px; }

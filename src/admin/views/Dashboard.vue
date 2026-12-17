@@ -464,7 +464,7 @@ onMounted(async () => {
 }
 .visit-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
 .visit-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
-.visit-card.blue .visit-icon { background: rgba(61, 226, 255, 0.1); color: var(--cyan); }
+.visit-card.blue .visit-icon { background: rgba(200, 179, 141, 0.1); color: var(--cyan); }
 .visit-card.purple .visit-icon { background: rgba(196, 125, 255, 0.12); color: #c47dff; }
 .visit-card.amber .visit-icon { background: rgba(255, 200, 87, 0.12); color: var(--warning); }
 .visit-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }

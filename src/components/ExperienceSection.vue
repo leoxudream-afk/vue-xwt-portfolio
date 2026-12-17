@@ -5,7 +5,7 @@
   >
     <div class="section-inner">
       <header class="section-heading">
-        <h2>WORK EXPERIENCE <span>↘</span></h2>
+        <h2>Experience</h2>
         <p>个人经历</p>
       </header>
 
@@ -111,8 +111,8 @@ const careers = careerList
 <style scoped>
 .experience-section {
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.88), rgba(16, 16, 15, 0.96)),
-    url('/images/bg-matte-gold.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.9), rgba(16, 16, 15, 0.5) 62%, rgba(16, 16, 15, 0.68)),
+    url('/images/bg-matte-gold.webp') center right / cover no-repeat, var(--bg-base);
   padding: var(--section-pad-y) var(--section-pad-x);
 }
 html.light .experience-section {
@@ -149,13 +149,6 @@ html.light .experience-section {
   font-size: clamp(34px, 3.5vw, 58px);
   font-weight: 300;
   line-height: 1;
-}
-.section-heading h2 span {
-  color: var(--accent-fg);
-  margin-left: 8px;
-  font-size: 0.48em;
-  display: inline-block;
-  transform: translateY(-0.1em);
 }
 
 .profile {

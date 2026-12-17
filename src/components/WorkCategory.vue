@@ -367,7 +367,7 @@ watch([isSpecial, isCollection], () => {
 
 /* ========== 顶部导航 ========== */
 .cat-topbar {
-  --top-bg: rgba(11, 10, 9, 0.72);
+  --top-bg: rgba(10, 10, 11, 0.72);
   --top-text: #ffffffe6;
   --top-border: var(--border-weak);
   position: fixed;
@@ -387,7 +387,7 @@ watch([isSpecial, isCollection], () => {
 }
 html.light .cat-topbar {
   --top-bg: rgba(255, 255, 255, 0.7);
-  --top-text: #151513;
+  --top-text: #101012;
   --top-border: rgba(0, 0, 0, 0.08);
 }
 .cat-top {
@@ -502,9 +502,9 @@ html.light .cat-hero-bg {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(11, 10, 9, 0.96) 0%,
-    rgba(11, 10, 9, 0.86) 42%,
-    rgba(11, 10, 9, 0.58) 100%
+    rgba(10, 10, 11, 0.96) 0%,
+    rgba(10, 10, 11, 0.86) 42%,
+    rgba(10, 10, 11, 0.58) 100%
   );
 }
 html.light .cat-hero-shade {
@@ -544,7 +544,7 @@ html.light .cat-hero-shade {
   text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 html.light .cat-title {
-  color: #151513;
+  color: #101012;
   text-shadow: none;
 }
 .cat-title-en {
@@ -597,7 +597,7 @@ html.light .cat-intro {
   gap: clamp(24px, 4vw, 56px);
   padding: 20px 28px;
   border-radius: 18px;
-  background: rgba(11, 10, 9, 0.72);
+  background: rgba(10, 10, 11, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(16px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
@@ -685,7 +685,7 @@ html.light .cat-hero-stats {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #10100f;
+  background: #0a0a0b;
 }
 .work-cover img {
   width: 100%;
@@ -863,7 +863,7 @@ html.light .cat-hero-stats {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #10100f;
+  background: #0a0a0b;
 }
 .annual-cover img,
 .annual-cover video {
@@ -1011,8 +1011,8 @@ html.light .cat-hero-stats {
 .cat-footer {
   padding: var(--section-pad-y) var(--section-pad-x) var(--space-5);
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.96)),
-    url('/images/bg-gold-contours.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.84), rgba(16, 16, 15, 0.54) 60%, rgba(16, 16, 15, 0.7)),
+    url('/images/bg-gold-contours.webp') center right / cover no-repeat, var(--bg-base);
   border-top: 1px solid var(--border-weak);
 }
 .footer-inner {
@@ -1118,7 +1118,7 @@ html.light .cat-hero-stats {
   padding: 8px 14px;
   border-radius: 999px;
   background: var(--accent);
-  color: #10100f;
+  color: #0a0a0b;
   font-size: 11px;
   font-weight: 600;
 }

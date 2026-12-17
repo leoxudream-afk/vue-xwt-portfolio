@@ -328,7 +328,7 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 255, 0, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(200, 179, 141, 0.12), transparent 70%);
   pointer-events: none;
 }
 .hero-main,
@@ -340,7 +340,7 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #c8ff00;
+  color: #c8b38d;
   font-family: var(--mono, monospace);
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -348,7 +348,7 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
 .page-eyebrow span {
   width: 18px;
   height: 2px;
-  background: #c8ff00;
+  background: #c8b38d;
 }
 .page-title {
   margin: 10px 0 8px;
@@ -400,18 +400,18 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   color: #fff;
 }
 .theme-switch-btn.active {
-  background: rgba(200, 255, 0, 0.14);
-  color: #c8ff00;
-  box-shadow: inset 0 0 0 1px rgba(200, 255, 0, 0.3);
+  background: rgba(200, 179, 141, 0.14);
+  color: #c8b38d;
+  box-shadow: inset 0 0 0 1px rgba(200, 179, 141, 0.3);
 }
 .sync-banner {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  border: 1px solid rgba(200, 255, 0, 0.22);
+  border: 1px solid rgba(200, 179, 141, 0.22);
   border-radius: 14px;
-  background: linear-gradient(100deg, rgba(200, 255, 0, 0.07), rgba(16, 25, 38, 0.5));
+  background: linear-gradient(100deg, rgba(200, 179, 141, 0.07), rgba(16, 25, 38, 0.5));
 }
 .sync-icon {
   display: inline-flex;
@@ -421,8 +421,8 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   height: 36px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(200, 255, 0, 0.12);
-  color: #c8ff00;
+  background: rgba(200, 179, 141, 0.12);
+  color: #c8b38d;
 }
 .sync-copy {
   display: flex;
@@ -442,10 +442,10 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   display: inline-block;
   margin-left: 8px;
   padding: 2px 8px;
-  border: 1px solid rgba(200, 255, 0, 0.28);
+  border: 1px solid rgba(200, 179, 141, 0.28);
   border-radius: 20px;
-  background: rgba(200, 255, 0, 0.06);
-  color: #c8ff00;
+  background: rgba(200, 179, 141, 0.06);
+  color: #c8b38d;
   font-size: 10px;
   font-weight: 500;
   vertical-align: 2px;
@@ -473,9 +473,9 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   color: #fff;
 }
 .editor-tab.active {
-  background: rgba(200, 255, 0, 0.14);
-  color: #c8ff00;
-  box-shadow: inset 0 0 0 1px rgba(200, 255, 0, 0.3);
+  background: rgba(200, 179, 141, 0.14);
+  color: #c8b38d;
+  box-shadow: inset 0 0 0 1px rgba(200, 179, 141, 0.3);
 }
 .resume-layout {
   display: grid;
@@ -562,7 +562,7 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   height: 11px;
   margin-right: 7px;
   border-radius: 2px;
-  background: #c8ff00;
+  background: #c8b38d;
   vertical-align: -1px;
 }
 .image-fields {
@@ -601,8 +601,8 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   color: #ff8a8a;
 }
 .mini-add:hover {
-  border-color: #c8ff00;
-  color: #c8ff00;
+  border-color: #c8b38d;
+  color: #c8b38d;
 }
 .empty-hint {
   padding: 16px;
@@ -618,10 +618,10 @@ function updateDetails(career: ResumeData['careers'][number], value: string) {
   gap: 6px;
   margin-top: 14px;
   padding: 8px 12px;
-  border: 1px dashed rgba(200, 255, 0, 0.35);
+  border: 1px dashed rgba(200, 179, 141, 0.35);
   border-radius: 9px;
   background: transparent;
-  color: #c8ff00;
+  color: #c8b38d;
   font-size: 12px;
   cursor: pointer;
 }

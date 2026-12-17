@@ -52,6 +52,11 @@ const searchResults = computed(() => {
 const activeName = computed(() => String(route.name || 'dashboard'))
 const currentMeta = computed(() => routeMeta.value[activeName.value] || {})
 const isLogin = computed(() => route.name === 'login')
+const brandLogo = computed(
+  () => state.content?.siteAssets?.logo || '/images/admin/logo-source.svg',
+)
+const brandName = computed(() => state.content?.siteAssets?.brandName || 'XWT')
+const brandNameImage = computed(() => state.content?.siteAssets?.brandNameImage || '')
 
 function navigate(name: string) {
   router.push({ name })
@@ -104,9 +109,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   <div v-else class="shell" :class="{ 'is-collapsed': collapsed }">
     <aside class="sidebar" :class="{ 'mobile-open': mobileOpen }">
       <div class="brand">
-        <img class="brand-logo" src="/images/admin/logo-source.svg" alt="XWT Studio" />
+        <img class="brand-logo" :src="brandLogo" alt="XWT Studio" />
         <div v-if="!collapsed" class="brand-text">
-          <span>PORTFOLIO ADMIN CONSOLE</span>
+          <img v-if="brandNameImage" :src="brandNameImage" alt="品牌名称" class="admin-brand-name-image" />
+          <strong v-else>{{ brandName }}</strong>
+          <small>PORTFOLIO ADMIN CONSOLE</small>
         </div>
         <button class="mobile-close" aria-label="关闭菜单" @click="mobileOpen = false">
           <X :size="18" />
@@ -273,7 +280,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   flex: none;
   border-right: 1px solid var(--line);
   background:
-    radial-gradient(circle at 12% 4%, rgba(200, 255, 0, 0.06), transparent 32%),
+    radial-gradient(circle at 12% 4%, rgba(200, 179, 141, 0.06), transparent 32%),
     linear-gradient(180deg, #0a1116, #05090c 70%, #030608);
   transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -311,7 +318,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   width: 62px;
   height: auto;
   flex: none;
-  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 10px rgba(200, 255, 0, 0.28));
+  filter: brightness(0) saturate(100%) invert(87%) sepia(82%) saturate(2122%) hue-rotate(9deg) brightness(106%) contrast(103%) drop-shadow(0 0 10px rgba(200, 179, 141, 0.28));
 }
 .is-collapsed .brand { justify-content: center; padding: 0; }
 .is-collapsed .brand-logo { width: 46px; }
@@ -323,10 +330,24 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   white-space: nowrap;
 }
 
-.brand-text span {
+.brand-text strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.brand-text small {
   color: var(--faint);
   font-size: 9px;
   letter-spacing: 0.06em;
+}
+.admin-brand-name-image {
+  display: block;
+  width: auto;
+  height: 20px;
+  max-width: 130px;
+  object-fit: contain;
 }
 
 .mobile-close {
@@ -400,13 +421,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 .nav-item.active {
   border-color: var(--accent-line);
-  background: linear-gradient(90deg, var(--accent-soft), rgba(200, 255, 0, 0.02));
+  background: linear-gradient(90deg, var(--accent-soft), rgba(200, 179, 141, 0.02));
   color: var(--accent);
-  box-shadow: inset 2px 0 0 var(--accent), 0 0 20px rgba(200, 255, 0, 0.05);
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 20px rgba(200, 179, 141, 0.05);
 }
 
 .nav-item.active svg {
-  filter: drop-shadow(0 0 6px rgba(200, 255, 0, 0.35));
+  filter: drop-shadow(0 0 6px rgba(200, 179, 141, 0.35));
 }
 
 .nav-text {
@@ -505,7 +526,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   padding: 0 26px;
   border-bottom: 1px solid var(--line);
   background:
-    linear-gradient(90deg, rgba(200, 255, 0, 0.025), transparent 30%),
+    linear-gradient(90deg, rgba(200, 179, 141, 0.025), transparent 30%),
     rgba(5, 8, 11, 0.9);
   backdrop-filter: blur(14px);
 }
@@ -604,7 +625,7 @@ kbd {
 }
 
 .site-link:hover {
-  background: rgba(200, 255, 0, 0.18);
+  background: rgba(200, 179, 141, 0.18);
 }
 
 .avatar {
@@ -628,8 +649,8 @@ kbd {
   overflow-y: auto;
   padding: 24px;
   background:
-    radial-gradient(ellipse at 82% -8%, rgba(61, 226, 255, 0.06), transparent 42%),
-    radial-gradient(ellipse at 8% 0%, rgba(200, 255, 0, 0.045), transparent 38%);
+    radial-gradient(ellipse at 82% -8%, rgba(200, 179, 141, 0.06), transparent 42%),
+    radial-gradient(ellipse at 8% 0%, rgba(200, 179, 141, 0.045), transparent 38%);
 }
 
 .content::before {

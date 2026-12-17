@@ -484,7 +484,7 @@ onMounted(() => store.load())
   min-width: 0;
   flex-direction: column;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(200, 255, 0, 0.04), transparent 55%),
+    radial-gradient(ellipse at 50% 0%, rgba(200, 179, 141, 0.04), transparent 55%),
     var(--panel);
 }
 

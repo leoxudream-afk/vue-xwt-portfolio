@@ -46,12 +46,6 @@
               :data-index="idx + 1"
               >{{ c }}</span
             >
-
-            <span
-              class="arrow-right char-micro"
-              :data-index="8"
-              >↘</span
-            >
           </span>
         </h2>
 
@@ -119,8 +113,8 @@ const lineStart = 'START'.split('')
 .contact-section {
   isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(16, 16, 15, 0.86), rgba(16, 16, 15, 0.95)),
-    url('/images/bg-gold-particles.webp') center / cover no-repeat, var(--bg-base);
+    linear-gradient(90deg, rgba(16, 16, 15, 0.88), rgba(16, 16, 15, 0.54) 58%, rgba(16, 16, 15, 0.66)),
+    url('/images/bg-gold-particles.webp') center right / cover no-repeat, var(--bg-base);
   min-height: auto;
   padding: var(--section-pad-y) var(--section-pad-x);
   position: relative;
@@ -139,7 +133,7 @@ html.light .contact-section {
   aspect-ratio: 1;
   filter: blur(100px);
   pointer-events: none;
-  background: #acdc2617;
+  background: #c8b38d0d;
   border-radius: 50%;
   width: min(34vw, 520px);
   position: absolute;
@@ -353,14 +347,6 @@ html.light .contact-section {
   text-shadow:
     0 0 12px var(--accent-border),
     0 0 22px var(--accent-border);
-}
-
-.arrow-right {
-  display: inline-block;
-  font-size: 24px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .good-animate {
