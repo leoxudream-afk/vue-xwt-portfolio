@@ -274,7 +274,7 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { ArrowUp } from '@lucide/vue'
-import { workCategories, galleryWorks, annualShowcase, siteAssets, portfolioCollections } from '../data/portfolio.js'
+import { workCategories, visibleWorks, annualShowcase, siteAssets, portfolioCollections } from '../data/portfolio.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
 function fallbackToOriginal(event) {
@@ -300,8 +300,8 @@ const collections = computed(() => portfolioCollections.filter((item) => item.vi
 const works = computed(() => {
   const source = category.value.works || []
   return source
-    .map((id) => galleryWorks.find((work) => work.id === id) || galleryWorks[id])
-    .filter((work) => work && work.visible !== false)
+    .map((id) => visibleWorks.find((work) => work.id === id))
+    .filter(Boolean)
 })
 const years = computed(() => {
   const list = works.value.map((w) => w.year).filter(Boolean)

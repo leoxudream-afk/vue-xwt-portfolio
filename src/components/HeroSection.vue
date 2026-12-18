@@ -125,7 +125,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { galleryWorks, siteAssets, stats } from '../data/portfolio.js'
+import { visibleWorks, siteAssets, stats } from '../data/portfolio.js'
 import { prefersReducedMotion } from '../utils/motion.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
@@ -141,11 +141,8 @@ const shouldAutoplay = computed(() => !prefersReducedMotion())
 // 移动端不加载首屏视频，改用轻量封面帧（约 88KB），省下 2.1MB 流量
 const isMobile = ref(typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
 
-// 首屏轮播只展示 V7 包中的 12 个精选案例
-const featuredIds = [2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-const works = ref(
-  galleryWorks.filter((work) => work.visible !== false && featuredIds.includes(work.id)),
-)
+// 首屏轮播展示后台标记为“前台展示”的全部项目
+const works = ref([...visibleWorks])
 const v7Meta = {
   2: { no: '01', en: 'TOURISM', title: '智慧文旅', desc: '游客行程与运营看板' },
   3: { no: '02', en: 'MEDICAL', title: '医疗设备评审', desc: '申报、评分与归档' },
@@ -168,7 +165,7 @@ const metaFor = (work) =>
     desc: work.tags?.[0] || '',
   }
 const resultBand = [
-  `${works.value.filter((w) => featuredIds.includes(w.id)).length} 个精选案例`,
+  `${works.value.length} 个案例作品`,
   '8 年设计经验',
   '大屏 / PC / 小程序',
 ]

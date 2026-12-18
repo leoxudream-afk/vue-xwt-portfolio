@@ -48,6 +48,7 @@ const draft = reactive<Work>({
   roleDetail: '',
   link: '',
   visible: true,
+  storyVisible: false,
 })
 
 const roleOptions = ['UI/UX设计师', '产品设计', '视觉设计', '交互设计', 'UI设计', '前端开发', '全栈开发', '品牌设计', '动效设计']
@@ -116,6 +117,7 @@ function openCreate() {
     roleDetail: '',
     link: '',
     visible: true,
+    storyVisible: false,
   })
   galleryPaths.value = []
   drawer.value = true
@@ -127,6 +129,7 @@ function openEdit(work: Work) {
   Object.assign(draft, JSON.parse(JSON.stringify(work)), {
     link: work.link || '',
     decisions: [0, 1, 2].map((i) => decisions[i] || ''),
+    storyVisible: work.storyVisible !== false,
   })
   galleryPaths.value = [...(work.gallery || [])]
   drawer.value = true
@@ -146,7 +149,7 @@ async function save() {
     year,
     link,
     tags: [...draft.tags],
-    gallery: galleryPaths.value.filter(Boolean),
+    gallery: galleryPaths.value.filter((path) => path && path !== draft.img),
     decisions: draft.decisions.map((item) => String(item || '').trim()).filter(Boolean),
   }
   const next = [...works.value]
@@ -350,6 +353,13 @@ onMounted(() => store.load())
           <label class="field-label">项目名称 *</label>
           <el-input v-model="draft.title" placeholder="例如：能源全过程精细决策分析应用" />
         </div>
+        <div class="field-full">
+          <div class="switch-row">
+            <el-switch v-model="draft.visible" />
+            <span>在前台展示此项目</span>
+            <small class="faint">仅开启后才会出现在首页轮播、栏目页、年度作品集、详情页及相关项目；关闭则前台完全不展示</small>
+          </div>
+        </div>
         <div>
           <label class="field-label">年份 *</label>
           <el-select v-model="draft.year" filterable allow-create default-first-option placeholder="选择或输入年份" class="full-width">
@@ -385,13 +395,13 @@ onMounted(() => store.load())
           <div class="field-hint">填写后，前台项目详情将显示「访问项目」按钮，可跳转到外部网站或站内栏目。</div>
         </div>
         <div class="field-full">
-          <ImageField v-model="draft.img" label="项目封面 *" hint="可直接上传新图片，或从素材库中选择已有资源。" />
+          <ImageField v-model="draft.img" label="项目封面 *" hint="仅作为入口封面使用；可直接上传新图片，或从素材库中选择已有资源。详情页正文只展示下方上传的详情图。" />
         </div>
         <div class="field-full">
           <MultiImageField
             v-model="galleryPaths"
-            label="详情图"
-            hint="支持一次选择多张图片批量上传，可拖拽调整顺序。"
+            label="详情图（详情页正文）"
+            hint="详情页正文只展示这里上传的图片，不重复展示入口封面；支持一次选择多张图片批量上传，可拖拽调整顺序。"
             :max="20"
           />
         </div>
@@ -405,7 +415,15 @@ onMounted(() => store.load())
           <label class="field-label">项目描述</label>
           <el-input v-model="draft.desc" type="textarea" :rows="5" placeholder="描述项目背景、目标与设计成果…" />
         </div>
-        <div class="field-full story-section-title">案例故事 · 判断链 <span class="optional">全部选填</span> · 展示在项目详情弹窗中，全文控制在 400 字内</div>
+        <div class="field-full story-section-title">
+          <span>案例故事 · 判断链</span>
+          <span class="optional">全部选填</span>
+          <span class="story-toggle">
+            <el-switch v-model="draft.storyVisible" size="small" />
+            <span>在前台展示此内容模块</span>
+          </span>
+          <small class="story-hint">关闭后项目详情页不显示本模块，内容仍保留便于后续开启；全文控制在 400 字内</small>
+        </div>
         <div class="field-full">
           <label class="field-label">业务背景 <span class="optional">选填 · 客户原来怎么做、卡在哪</span></label>
           <el-input v-model="draft.context" type="textarea" :rows="2" placeholder="客户原先靠什么方式做事，问题出在哪里…" />
@@ -427,13 +445,6 @@ onMounted(() => store.load())
         <div class="field-full">
           <label class="field-label">我的角色 <span class="optional">选填 · 我负责哪段、谁配合</span></label>
           <el-input v-model="draft.roleDetail" type="textarea" :rows="2" placeholder="我负责哪一段，与谁协作…" />
-        </div>
-        <div class="field-full">
-          <div class="switch-row">
-            <el-switch v-model="draft.visible" />
-            <span>前台展示此项目</span>
-            <small class="faint">关闭后该项目不会出现在首页轮播和栏目页</small>
-          </div>
         </div>
       </div>
       <template #footer>
@@ -491,7 +502,8 @@ onMounted(() => store.load())
 
 .switch-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--line);
@@ -499,7 +511,15 @@ onMounted(() => store.load())
   background: var(--panel-2);
   font-size: 12px;
 }
-.switch-row .faint { margin-left: auto; font-size: 11px; }
+.switch-row > span {
+  padding-top: 1px;
+}
+.switch-row .faint {
+  flex: 1 1 100%;
+  margin-left: 34px;
+  font-size: 11px;
+  line-height: 1.5;
+}
 
 .cell-title {
   font-size: 13px;
@@ -563,6 +583,10 @@ onMounted(() => store.load())
   font-weight: 400;
 }
 .story-section-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 6px;
   padding: 10px 12px;
   border-left: 3px solid var(--accent);
@@ -572,5 +596,19 @@ onMounted(() => store.load())
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+.story-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-weight: 400;
+}
+.story-hint {
+  flex: 1 1 100%;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 </style>

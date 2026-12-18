@@ -76,11 +76,11 @@
         <ArrowUpRight :size="13" />
       </a>
 
-      <section v-if="work.gallery && work.gallery.length" class="work-gallery">
+      <section v-if="detailImages.length" class="work-gallery">
         <h2>项目详情图</h2>
         <div class="gallery-list">
           <img
-            v-for="(pic, index) in work.gallery"
+            v-for="(pic, index) in detailImages"
             :key="index"
             :src="imgSrc(pic)"
             :srcset="imgSrcSet(pic)"
@@ -148,7 +148,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { ExternalLink, ArrowUpRight, ArrowLeft, ArrowRight, ArrowUp } from '@lucide/vue'
-import { galleryWorks, workCategories } from '../data/portfolio.js'
+import { visibleWorks, workCategories } from '../data/portfolio.js'
 import { imgSrc, imgSrcSet } from '../utils/image.js'
 
 const props = defineProps({
@@ -163,13 +163,15 @@ function fallbackToOriginal(event) {
   el.src = el.dataset.original || el.src
 }
 
-const visibleWorks = galleryWorks.filter((item) => item.visible !== false)
 const work = computed(
   () => visibleWorks.find((item) => String(item.id) === String(props.workId)) || null,
 )
 const relatedTrack = ref(null)
 const relatedWorks = computed(() =>
   visibleWorks.filter((item) => !work.value || item.id !== work.value.id),
+)
+const detailImages = computed(() =>
+  (work.value?.gallery || []).filter((pic) => pic !== work.value?.img),
 )
 const scrollRelated = (direction) => {
   const el = relatedTrack.value
@@ -193,13 +195,13 @@ const storySections = [
   { key: 'outcome', label: '结果与验证' },
   { key: 'roleDetail', label: '我的角色' },
 ]
-const hasStory = computed(() =>
-  storySections.some((item) => {
-    if (!work.value) return false
+const hasStory = computed(() => {
+  if (!work.value || work.value.storyVisible === false) return false
+  return storySections.some((item) => {
     const value = work.value[item.key]
     return Array.isArray(value) ? value.length > 0 : Boolean(value)
-  }),
-)
+  })
+})
 </script>
 
 <style scoped>

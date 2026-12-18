@@ -15,6 +15,7 @@ export interface Work {
   roleDetail?: string
   link?: string
   visible?: boolean
+  storyVisible?: boolean
 }
 
 export interface AnnualItem {

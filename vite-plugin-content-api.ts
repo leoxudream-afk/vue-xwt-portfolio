@@ -21,6 +21,15 @@ const ENV = loadEnv(process.env.NODE_ENV === 'production' ? 'production' : 'deve
 const ONLINE_VISITS_URL = ENV.ONLINE_VISITS_URL || 'https://xwtportfolio.netlify.app/.netlify/functions/visits-count'
 const VISITS_TOKEN = ENV.VISITS_TOKEN || ''
 
+let notifyContentReload: (() => void) | null = null
+function broadcastContentReload() {
+  try {
+    notifyContentReload?.()
+  } catch {
+    // 预览服务可能没有 WebSocket 客户端，忽略即可
+  }
+}
+
 const SECTIONS = new Set([
   'galleryWorks',
   'annualShowcase',
@@ -161,6 +170,7 @@ async function writeData(data: unknown) {
   const temp = `${DATA_FILE}.tmp`
   await fs.writeFile(temp, `${JSON.stringify(data, null, 2)}\n`, 'utf8')
   await fs.rename(temp, DATA_FILE)
+  broadcastContentReload()
 }
 
 type ResumelikeData = Record<string, any>
@@ -1098,9 +1108,14 @@ export function contentApiPlugin(): Plugin {
     name: 'xwt-content-api',
     configureServer(server) {
       server.middlewares.use(middleware)
+      notifyContentReload = () => server.ws.send({ type: 'full-reload' })
     },
     configurePreviewServer(server) {
       server.middlewares.use(middleware)
+      notifyContentReload = () => {
+        const ws = (server as unknown as { ws?: { send?: (payload: unknown) => void } }).ws
+        ws?.send?.({ type: 'full-reload' })
+      }
     },
   }
 }

@@ -37,7 +37,7 @@ import ContactSection from './components/ContactSection.vue'
 import WorkCategory from './components/WorkCategory.vue'
 import WorkModal from './components/WorkModal.vue'
 import CollectionModal from './components/CollectionModal.vue'
-import { galleryWorks, portfolioCollections, workCategories } from './data/portfolio.js'
+import { visibleWorks, portfolioCollections, workCategories } from './data/portfolio.js'
 import { trackVisit } from './utils/track-visits'
 
 import { ref, onMounted } from 'vue'
@@ -72,7 +72,7 @@ const syncRoute = () => {
   categoryId.value = nextCategory
 
   if (nextType === 'work') {
-    const work = galleryWorks.find((item) => String(item.id) === nextDetailId)
+    const work = visibleWorks.find((item) => String(item.id) === nextDetailId)
     document.title = work ? `${work.title} · 项目详情 · XWT` : BASE_TITLE
   } else if (nextType === 'collection') {
     const collection = portfolioCollections.find((item) => item.id === nextDetailId)
