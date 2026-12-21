@@ -137,7 +137,12 @@ function openEdit(work: Work) {
 
 async function save() {
   if (!draft.title.trim()) return ElMessage.warning('请填写项目名称')
-  if (!draft.img.trim()) return ElMessage.warning('请填写封面图路径')
+  const cover = draft.img.trim()
+  if (!cover) return ElMessage.warning('请填写封面图路径')
+  const duplicate = works.value.find(
+    (work) => work.id !== editingId.value && (work.img === cover || (work.gallery || []).includes(cover)),
+  )
+  if (duplicate) return ElMessage.warning(`封面图与「${duplicate.title}」重复，请上传独立封面或选择其他图片`)
   const year = String(draft.year || '').trim()
   if (!/^\d{4}$/.test(year)) return ElMessage.warning('请填写 4 位年份，例如 2026')
   const link = String(draft.link || '').trim()
@@ -146,6 +151,7 @@ async function save() {
   }
   const record: Work = {
     ...JSON.parse(JSON.stringify(draft)),
+    img: cover,
     year,
     link,
     tags: [...draft.tags],

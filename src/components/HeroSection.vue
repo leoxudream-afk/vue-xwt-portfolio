@@ -115,9 +115,9 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" /></svg>
       </button>
       <div class="meter" aria-hidden="true">
-        <span>{{ String(currentNo).padStart(2, '0') }}</span>
-        <i :style="{ '--progress': `${(currentNo / 12) * 100}%` }"></i>
-        <span>12</span>
+        <span>{{ formatCount(currentNo) }}</span>
+        <i :style="{ '--progress': `${progress}%` }"></i>
+        <span>{{ formatCount(totalWorks) }}</span>
       </div>
     </div>
   </section>
@@ -136,6 +136,8 @@ function fallbackToOriginal(event) {
   el.srcset = ''
   el.src = el.dataset.original || el.src
 }
+
+const formatCount = (value) => String(value).padStart(2, '0')
 
 const shouldAutoplay = computed(() => !prefersReducedMotion())
 // 移动端不加载首屏视频，改用轻量封面帧（约 88KB），省下 2.1MB 流量
@@ -182,10 +184,25 @@ let dragStartX = 0
 let dragStartPos = 0
 let deadline = performance.now() + 4100
 
-const n = works.value.length
-const currentNo = computed(() => ((Math.round(pos.value) % n) + n) % n + 1)
-const deltaOf = (index, p = pos.value) => (((index - p + n / 2) % n) + n) % n - n / 2
-const deltaTo = (index) => (((index - targetPos + n / 2) % n) + n) % n - n / 2
+const totalWorks = computed(() => works.value.length)
+const currentNo = computed(() => {
+  const count = totalWorks.value
+  if (!count) return 0
+  return ((Math.round(pos.value) % count) + count) % count + 1
+})
+const progress = computed(() =>
+  totalWorks.value ? (currentNo.value / totalWorks.value) * 100 : 0,
+)
+const deltaOf = (index, p = pos.value) => {
+  const count = totalWorks.value
+  if (!count) return 0
+  return (((index - p + count / 2) % count) + count) % count - count / 2
+}
+const deltaTo = (index) => {
+  const count = totalWorks.value
+  if (!count) return 0
+  return (((index - targetPos + count / 2) % count) + count) % count - count / 2
+}
 
 const cardWidth = () => {
   if (typeof window === 'undefined') return 274

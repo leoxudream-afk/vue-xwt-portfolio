@@ -46,6 +46,39 @@ const SECTIONS = new Set([
 ])
 
 const MEDIA_EXT = /\.(png|jpe?g|webp|gif|svg|avif|mp4|webm|mov|pdf)$/i
+const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_DIR, 'images-opt')
+const WEBP_SOURCE_EXT = /\.(png|jpe?g)$/i
+
+async function writeUniqueMediaFile(dir: string, originalName: string, buffer: Buffer): Promise<string> {
+  const ext = path.extname(originalName).toLowerCase()
+  const rawExt = ext.replace(/^\./, '')
+  const prefix = rawExt === 'pdf' ? 'file' : /^(mp4|webm|mov)$/i.test(rawExt) ? 'video' : 'image'
+  const timestamp = Date.now().toString(36)
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const name = `${prefix}-${timestamp}-${crypto.randomBytes(8).toString('hex')}${ext}`
+    try {
+      await fs.writeFile(path.join(dir, name), buffer, { flag: 'wx' })
+      return name
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+    }
+  }
+  throw new Error('无法生成唯一文件名')
+}
+
+async function ensureWebpVariants(name: string, buffer: Buffer): Promise<void> {
+  if (!WEBP_SOURCE_EXT.test(name)) return
+  const base = path.parse(name).name
+  const { default: sharp } = await import('sharp')
+  await fs.mkdir(OPTIMIZED_IMAGES_DIR, { recursive: true })
+  await Promise.all([800, 1600].map(async (width) => {
+    const webp = await sharp(buffer)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toBuffer()
+    await fs.writeFile(path.join(OPTIMIZED_IMAGES_DIR, `${base}-${width}.webp`), webp)
+  }))
+}
 
 const AUTH_FILE = path.join(ROOT, 'admin-auth.json')
 const DEFAULT_PASSWORD = 'admin123'
@@ -1084,8 +1117,9 @@ const middleware: Connect.NextHandleFunction = async (req, res, next) => {
       const isPdf = /\.pdf$/i.test(name)
       const targetDir = isPdf ? FILES_DIR : IMAGES_DIR
       await fs.mkdir(targetDir, { recursive: true })
-      await fs.writeFile(path.join(targetDir, name), buffer)
-      return send(res, 200, { ok: true, path: `${isPdf ? '/files' : '/images'}/${name}`, size: buffer.length })
+      const savedName = await writeUniqueMediaFile(targetDir, name, buffer)
+      await ensureWebpVariants(savedName, buffer)
+      return send(res, 200, { ok: true, path: `${isPdf ? '/files' : '/images'}/${savedName}`, size: buffer.length })
     }
 
     if (pathname === '/api/media' && req.method === 'DELETE') {

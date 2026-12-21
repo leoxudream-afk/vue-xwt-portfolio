@@ -25,14 +25,14 @@
         },
         {
           "type": "image",
-          "src": "/images/红河烟草.png",
+          "src": "/images/image-mxw0ri28-5fb1aaf6db0ae6ea.jpg",
           "title": "红河烟草智慧服务平台",
           "desc": "面向烟叶生产全链条的智慧服务平台，覆盖业务办理、客户服务、烟叶生产、市场管理与安全监管，把线下流程搬到移动端，让烟农与业务人员随时可办、可查、可追踪。",
           "workId": 1
         },
         {
           "type": "image",
-          "src": "/images/共享单车.png",
+          "src": "/images/image-mxw0xlps-9b8a564703484b45.jpg",
           "title": "景洪共享单车平台",
           "desc": "",
           "workId": 15
@@ -100,66 +100,17 @@
         },
         {
           "type": "image",
-          "src": "/images/云岭之翼.png",
+          "src": "/images/image-mxw0up8v-7aacbd21af59c6e9.jpg",
           "title": "云南省农业无人机大数据平台",
           "desc": "围绕无人机植保作业构建的数据平台，覆盖无人机管理、农田监测、数据分析、保险服务与飞手入驻，把分散的作业数据沉淀成可调度、可追溯的农业资产。",
           "workId": 4
         },
         {
           "type": "image",
-          "src": "/images/工程质量检测.png",
-          "title": "宇舟检测项目 · 工程质量检测业务管理系统",
-          "desc": "面向工程质量检测机构的一体化业务系统，从委托受理、样品流转到报告出具全程在线，配合大屏看板让管理者实时掌握检测进度与业务量。",
-          "workId": 6
-        },
-        {
-          "type": "image",
-          "src": "/images/青农活动.png",
-          "title": "青农活动 · 全民运动 健身不止",
-          "desc": "以全民健身为主题的轻量化小程序，把活动报名、每日答题、运动打卡与激励体系装进同一个入口，让参与门槛更低、传播路径更短。",
-          "workId": 7
-        },
-        {
-          "type": "image",
-          "src": "/images/防雷检测.png",
-          "title": "雷电风险评估",
-          "desc": "把雷电监测、风险评估、预警发布与安全防护整合进移动端，让一线人员随时查看风险等级与应对建议，把气象数据变成可执行的安全动作。",
-          "workId": 9
-        },
-        {
-          "type": "image",
-          "src": "/images/云南充电监管.png",
-          "title": "云南省公共充电基础设施建设运营监管平台",
-          "desc": "面向省级充电设施的运营监管平台，汇总充电设施状态、运营数据与安全监测，用一张大屏看清全省充电网络的建设进度与运行健康度。",
-          "workId": 10
-        },
-        {
-          "type": "image",
-          "src": "/images/昆明工会.png",
+          "src": "/images/image-mxw101xp-bdd2512528b9b6a8.jpg",
           "title": "昆明市数智工会信息平台",
           "desc": "集工会组织管理、职工服务、数据分析、业务协同与智慧治理于一体的综合平台，通过整合工会组织、会员与产业工人数据，构建统一的数据管理与可视化运营体系。",
           "workId": 12
-        },
-        {
-          "type": "image",
-          "src": "/images/经开区干部管理.png",
-          "title": "昆明经开区干部管理综合系统",
-          "desc": "面向开发区的干部综合管理系统，覆盖机构管理、人员管理、任务管理、干部考核与培训，把分散在表格里的人事信息收敛成一套可查、可评、可追溯的数据。",
-          "workId": 11
-        },
-        {
-          "type": "image",
-          "src": "/images/义务植树.png",
-          "title": "玉溪市全民义务植树数字化管理平台",
-          "desc": "把义务植树从线下登记搬到线上，覆盖全民参与、科学管理、绿化玉溪与共建共享四大场景，让每一棵树的认领、种植与养护都有记录。",
-          "workId": 13
-        },
-        {
-          "type": "image",
-          "src": "/images/智慧工地.png",
-          "title": "曲靖第六自来水厂智慧工厂管理平台",
-          "desc": "面向水厂的智慧工厂平台，把实时监测、预警联动、智能运维与节能减排集中在同一块大屏上，让水厂运行状态一目了然、异常响应更快。",
-          "workId": 14
         }
       ]
     },
@@ -194,38 +145,10 @@
         },
         {
           "type": "image",
-          "src": "/images/电能量.png",
+          "src": "/images/image-mxw130m4-109c13ac5e6edfea.png",
           "title": "能源全过程精细决策分析应用",
           "desc": "围绕电网计财域数字化转型，把分散在发、输、变、配、用各环节的业务与财务数据汇聚到统一工作台，让管理人员从完整经营链路理解数据，而不是翻看分散报表。",
           "workId": 0
-        },
-        {
-          "type": "image",
-          "src": "/images/医疗设备评审.png",
-          "title": "大屏医疗设备评审系统",
-          "desc": "把医疗设备从申报、评审到归档的全流程搬到线上，后台承载设备管理、评审管理与数据分析，让评审过程有据可查、有数可依。",
-          "workId": 3
-        },
-        {
-          "type": "image",
-          "src": "/images/玛御谷温泉小镇.png",
-          "title": "智慧文旅运营管理平台",
-          "desc": "面向温泉文旅小镇的一体化运营平台，移动端承载住宿、门票、活动等游客服务，大屏侧汇总客流、营收与设备状态，让运营方在一张屏上掌握全域经营情况。",
-          "workId": 2
-        },
-        {
-          "type": "image",
-          "src": "/images/数字财务.png",
-          "title": "财务共享服务管理应用",
-          "desc": "面向集团型企业的财务共享工作台，把报销、核算、审批与归档串成一条线，用统一的表单与流程规范替代分散的线下单据。",
-          "workId": 5
-        },
-        {
-          "type": "image",
-          "src": "/images/高血压管理.png",
-          "title": "高血压自我管理助手系统",
-          "desc": "面向高血压患者的自我管理工具，覆盖血压监测、数据分析、饮食推荐、运动指导与用药提醒，PC 端做管理、移动端做服务，让慢病管理真正落到日常。",
-          "workId": 8
         }
       ]
     }
@@ -257,54 +180,18 @@
   },
   "galleryWorks": [
     {
-      "id": 0,
-      "title": "能源全过程精细决策分析应用",
-      "img": "/images/电能量.png",
-      "gallery": [
-        "/images/01.jpg",
-        "/images/02.jpg",
-        "/images/03.jpg",
-        "/images/04.jpg",
-        "/images/05.jpg"
-      ],
-      "tags": [
-        "电网",
-        "国企",
-        "B端"
-      ],
-      "year": "2024",
-      "role": "产品设计 / 视觉设计 / 交互设计 / UI设计",
-      "org": "中国南方电网",
-      "desc": "围绕电网计财域数字化转型，把分散在发、输、变、配、用各环节的业务与财务数据汇聚到统一工作台，让管理人员从完整经营链路理解数据，而不是翻看分散报表。",
-      "context": "客户原先靠分散报表汇总经营数据，跨部门对不上口径，月度分析要人工拼接三天。",
-      "challenge": "业务口径多达 11 类，且财务与业务字段命名不一致；大屏要投 4K 会议室，后台要兼容 1366 宽的老终端。",
-      "decisions": [
-        "用统一指标字典收敛口径，先定 38 个核心指标再画界面——先统一语言，再谈呈现。",
-        "大屏与后台共用一套栅格与图表组件，只改密度不改语言——一处定义、两端复用。",
-        "把专题核查做成可配置看板，交付后客户自己新增了 4 个专题——把扩展能力交给业务。"
-      ],
-      "outcome": "覆盖省公司及 12 个地市，验收一次通过；月度经营分析由 3 天缩短到半天。",
-      "roleDetail": "团队 5 人（产品 1、设计 2、前端 2）；我负责信息架构与核心界面，与计财部 3 位业务专家、数据团队对齐 38 项指标口径。",
-      "link": "",
-      "visible": true,
-      "storyVisible": true
-    },
-    {
       "id": 1,
       "title": "红河烟草智慧服务平台",
-      "img": "/images/红河烟草.png",
+      "img": "/images/image-mxw0ri28-5fb1aaf6db0ae6ea.jpg",
       "gallery": [
-        "/images/红河烟草-02.png",
-        "/images/红河烟草-03.png",
-        "/images/红河烟草-04.png",
-        "/images/红河烟草-05.png",
-        "/images/红河烟草-06.png",
-        "/images/红河烟草-07.png",
-        "/images/红河烟草-08.png",
-        "/images/红河烟草-09.png",
-        "/images/红河烟草-10.png",
-        "/images/红河烟草-11.png",
-        "/images/红河烟草-12.png"
+        "/images/image-mxw0r3x4-f76ca23a4b228247.jpg",
+        "/images/image-mxw0r46y-289666c678051172.jpg",
+        "/images/image-mxw0r4cg-26601a3ca602b6b0.jpg",
+        "/images/image-mxw0r4hq-8048aec2ba4d2027.jpg",
+        "/images/image-mxw0r4mm-3057859396183682.jpg",
+        "/images/image-mxw0r4rv-c289e4369da74ce0.jpg",
+        "/images/image-mxw0r4wf-da960022c98b5180.jpg",
+        "/images/image-mxw0r51u-e6d0cd8124afd382.jpg"
       ],
       "tags": [
         "移动端",
@@ -328,7 +215,81 @@
       "outcome": "线下流程整体线上化，烟农可自助查询办理进度，关键节点无需额外培训即可完成。",
       "roleDetail": "团队 4 人（产品 1、设计 1、前端 2）；我负责移动端信息架构与界面设计，与烟站业务负责人梳理全链路流程。",
       "link": "",
-      "visible": true
+      "visible": true,
+      "storyVisible": true
+    },
+    {
+      "id": 0,
+      "title": "能源全过程精细决策分析应用",
+      "img": "/images/image-mxw130m4-109c13ac5e6edfea.png",
+      "gallery": [
+        "/images/image-mxw0tetu-5d4d97575428b21a.jpg",
+        "/images/image-mxw0tf4z-f523310886d4516f.jpg",
+        "/images/image-mxw0tfgg-74ded955af539237.jpg",
+        "/images/image-mxw0tfpd-13a04b952e63a869.jpg",
+        "/images/image-mxw0tfx2-6ea1c8b3861e91c7.jpg"
+      ],
+      "tags": [
+        "电网",
+        "国企",
+        "B端"
+      ],
+      "year": "2024",
+      "role": "产品设计 / 视觉设计 / 交互设计 / UI设计",
+      "org": "中国南方电网",
+      "desc": "围绕电网计财域数字化转型，把分散在发、输、变、配、用各环节的业务与财务数据汇聚到统一工作台，让管理人员从完整经营链路理解数据，而不是翻看分散报表。",
+      "context": "客户原先靠分散报表汇总经营数据，跨部门对不上口径，月度分析要人工拼接三天。",
+      "challenge": "业务口径多达 11 类，且财务与业务字段命名不一致；大屏要投 4K 会议室，后台要兼容 1366 宽的老终端。",
+      "decisions": [
+        "用统一指标字典收敛口径，先定 38 个核心指标再画界面——先统一语言，再谈呈现。",
+        "大屏与后台共用一套栅格与图表组件，只改密度不改语言——一处定义、两端复用。",
+        "把专题核查做成可配置看板，交付后客户自己新增了 4 个专题——把扩展能力交给业务。"
+      ],
+      "outcome": "覆盖省公司及 12 个地市，验收一次通过；月度经营分析由 3 天缩短到半天。",
+      "roleDetail": "团队 5 人（产品 1、设计 2、前端 2）；我负责信息架构与核心界面，与计财部 3 位业务专家、数据团队对齐 38 项指标口径。",
+      "link": "",
+      "visible": true,
+      "storyVisible": false
+    },
+    {
+      "id": 4,
+      "title": "云南省农业无人机大数据平台",
+      "img": "/images/image-mxw0up8v-7aacbd21af59c6e9.jpg",
+      "gallery": [
+        "/images/image-mxw0v8hm-3915c6a834419c01.jpg",
+        "/images/image-mxw0v8on-7bc77ff3e7f6fcaf.jpg",
+        "/images/image-mxw0v8ul-dbad8c8ec197e980.jpg",
+        "/images/image-mxw0v90k-fb49f28b6b46d0d3.jpg",
+        "/images/image-mxw0v95l-f3cac1c464b50335.jpg",
+        "/images/image-mxw0v9be-92ac633d9b05b605.jpg",
+        "/images/image-mxw0v9h3-1501fc80a0d69a31.jpg",
+        "/images/image-mxw0v9n3-0162acd04b397255.jpg"
+      ],
+      "tags": [
+        "农业",
+        "无人机",
+        "大数据",
+        "小程序",
+        "B端",
+        "国企",
+        "移动端"
+      ],
+      "year": "2025",
+      "role": "产品设计 / 视觉设计",
+      "org": "云南省农业科学院",
+      "desc": "围绕无人机植保作业构建的数据平台，覆盖无人机管理、农田监测、数据分析、保险服务与飞手入驻，把分散的作业数据沉淀成可调度、可追溯的农业资产。",
+      "context": "植保作业产生大量飞行轨迹、农田影像与作业记录，散落在飞手、服务商与保险公司手里，难以调度追溯。",
+      "challenge": "数据类型差异极大：轨迹是时间序列、监测是影像、保险是结构化表单，要在同一平台既看全省分布又定位单次飞行。",
+      "decisions": [
+        "以\"地块\"为核心实体组织数据，飞行、监测、保险都挂到地块——统一关联锚点。",
+        "用地图作主视图承载空间分布，点击下钻作业明细——宏观微观共用一条路径。",
+        "把飞手入驻、作业上报与保险服务收进同一入口——形成业务闭环。"
+      ],
+      "outcome": "跨来源记录可按地块对齐，管理者能从地图快速定位作业覆盖与空白区域。",
+      "roleDetail": "我负责平台信息架构与地图界面设计，与农科院及飞手服务平台协作。",
+      "link": "",
+      "visible": true,
+      "storyVisible": true
     },
     {
       "id": 3,
@@ -354,7 +315,7 @@
       "outcome": "评审全过程在线留痕，意见与分数可逐项回溯，历史案例回放验证节点与归档一一对应。",
       "roleDetail": "我负责后台与大屏界面设计，与医院设备科和评审专家代表协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 2,
@@ -382,48 +343,7 @@
       "outcome": "运营晨会从多表拼凑转为看一张屏，移动端核销稳定支撑节假日高峰。",
       "roleDetail": "我负责双端界面与视觉规范，与小镇运营方及前端协作。",
       "link": "",
-      "visible": true
-    },
-    {
-      "id": 4,
-      "title": "云南省农业无人机大数据平台",
-      "img": "/images/云岭之翼.png",
-      "gallery": [
-        "/images/农业无人机-02.png",
-        "/images/农业无人机-03.png",
-        "/images/农业无人机-04.png",
-        "/images/农业无人机-05-2.png",
-        "/images/农业无人机-05.png",
-        "/images/农业无人机-06.png",
-        "/images/农业无人机-07.png",
-        "/images/农业无人机-08.png",
-        "/images/农业无人机-09.png",
-        "/images/农业无人机-10.png"
-      ],
-      "tags": [
-        "农业",
-        "无人机",
-        "大数据",
-        "小程序",
-        "B端",
-        "国企",
-        "移动端"
-      ],
-      "year": "2025",
-      "role": "产品设计 / 视觉设计",
-      "org": "云南省农业科学院",
-      "desc": "围绕无人机植保作业构建的数据平台，覆盖无人机管理、农田监测、数据分析、保险服务与飞手入驻，把分散的作业数据沉淀成可调度、可追溯的农业资产。",
-      "context": "植保作业产生大量飞行轨迹、农田影像与作业记录，散落在飞手、服务商与保险公司手里，难以调度追溯。",
-      "challenge": "数据类型差异极大：轨迹是时间序列、监测是影像、保险是结构化表单，要在同一平台既看全省分布又定位单次飞行。",
-      "decisions": [
-        "以\"地块\"为核心实体组织数据，飞行、监测、保险都挂到地块——统一关联锚点。",
-        "用地图作主视图承载空间分布，点击下钻作业明细——宏观微观共用一条路径。",
-        "把飞手入驻、作业上报与保险服务收进同一入口——形成业务闭环。"
-      ],
-      "outcome": "跨来源记录可按地块对齐，管理者能从地图快速定位作业覆盖与空白区域。",
-      "roleDetail": "我负责平台信息架构与地图界面设计，与农科院及飞手服务平台协作。",
-      "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 5,
@@ -449,7 +369,7 @@
       "outcome": "单据转入统一工作台，重复录入减少，跨部门审批不再依赖线下催办。",
       "roleDetail": "我负责工作台界面与表单设计，与共享中心财务及流程顾问协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 6,
@@ -475,7 +395,7 @@
       "outcome": "检测流程全程在线留痕，报告时效与节点责任均可追溯。",
       "roleDetail": "我负责业务后台与大屏设计，与检测机构流程负责人协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 7,
@@ -501,7 +421,7 @@
       "outcome": "参与路径收敛为单一入口，打卡与答题形成日常习惯，用户自发分享成为主要传播来源。",
       "roleDetail": "我负责小程序交互与界面设计，与活动运营方协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 8,
@@ -527,7 +447,7 @@
       "outcome": "患者可在手机端完成日常监测与随访，数据沉淀为连续曲线，医生端能快速识别异常波动。",
       "roleDetail": "我负责双端界面与适老化设计，与卫健委及临床医生协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 9,
@@ -553,7 +473,39 @@
       "outcome": "一线人员可随时查看风险等级并采取对应措施，多轮预警验证中等级与建议保持一致。",
       "roleDetail": "我负责移动端界面与信息分层，与气象服务团队及一线安全员协作。",
       "link": "",
-      "visible": true
+      "visible": false
+    },
+    {
+      "id": 12,
+      "title": "昆明市数智工会信息平台",
+      "img": "/images/image-mxw101xp-bdd2512528b9b6a8.jpg",
+      "gallery": [
+        "/images/image-mxw0wir7-708639b7fd2a1494.jpg",
+        "/images/image-mxw0wj4o-3379d08576ea8ec2.jpg",
+        "/images/image-mxw0wjen-bfbd6133e9b11b0d.jpg",
+        "/images/image-mxw0wjlj-3b5a437860a02134.jpg"
+      ],
+      "tags": [
+        "工会",
+        "国企",
+        "智慧屏"
+      ],
+      "year": "2025",
+      "role": "产品设计 / UI设计",
+      "org": "昆明市总工会",
+      "desc": "集工会组织管理、职工服务、数据分析、业务协同与智慧治理于一体的综合平台，通过整合工会组织、会员与产业工人数据，构建统一的数据管理与可视化运营体系。",
+      "context": "工会组织、会员与产业工人数据分散，缺少统一管理与可视化运营手段。",
+      "challenge": "服务对象覆盖面广、数据口径不一，既要面向职工个人服务，又要支撑管理层宏观决策。",
+      "decisions": [
+        "把组织与会员数据作为统一底座，向上支撑服务与分析——一套数据、多种��途。",
+        "智慧屏聚焦组织覆盖、服务触达与工人画像——让治理有数据支撑。",
+        "明细查询留在后台、大屏只做汇总——两端各司其职。"
+      ],
+      "outcome": "工会数据形成统一底座，职工服务与管理决策共享同一数据源，可按层级汇总对齐。",
+      "roleDetail": "我负责平台界面与智慧屏设计，与总工会及产业工人数据团队协作。",
+      "link": "",
+      "visible": true,
+      "storyVisible": false
     },
     {
       "id": 10,
@@ -581,39 +533,7 @@
       "outcome": "全省充电网络形成统一监管视图，建设进度与故障点位可快速定位，已用于监管例会的现场决策。",
       "roleDetail": "团队 4 人（产品 1、设计 1、前端 1、GIS 1）；我负责大屏信息架构与可视化设计，与省监管平台产品、地图数据团队协作。",
       "link": "",
-      "visible": true
-    },
-    {
-      "id": 12,
-      "title": "昆明市数智工会信息平台",
-      "img": "/images/昆明工会.png",
-      "gallery": [
-        "/images/01.jpg",
-        "/images/02.jpg",
-        "/images/03.jpg",
-        "/images/04.jpg"
-      ],
-      "tags": [
-        "工会",
-        "国企",
-        "智慧屏"
-      ],
-      "year": "2025",
-      "role": "产品设计 / UI设计",
-      "org": "昆明市总工会",
-      "desc": "集工会组织管理、职工服务、数据分析、业务协同与智慧治理于一体的综合平台，通过整合工会组织、会员与产业工人数据，构建统一的数据管理与可视化运营体系。",
-      "context": "工会组织、会员与产业工人数据分散，缺少统一管理与可视化运营手段。",
-      "challenge": "服务对象覆盖面广、数据口径不一，既要面向职工个人服务，又要支撑管理层宏观决策。",
-      "decisions": [
-        "把组织与会员数据作为统一底座，向上支撑服务与分析——一套数据、多种用途。",
-        "智慧屏聚焦组织覆盖、服务触达与工人画像——让治理有数据支撑。",
-        "明细查询留在后台、大屏只做汇总——两端各司其职。"
-      ],
-      "outcome": "工会数据形成统一底座，职工服务与管理决策共享同一数据源，可按层级汇总对齐。",
-      "roleDetail": "我负责平台界面与智慧屏设计，与总工会及产业工人数据团队协作。",
-      "link": "",
-      "visible": true,
-      "storyVisible": false
+      "visible": false
     },
     {
       "id": 11,
@@ -627,7 +547,7 @@
       ],
       "year": "2025",
       "role": "产品设计 / UI设计",
-      "org": "昆明经开区管理委员会",
+      "org": "昆明经��区管理委员会",
       "desc": "面向开发区的干部综合管理系统，覆盖机构管理、人员管理、任务管理、干部考核与培训，把分散在表格里的人事信息收敛成一套可查、可评、可追溯的数据。",
       "context": "干部信息分散在多个表格与人手台账，查询、考核、培训难以联动。",
       "challenge": "人事数据敏感、字段多，考核涉及多部门协作，既要权限清晰又要操作可追溯。",
@@ -639,7 +559,7 @@
       "outcome": "人事信息集中到统一系统，考核与培训形成连续记录，跨部门协作不再依赖线下传递材料。",
       "roleDetail": "我负责后台信息架构与界面设计，与经开区管委会人事部门协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 13,
@@ -665,7 +585,7 @@
       "outcome": "每棵树从认领到养护形成完整记录，认领数据与养护台账可一一对应。",
       "roleDetail": "我负责公众端与管理端界面设计，与义务植树网运营方协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 14,
@@ -691,21 +611,21 @@
       "outcome": "水厂运行状态集中可视，异常响应更快，预警触发与处置记录可闭环追溯。",
       "roleDetail": "我负责大屏信息架构与可视化设计，与水厂运维团队及设备系统方协作。",
       "link": "",
-      "visible": true
+      "visible": false
     },
     {
       "id": 15,
       "title": "景洪共享单车平台",
-      "img": "/images/共享单车.png",
+      "img": "/images/image-mxw0xlps-9b8a564703484b45.jpg",
       "gallery": [
-        "/images/共享单车-02.png",
-        "/images/共享单车-03.png",
-        "/images/共享单车-04.png",
-        "/images/共享单车-05.png",
-        "/images/共享单车-06.png",
-        "/images/共享单车-07.png",
-        "/images/共享单车-08.png",
-        "/images/共享单车-09.png"
+        "/images/01.jpg",
+        "/images/02.jpg",
+        "/images/03.jpg",
+        "/images/04.jpg",
+        "/images/05.jpg",
+        "/images/06.jpg",
+        "/images/07.jpg",
+        "/images/08.jpg"
       ],
       "tags": [
         "国企",
@@ -727,7 +647,8 @@
       "outcome": "车辆分布可视化支撑科学调度，运维响应更及时，高峰时段两端状态保持同步。",
       "roleDetail": "我负责用户端与运营端界面设计，与共享单车运营及地图数据团队协作。",
       "link": "",
-      "visible": true
+      "visible": true,
+      "storyVisible": true
     }
   ],
   "personalWorks": [
@@ -1291,6 +1212,630 @@
           "type": "image",
           "src": "/images/工会-00.png",
           "title": "",
+          "desc": ""
+        }
+      ],
+      "visible": false
+    },
+    {
+      "id": "col-04",
+      "title": "作品集",
+      "titleEn": "",
+      "subtitle": "",
+      "cover": "/images/001.jpg",
+      "year": "2026",
+      "role": "UI/UX设计师",
+      "tags": [
+        "UI/UX设计师",
+        "产品设计师",
+        "AI辅助设计"
+      ],
+      "description": "",
+      "media": [
+        {
+          "type": "image",
+          "src": "/images/002.jpg",
+          "title": "002",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/003.jpg",
+          "title": "003",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/004.jpg",
+          "title": "004",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/005.jpg",
+          "title": "005",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/006.jpg",
+          "title": "006",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/007.jpg",
+          "title": "007",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/008.jpg",
+          "title": "008",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/009.jpg",
+          "title": "009",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/010.jpg",
+          "title": "010",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/011.jpg",
+          "title": "011",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/012.jpg",
+          "title": "012",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/013.jpg",
+          "title": "013",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/014.jpg",
+          "title": "014",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/015.jpg",
+          "title": "015",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/016.jpg",
+          "title": "016",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/017.jpg",
+          "title": "017",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/018.jpg",
+          "title": "018",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/019.jpg",
+          "title": "019",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/020.jpg",
+          "title": "020",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/021.jpg",
+          "title": "021",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/022.jpg",
+          "title": "022",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/023.jpg",
+          "title": "023",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/024.jpg",
+          "title": "024",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/025.jpg",
+          "title": "025",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/026.jpg",
+          "title": "026",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/027.jpg",
+          "title": "027",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/028.jpg",
+          "title": "028",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/029.jpg",
+          "title": "029",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/030.jpg",
+          "title": "030",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/031.jpg",
+          "title": "031",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/032.jpg",
+          "title": "032",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/033.jpg",
+          "title": "033",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/034.jpg",
+          "title": "034",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/035.jpg",
+          "title": "035",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/036.jpg",
+          "title": "036",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/037.jpg",
+          "title": "037",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/038.jpg",
+          "title": "038",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/039.jpg",
+          "title": "039",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/040.jpg",
+          "title": "040",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/041.jpg",
+          "title": "041",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/042.jpg",
+          "title": "042",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/043.jpg",
+          "title": "043",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/044.jpg",
+          "title": "044",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/045.jpg",
+          "title": "045",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/046.jpg",
+          "title": "046",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/047.jpg",
+          "title": "047",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/048.jpg",
+          "title": "048",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/049.jpg",
+          "title": "049",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/050.jpg",
+          "title": "050",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/051.jpg",
+          "title": "051",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/052.jpg",
+          "title": "052",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/053.jpg",
+          "title": "053",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/054.jpg",
+          "title": "054",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/055.jpg",
+          "title": "055",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/056.jpg",
+          "title": "056",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/057.jpg",
+          "title": "057",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/058.jpg",
+          "title": "058",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/059.jpg",
+          "title": "059",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/060.jpg",
+          "title": "060",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/061.jpg",
+          "title": "061",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/062.jpg",
+          "title": "062",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/063.jpg",
+          "title": "063",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/064.jpg",
+          "title": "064",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/065.jpg",
+          "title": "065",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/066.jpg",
+          "title": "066",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/067.jpg",
+          "title": "067",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/068.jpg",
+          "title": "068",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/069.jpg",
+          "title": "069",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/070.jpg",
+          "title": "070",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/071.jpg",
+          "title": "071",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/072.jpg",
+          "title": "072",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/073.jpg",
+          "title": "073",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/074.jpg",
+          "title": "074",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/075.jpg",
+          "title": "075",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/076.jpg",
+          "title": "076",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/077.jpg",
+          "title": "077",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/078.jpg",
+          "title": "078",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/079.jpg",
+          "title": "079",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/080.jpg",
+          "title": "080",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/081.jpg",
+          "title": "081",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/082.jpg",
+          "title": "082",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/083.jpg",
+          "title": "083",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/084.jpg",
+          "title": "084",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/085.jpg",
+          "title": "085",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/086.jpg",
+          "title": "086",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/087.jpg",
+          "title": "087",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/088.jpg",
+          "title": "088",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/089.jpg",
+          "title": "089",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/090.jpg",
+          "title": "090",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/091.jpg",
+          "title": "091",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/092.jpg",
+          "title": "092",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/093.jpg",
+          "title": "093",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/094.jpg",
+          "title": "094",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/095.jpg",
+          "title": "095",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/096.jpg",
+          "title": "096",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/097.jpg",
+          "title": "097",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/098.jpg",
+          "title": "098",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/099.jpg",
+          "title": "099",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/100.jpg",
+          "title": "100",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/101.jpg",
+          "title": "101",
+          "desc": ""
+        },
+        {
+          "type": "image",
+          "src": "/images/102.jpg",
+          "title": "102",
           "desc": ""
         }
       ],
