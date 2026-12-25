@@ -1,11 +1,24 @@
 // 构建后清理：从 dist 删除已被 WebP 取代的原始 PNG/JPEG 大图。
 // 前台图片引用经 src/utils/image.js 映射到 images-opt 下的 WebP，
-// 因此 dist 不再需要这些原图。本地 public/images 原图保留，后台编辑继续可用。
+// 只有 800/1600 两档 WebP 都存在时才删除原图；否则保留原图供组件 @error 兜底。
 // 用法：node scripts/clean-dist-images.mjs（在 vite build 之后执行）
 import { readdir, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 
 const DIST_IMAGES = path.resolve(import.meta.dirname, '../dist/images')
+const DIST_OPTIMIZED = path.resolve(import.meta.dirname, '../dist/images-opt')
+
+const optimized = new Set()
+try {
+  for (const name of await readdir(DIST_OPTIMIZED)) optimized.add(name)
+} catch {
+  // 没有优化目录时保留全部原图
+}
+
+function hasWebpVariants(file) {
+  const base = path.parse(file).name
+  return optimized.has(`${base}-800.webp`) && optimized.has(`${base}-1600.webp`)
+}
 
 let removed = 0
 let bytes = 0
@@ -26,6 +39,7 @@ async function walk(dir) {
       await rm(full)
       removed++
     } else if (/\.(png|jpe?g)$/i.test(entry.name)) {
+      if (!hasWebpVariants(full)) continue
       const info = await stat(full)
       bytes += info.size
       await rm(full)

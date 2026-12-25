@@ -1,6 +1,7 @@
 # Vue XWT Portfolio — 新电脑 Git 上传操作手册
 
 > 生成日期：2026-12-17  
+> 更新日期：2026-12-21
 > 适用场景：换电脑后，把本项目继续上传到同一个 GitHub 仓库。  
 > 下次操作前，如果远程地址有变化，以 `git remote -v` 的结果为准。
 
@@ -302,3 +303,150 @@ git add .
 git commit -m "feat: 说明改动"
 git push -u origin next-update
 ```
+
+---
+
+## 7. 换电脑完整迁移：Git 配置 + 本地数据
+
+代码和素材已经在 Git 里，新电脑 `git clone` 即可拿到。需要单独迁移的是 **Git 登录身份** 和 **被 `.gitignore` 忽略的本地数据**。
+
+### 7.1 Git 配置迁移
+
+推荐在新电脑重新生成 SSH key，不要复制私钥。
+
+```bash
+ssh-keygen -t ed25519 -C "leoxudream-afk@users.noreply.github.com"
+cat ~/.ssh/id_ed25519.pub
+```
+
+把公钥复制到：
+
+```text
+GitHub → Settings → SSH and GPG keys → New SSH key
+```
+
+测试连接：
+
+```bash
+ssh -T git@github.com
+```
+
+当前电脑的 SSH 公钥指纹：
+
+```text
+SHA256:Nt03xqonH4kl+Xnc+IwOrpeuYGlFqomEjEPByGSnk8U
+```
+
+旧电脑的全局 Git 配置只有代理：
+
+```text
+http.proxy=http://127.0.0.1:11119
+https.proxy=http://127.0.0.1:11119
+```
+
+**不要复制这个代理配置**，新电脑一般不需要，反而可能导致网络失败。
+
+克隆后设置本仓库提交身份：
+
+```bash
+git clone git@github.com:leoxudream-afk/vue-xwt-portfolio.git
+cd vue-xwt-portfolio
+git config user.name "leoxudream-afk"
+git config user.email "leoxudream-afk@users.noreply.github.com"
+```
+
+### 7.2 需要单独复制的本地数据
+
+| 文件 / 目录 | 作用 | 是否必须 |
+|---|---|---|
+| `admin-auth.json` | 后台登录密码和密钥 | 建议复制；不复制会恢复默认密码 `admin123` |
+| `src/data/visits.json` | 本地浏览量统计 | 可选；线上统计走 Netlify 函数 |
+| `.codebuddy/` | CodeBuddy 项目配置 | 建议复制 |
+| `.workbuddy/` | WorkBuddy 项目记忆 | 建议复制 |
+| `.env` / `.env.local` | 环境变量 | 当前项目里没有；以后新增要单独安全复制 |
+
+不需要复制：
+
+```text
+node_modules/
+dist/
+```
+
+它们可以重新安装和构建。
+
+复制示例：
+
+```bash
+scp admin-auth.json src/data/visits.json 用户名@新电脑IP:/目标路径/vue-xwt-portfolio/
+```
+
+设置权限：
+
+```bash
+chmod 600 admin-auth.json
+```
+
+### 7.3 新电脑启动流程
+
+```bash
+cd vue-xwt-portfolio
+npm ci
+npm run dev -- --host 0.0.0.0
+```
+
+如果启动时报：
+
+```text
+Cannot find native binding
+```
+
+先试：
+
+```bash
+npm install
+```
+
+如果仍不行，且新电脑也是 macOS x64，可手动补齐：
+
+```bash
+npm pack @rolldown/binding-darwin-x64@1.2.13 --pack-destination /tmp
+mkdir -p node_modules/@rolldown/binding-darwin-x64
+tar -xzf /tmp/rolldown-binding-darwin-x64-1.2.13.tgz \
+  -C node_modules/@rolldown/binding-darwin-x64 --strip-components=1
+```
+
+然后重新启动：
+
+```bash
+npm run dev -- --host 0.0.0.0
+```
+
+### 7.4 迁移后验证
+
+```bash
+git remote -v
+git status --short --branch
+git log -1 --oneline
+```
+
+期望看到：
+
+```text
+origin  git@github.com:leoxudream-afk/vue-xwt-portfolio.git (fetch)
+origin  git@github.com:leoxudream-afk/vue-xwt-portfolio.git (push)
+```
+
+本地与远端同步：
+
+```text
+HEAD = origin/main
+```
+
+打开：
+
+```text
+http://localhost:5173/
+http://localhost:5173/admin.html
+```
+
+后台能正常登录，说明 `admin-auth.json` 迁移成功。
