@@ -7,7 +7,7 @@
       <video
         ref="videoRef"
         :src="isMobile ? undefined : siteAssets.heroVideo"
-        :poster="isMobile ? '/images/v7-poster.webp' : undefined"
+        poster="/images/v7-poster.webp"
         :autoplay="shouldAutoplay && !isMobile"
         preload="metadata"
         muted
@@ -20,7 +20,13 @@
     <div class="hero-copy">
       <h1>
         <span v-if="siteAssets.brandNameImage" class="hero-brand-image">
-          <img :src="siteAssets.brandNameImage" alt="品牌名称" />
+          <img
+            :src="imgSrc(siteAssets.brandNameImage)"
+            :srcset="imgSrcSet(siteAssets.brandNameImage)"
+            :data-original="siteAssets.brandNameImage"
+            alt="品牌名称"
+            @error="fallbackToOriginal"
+          />
         </span>
         <span v-else>{{ siteAssets.brandName || 'XWT' }}</span>
         <span>政企 UI/UX 设计师</span>
@@ -31,8 +37,11 @@
       <img
         v-else
         class="hero-subtitle-image"
-        :src="siteAssets.heroSubtitleImage"
+        :src="imgSrc(siteAssets.heroSubtitleImage)"
+        :srcset="imgSrcSet(siteAssets.heroSubtitleImage)"
+        :data-original="siteAssets.heroSubtitleImage"
         alt="首屏副标题"
+        @error="fallbackToOriginal"
       />
       <ul class="result-band">
         <li

@@ -36,6 +36,13 @@
           "title": "景洪共享单车平台",
           "desc": "",
           "workId": 15
+        },
+        {
+          "type": "image",
+          "src": "/images/image-my41fsy4-409a730abba64c4c.png",
+          "title": "一码游马关",
+          "desc": "",
+          "workId": 16
         }
       ]
     },
@@ -155,15 +162,15 @@
   ],
   "careerList": [
     {
-      "time": "2022/09 - 至今",
+      "time": "2022/09 - 2026/12",
       "company": "昆明维尔空间有限公司",
-      "role": "高级UI设计师",
+      "role": "资深UI/UX设计师",
       "desc": "政企数字化 UI & 交互设计，输出后台、大屏、移动端高保真，搭建设计规范；对接客户，梳理需求，参与方案评审；制作投标效果图、汇报材料；跟进开发还原、项目验收，沉淀复用设计资产；主导 AI 协同，完成多个项目 Demo 输出"
     },
     {
       "time": "2021/09 - 2022/09",
       "company": "云南红岭云科技股份有限公司",
-      "role": "高级UI设计师",
+      "role": "高级UI/UX设计师",
       "desc": "负责智慧党建、党政数字化项目 UI 及交互设计；输出后台、数据大屏、移动端、党建平台高保真设计；搭建统一视觉规范，保障项目体验一致；配合产品对接客户，梳理业务需求；参与方案沟通与需求评审"
     },
     {
@@ -649,6 +656,31 @@
       "link": "",
       "visible": true,
       "storyVisible": true
+    },
+    {
+      "id": 16,
+      "title": "一码游马关",
+      "img": "/images/image-my41fsy4-409a730abba64c4c.png",
+      "gallery": [
+        "/images/image-my3znrs7-3043c7f9e22fb1a1.png",
+        "/images/image-my3zns1q-9906d781e4522077.png",
+        "/images/image-my3zns9h-0b6521af648a185a.png",
+        "/images/image-my3znsgn-0bb32959e2160600.png",
+        "/images/image-my3znsns-19a70d72f590986a.png"
+      ],
+      "tags": [],
+      "year": "2026",
+      "role": "UI/UX设计师",
+      "org": "马关县文旅",
+      "desc": "",
+      "context": "",
+      "challenge": "",
+      "decisions": [],
+      "outcome": "",
+      "roleDetail": "",
+      "link": "https://maguan-tour.app.workbuddy.host/?sharecode=UKIQMUGEEO&shareId=51515c97f4d645358eff3136d71ebfd1",
+      "visible": true,
+      "storyVisible": false
     }
   ],
   "personalWorks": [
@@ -1234,7 +1266,7 @@
       "media": [
         {
           "type": "image",
-          "src": "/images/002.jpg",
+          "src": "/images/image-my3zeddu-b919a539c71e0ada.jpg",
           "title": "002",
           "desc": ""
         },
@@ -1844,7 +1876,7 @@
   ],
   "resume": {
     "name": "徐文涛",
-    "jobTitle": "高级 UI 设计师",
+    "jobTitle": " UI/UX 设计师",
     "avatar": "/images/resume-avatar.jpg",
     "qr": "/xwt-qr.png",
     "qrLabel": "扫码查看作品集",
@@ -1886,9 +1918,9 @@
     ],
     "careers": [
       {
-        "time": "2022/09 - 至今",
+        "time": "2022/09 - 2026/12",
         "company": "昆明维尔空间有限公司",
-        "role": "高级UI设计师",
+        "role": "资深UI/UX设计师",
         "details": [
           "政企数字化 UI & 交互设计，输出后台、大屏、移动端高保真，搭建设计规范",
           "对接客户，梳理需求，参与方案评审",
@@ -1900,7 +1932,7 @@
       {
         "time": "2021/09 - 2022/09",
         "company": "云南红岭云科技股份有限公司",
-        "role": "高级UI设计师",
+        "role": "高级UI/UX设计师",
         "details": [
           "负责智慧党建、党政数字化项目 UI 及交互设计",
           "输出后台、数据大屏、移动端、党建平台高保真设计",

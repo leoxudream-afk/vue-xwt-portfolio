@@ -1,6 +1,6 @@
 // 构建后清理：从 dist 删除已被 WebP 取代的原始 PNG/JPEG 大图。
 // 前台图片引用经 src/utils/image.js 映射到 images-opt 下的 WebP，
-// 只有 800/1600 两档 WebP 都存在时才删除原图；否则保留原图供组件 @error 兜底。
+// 只有 800/1000/1600 三档 WebP 都存在时才删除原图；否则保留原图供组件 @error 兜底。
 // 用法：node scripts/clean-dist-images.mjs（在 vite build 之后执行）
 import { readdir, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
@@ -17,7 +17,7 @@ try {
 
 function hasWebpVariants(file) {
   const base = path.parse(file).name
-  return optimized.has(`${base}-800.webp`) && optimized.has(`${base}-1600.webp`)
+  return [800, 1000, 1600].every((width) => optimized.has(`${base}-${width}.webp`))
 }
 
 let removed = 0

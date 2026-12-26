@@ -71,10 +71,10 @@ async function ensureWebpVariants(name: string, buffer: Buffer): Promise<void> {
   const base = path.parse(name).name
   const { default: sharp } = await import('sharp')
   await fs.mkdir(OPTIMIZED_IMAGES_DIR, { recursive: true })
-  await Promise.all([800, 1600].map(async (width) => {
+  await Promise.all([800, 1000, 1600].map(async (width) => {
     const webp = await sharp(buffer)
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 82 })
+      .webp({ quality: 72, effort: 5, smartSubsample: true })
       .toBuffer()
     await fs.writeFile(path.join(OPTIMIZED_IMAGES_DIR, `${base}-${width}.webp`), webp)
   }))

@@ -16,7 +16,9 @@ function entryFor(path) {
   const base = webpBase(path)
   const entry = {
     src: base ? `${base}-800.webp` : path,
-    srcset: base ? `${base}-800.webp 800w, ${base}-1600.webp 1600w` : '',
+    srcset: base
+      ? `${base}-800.webp 800w, ${base}-1000.webp 1000w, ${base}-1600.webp 1600w`
+      : '',
   }
   cache.set(path, entry)
   return entry

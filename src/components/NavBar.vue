@@ -14,9 +14,12 @@
       />
       <img
         v-if="siteAssets.brandNameImage"
-        :src="siteAssets.brandNameImage"
+        :src="imgSrc(siteAssets.brandNameImage)"
+        :srcset="imgSrcSet(siteAssets.brandNameImage)"
+        :data-original="siteAssets.brandNameImage"
         alt="品牌名称"
         class="brand-name-image"
+        @error="fallbackToOriginal"
       />
       <span v-else>{{ siteAssets.brandName || 'XWT' }}</span>
     </a>
@@ -72,6 +75,15 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { siteAssets } from '../data/portfolio.js'
 import { smoothScroll } from '../utils/motion.js'
+import { imgSrc, imgSrcSet } from '../utils/image.js'
+
+function fallbackToOriginal(event) {
+  const el = event.target
+  if (el.dataset.fallbackDone) return
+  el.dataset.fallbackDone = '1'
+  el.srcset = ''
+  el.src = el.dataset.original || el.src
+}
 
 const activeId = ref('experience')
 const scrolled = ref(false)
